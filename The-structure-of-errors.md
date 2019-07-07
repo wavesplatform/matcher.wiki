@@ -32,6 +32,9 @@ There is a simple rule what to show to the users:
 * If you develop a rich UI with a multi language support, use the `template`;
 * If you are not interested in support other languages, use `message`.
 
+Also, do not rely on error's `message`/`template`/`params` in your code. They can be changed in the future.
+Use the `error` for this purposes!
+
 ### Samples
 
 A JSON without parameters:
@@ -58,18 +61,14 @@ A JSON with the one parameters:
 A JSON with nested parameters:
 ```json
 {
-  "template" : "The order's price {{price}} {{assetPair}} does not meet matcher requirements: max price = {{maxPrice}}, min price = {{minPrice}}, step price = {{stepPrice}}",
-  "error" : 9441282,
-  "message" : "The order's price 0.00000005 BzgirMH-WAVES does not meet matcher requirements: max price = 6, min price = 6, step price = 6",
+  "template" : "Trading is denied for the {{assetPair}} asset pair",
+  "error" : 9440770,
+  "message" : "Trading is denied for the BzgirMH-WAVES asset pair",
   "params" : {
-    "price" : "0.00000005",
-    "minPrice" : "6",
     "assetPair" : {
       "amountAsset" : "BzgirMH",
       "priceAsset" : null
-    },
-    "stepPrice" : "6",
-    "maxPrice" : "6"
+    }
   }
 }
 ```
