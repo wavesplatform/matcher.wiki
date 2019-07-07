@@ -109,8 +109,8 @@
 
 ### Common errors
 
-#### MatcherIsStarting
 <a id="error-MatcherIsStarting"></a>
+#### MatcherIsStarting
 
 * Code: 13
 * Object: _common_ == 0 == `13 >> 20 & 0xFFF`
@@ -127,8 +127,8 @@
 }
 ```
 
-#### MatcherIsStopping
 <a id="error-MatcherIsStopping"></a>
+#### MatcherIsStopping
 
 * Code: 14
 * Object: _common_ == 0 == `14 >> 20 & 0xFFF`
@@ -145,8 +145,8 @@
 }
 ```
 
-#### FeatureNotImplemented
 <a id="error-FeatureNotImplemented"></a>
+#### FeatureNotImplemented
 
 * Code: 515
 * Object: _common_ == 0 == `515 >> 20 & 0xFFF`
@@ -163,8 +163,8 @@
 }
 ```
 
-#### FeatureDisabled
 <a id="error-FeatureDisabled"></a>
+#### FeatureDisabled
 
 * Code: 528
 * Object: _common_ == 0 == `528 >> 20 & 0xFFF`
@@ -181,8 +181,8 @@
 }
 ```
 
-#### UnexpectedMatcherPublicKey
 <a id="error-UnexpectedMatcherPublicKey"></a>
+#### UnexpectedMatcherPublicKey
 
 * Code: 3076
 * Object: _common_ == 0 == `3076 >> 20 & 0xFFF`
@@ -203,8 +203,8 @@
 }
 ```
 
-#### CanNotPersistEvent
 <a id="error-CanNotPersistEvent"></a>
+#### CanNotPersistEvent
 
 * Code: 25601
 * Object: _common_ == 0 == `25601 >> 20 & 0xFFF`
@@ -224,8 +224,8 @@
 
 ### ExchangeTx errors
 
-#### CanNotCreateExchangeTransaction
 <a id="error-CanNotCreateExchangeTransaction"></a>
+#### CanNotCreateExchangeTransaction
 
 * Code: 5245184
 * Object: _exchangeTx_ == 5 == `5245184 >> 20 & 0xFFF`
@@ -248,8 +248,8 @@
 
 ### Request errors
 
-#### CancelRequestIsIncomplete
 <a id="error-CancelRequestIsIncomplete"></a>
+#### CancelRequestIsIncomplete
 
 * Code: 1048580
 * Object: _request_ == 1 == `1048580 >> 20 & 0xFFF`
@@ -266,8 +266,8 @@
 }
 ```
 
-#### RequestInvalidSignature
 <a id="error-RequestInvalidSignature"></a>
+#### RequestInvalidSignature
 
 * Code: 1051904
 * Object: _request_ == 1 == `1051904 >> 20 & 0xFFF`
@@ -287,8 +287,8 @@
 
 ### Order errors
 
-#### OrderCommonValidationFailed
 <a id="error-OrderCommonValidationFailed"></a>
+#### OrderCommonValidationFailed
 
 * Code: 9437184
 * Object: _order_ == 9 == `9437184 >> 20 & 0xFFF`
@@ -308,8 +308,8 @@
 }
 ```
 
-#### OrderFull
 <a id="error-OrderFull"></a>
+#### OrderFull
 
 * Code: 9437191
 * Object: _order_ == 9 == `9437191 >> 20 & 0xFFF`
@@ -329,8 +329,8 @@
 }
 ```
 
-#### OrderNotFound
 <a id="error-OrderNotFound"></a>
+#### OrderNotFound
 
 * Code: 9437193
 * Object: _order_ == 9 == `9437193 >> 20 & 0xFFF`
@@ -350,8 +350,8 @@
 }
 ```
 
-#### OrderCanceled
 <a id="error-OrderCanceled"></a>
+#### OrderCanceled
 
 * Code: 9437194
 * Object: _order_ == 9 == `9437194 >> 20 & 0xFFF`
@@ -371,8 +371,8 @@
 }
 ```
 
-#### OrderFinalized
 <a id="error-OrderFinalized"></a>
+#### OrderFinalized
 
 * Code: 9437195
 * Object: _order_ == 9 == `9437195 >> 20 & 0xFFF`
@@ -392,8 +392,8 @@
 }
 ```
 
-#### OrderVersionIsNotAllowed
 <a id="error-OrderVersionIsNotAllowed"></a>
+#### OrderVersionIsNotAllowed
 
 * Code: 9439746
 * Object: _order_ == 9 == `9439746 >> 20 & 0xFFF`
@@ -414,8 +414,8 @@
 }
 ```
 
-#### UnsupportedOrderVersion
 <a id="error-UnsupportedOrderVersion"></a>
+#### UnsupportedOrderVersion
 
 * Code: 9439747
 * Object: _order_ == 9 == `9439747 >> 20 & 0xFFF`
@@ -435,8 +435,8 @@
 }
 ```
 
-#### UnexpectedSender
 <a id="error-UnexpectedSender"></a>
+#### UnexpectedSender
 
 * Code: 9440260
 * Object: _order_ == 9 == `9440260 >> 20 & 0xFFF`
@@ -457,8 +457,8 @@
 }
 ```
 
-#### OrderInvalidSignature
 <a id="error-OrderInvalidSignature"></a>
+#### OrderInvalidSignature
 
 * Code: 9440512
 * Object: _order_ == 9 == `9440512 >> 20 & 0xFFF`
@@ -479,8 +479,8 @@
 }
 ```
 
-#### AssetPairIsNotAllowed
 <a id="error-AssetPairIsNotAllowed"></a>
+#### AssetPairIsNotAllowed
 
 * Code: 9440770
 * Object: _order_ == 9 == `9440770 >> 20 & 0xFFF`
@@ -503,8 +503,8 @@
 }
 ```
 
-#### OrderAssetPairReversed
 <a id="error-OrderAssetPairReversed"></a>
+#### OrderAssetPairReversed
 
 * Code: 9440771
 * Object: _order_ == 9 == `9440771 >> 20 & 0xFFF`
@@ -527,8 +527,8 @@
 }
 ```
 
-#### AssetPairSameAssets
 <a id="error-AssetPairSameAssets"></a>
+#### AssetPairSameAssets
 
 * Code: 9440776
 * Object: _order_ == 9 == `9440776 >> 20 & 0xFFF`
@@ -548,8 +548,8 @@
 }
 ```
 
-#### OrderInvalidAmount
 <a id="error-OrderInvalidAmount"></a>
+#### OrderInvalidAmount
 
 * Code: 9441026
 * Object: _order_ == 9 == `9441026 >> 20 & 0xFFF`
@@ -576,8 +576,8 @@
 }
 ```
 
-#### OrderInvalidPrice
 <a id="error-OrderInvalidPrice"></a>
+#### OrderInvalidPrice
 
 * Code: 9441282
 * Object: _order_ == 9 == `9441282 >> 20 & 0xFFF`
@@ -604,8 +604,8 @@
 }
 ```
 
-#### PriceLastDecimalsMustBeZero
 <a id="error-PriceLastDecimalsMustBeZero"></a>
+#### PriceLastDecimalsMustBeZero
 
 * Code: 9441284
 * Object: _order_ == 9 == `9441284 >> 20 & 0xFFF`
@@ -625,8 +625,8 @@
 }
 ```
 
-#### DeviantOrderPrice
 <a id="error-DeviantOrderPrice"></a>
+#### DeviantOrderPrice
 
 * Code: 9441295
 * Object: _order_ == 9 == `9441295 >> 20 & 0xFFF`
@@ -648,8 +648,8 @@
 }
 ```
 
-#### UnexpectedFeeAsset
 <a id="error-UnexpectedFeeAsset"></a>
+#### UnexpectedFeeAsset
 
 * Code: 9441540
 * Object: _order_ == 9 == `9441540 >> 20 & 0xFFF`
@@ -670,8 +670,8 @@
 }
 ```
 
-#### FeeNotEnough
 <a id="error-FeeNotEnough"></a>
+#### FeeNotEnough
 
 * Code: 9441542
 * Object: _order_ == 9 == `9441542 >> 20 & 0xFFF`
@@ -693,8 +693,8 @@
 }
 ```
 
-#### DeviantOrderMatcherFee
 <a id="error-DeviantOrderMatcherFee"></a>
+#### DeviantOrderMatcherFee
 
 * Code: 9441551
 * Object: _order_ == 9 == `9441551 >> 20 & 0xFFF`
@@ -715,8 +715,8 @@
 }
 ```
 
-#### WrongExpiration
 <a id="error-WrongExpiration"></a>
+#### WrongExpiration
 
 * Code: 9441798
 * Object: _order_ == 9 == `9441798 >> 20 & 0xFFF`
@@ -742,8 +742,8 @@
 
 ### Feature errors
 
-#### AccountFeatureUnsupported
 <a id="error-AccountFeatureUnsupported"></a>
+#### AccountFeatureUnsupported
 
 * Code: 2097923
 * Object: _feature_ == 2 == `2097923 >> 20 & 0xFFF`
@@ -763,8 +763,8 @@
 }
 ```
 
-#### OrderVersionUnsupported
 <a id="error-OrderVersionUnsupported"></a>
+#### OrderVersionUnsupported
 
 * Code: 2099459
 * Object: _feature_ == 2 == `2099459 >> 20 & 0xFFF`
@@ -785,8 +785,8 @@
 }
 ```
 
-#### AssetFeatureUnsupported
 <a id="error-AssetFeatureUnsupported"></a>
+#### AssetFeatureUnsupported
 
 * Code: 2099971
 * Object: _feature_ == 2 == `2099971 >> 20 & 0xFFF`
@@ -810,8 +810,8 @@
 
 ### Account errors
 
-#### AddressIsBlacklisted
 <a id="error-AddressIsBlacklisted"></a>
+#### AddressIsBlacklisted
 
 * Code: 3145733
 * Object: _account_ == 3 == `3145733 >> 20 & 0xFFF`
@@ -831,8 +831,8 @@
 }
 ```
 
-#### BalanceNotEnough
 <a id="error-BalanceNotEnough"></a>
+#### BalanceNotEnough
 
 * Code: 3147270
 * Object: _account_ == 3 == `3147270 >> 20 & 0xFFF`
@@ -853,8 +853,8 @@
 }
 ```
 
-#### AccountScriptReturnedError
 <a id="error-AccountScriptReturnedError"></a>
+#### AccountScriptReturnedError
 
 * Code: 3147520
 * Object: _account_ == 3 == `3147520 >> 20 & 0xFFF`
@@ -875,8 +875,8 @@
 }
 ```
 
-#### AccountScriptException
 <a id="error-AccountScriptException"></a>
+#### AccountScriptException
 
 * Code: 3147521
 * Object: _account_ == 3 == `3147521 >> 20 & 0xFFF`
@@ -898,8 +898,8 @@
 }
 ```
 
-#### AccountScriptDeniedOrder
 <a id="error-AccountScriptDeniedOrder"></a>
+#### AccountScriptDeniedOrder
 
 * Code: 3147522
 * Object: _account_ == 3 == `3147522 >> 20 & 0xFFF`
@@ -919,8 +919,8 @@
 }
 ```
 
-#### AccountScriptUnexpectResult
 <a id="error-AccountScriptUnexpectResult"></a>
+#### AccountScriptUnexpectResult
 
 * Code: 3147524
 * Object: _account_ == 3 == `3147524 >> 20 & 0xFFF`
@@ -941,8 +941,8 @@
 }
 ```
 
-#### AccountNotSupportOrderVersion
 <a id="error-AccountNotSupportOrderVersion"></a>
+#### AccountNotSupportOrderVersion
 
 * Code: 3148035
 * Object: _account_ == 3 == `3148035 >> 20 & 0xFFF`
@@ -964,8 +964,8 @@
 }
 ```
 
-#### ActiveOrdersLimitReached
 <a id="error-ActiveOrdersLimitReached"></a>
+#### ActiveOrdersLimitReached
 
 * Code: 3148039
 * Object: _account_ == 3 == `3148039 >> 20 & 0xFFF`
@@ -985,8 +985,8 @@
 }
 ```
 
-#### OrderDuplicate
 <a id="error-OrderDuplicate"></a>
+#### OrderDuplicate
 
 * Code: 3148040
 * Object: _account_ == 3 == `3148040 >> 20 & 0xFFF`
@@ -1009,8 +1009,8 @@
 
 ### Asset errors
 
-#### InvalidAsset
 <a id="error-InvalidAsset"></a>
+#### InvalidAsset
 
 * Code: 11534337
 * Object: _asset_ == 11 == `11534337 >> 20 & 0xFFF`
@@ -1030,8 +1030,8 @@
 }
 ```
 
-#### AssetBlacklisted
 <a id="error-AssetBlacklisted"></a>
+#### AssetBlacklisted
 
 * Code: 11534341
 * Object: _asset_ == 11 == `11534341 >> 20 & 0xFFF`
@@ -1051,8 +1051,8 @@
 }
 ```
 
-#### AssetNotFound
 <a id="error-AssetNotFound"></a>
+#### AssetNotFound
 
 * Code: 11534345
 * Object: _asset_ == 11 == `11534345 >> 20 & 0xFFF`
@@ -1072,8 +1072,8 @@
 }
 ```
 
-#### AssetScriptReturnedError
 <a id="error-AssetScriptReturnedError"></a>
+#### AssetScriptReturnedError
 
 * Code: 11536128
 * Object: _asset_ == 11 == `11536128 >> 20 & 0xFFF`
@@ -1094,8 +1094,8 @@
 }
 ```
 
-#### AssetScriptException
 <a id="error-AssetScriptException"></a>
+#### AssetScriptException
 
 * Code: 11536129
 * Object: _asset_ == 11 == `11536129 >> 20 & 0xFFF`
@@ -1117,8 +1117,8 @@
 }
 ```
 
-#### AssetScriptDeniedOrder
 <a id="error-AssetScriptDeniedOrder"></a>
+#### AssetScriptDeniedOrder
 
 * Code: 11536130
 * Object: _asset_ == 11 == `11536130 >> 20 & 0xFFF`
@@ -1138,8 +1138,8 @@
 }
 ```
 
-#### AssetScriptUnexpectResult
 <a id="error-AssetScriptUnexpectResult"></a>
+#### AssetScriptUnexpectResult
 
 * Code: 11536132
 * Object: _asset_ == 11 == `11536132 >> 20 & 0xFFF`
@@ -1160,8 +1160,8 @@
 }
 ```
 
-#### AmountAssetBlacklisted
 <a id="error-AmountAssetBlacklisted"></a>
+#### AmountAssetBlacklisted
 
 * Code: 11538181
 * Object: _asset_ == 11 == `11538181 >> 20 & 0xFFF`
@@ -1181,8 +1181,8 @@
 }
 ```
 
-#### PriceAssetBlacklisted
 <a id="error-PriceAssetBlacklisted"></a>
+#### PriceAssetBlacklisted
 
 * Code: 11538437
 * Object: _asset_ == 11 == `11538437 >> 20 & 0xFFF`
@@ -1202,8 +1202,8 @@
 }
 ```
 
-#### FeeAssetBlacklisted
 <a id="error-FeeAssetBlacklisted"></a>
+#### FeeAssetBlacklisted
 
 * Code: 11538693
 * Object: _asset_ == 11 == `11538693 >> 20 & 0xFFF`
@@ -1226,8 +1226,8 @@
 
 ### OrderBook errors
 
-#### OrderBookBroken
 <a id="error-OrderBookBroken"></a>
+#### OrderBookBroken
 
 * Code: 8388609
 * Object: _orderBook_ == 8 == `8388609 >> 20 & 0xFFF`
@@ -1250,8 +1250,8 @@
 }
 ```
 
-#### OrderBookUnexpectedState
 <a id="error-OrderBookUnexpectedState"></a>
+#### OrderBookUnexpectedState
 
 * Code: 8388612
 * Object: _orderBook_ == 8 == `8388612 >> 20 & 0xFFF`
@@ -1274,8 +1274,8 @@
 }
 ```
 
-#### OrderBookStopped
 <a id="error-OrderBookStopped"></a>
+#### OrderBookStopped
 
 * Code: 8388624
 * Object: _orderBook_ == 8 == `8388624 >> 20 & 0xFFF`
