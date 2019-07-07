@@ -79,11 +79,11 @@
 | 27 | 9437193 | order | common | notFound | [OrderNotFound](#error-OrderNotFound) |
 | 28 | 9437194 | order | common | canceled | [OrderCanceled](#error-OrderCanceled) |
 | 29 | 9437195 | order | common | immutable | [OrderFinalized](#error-OrderFinalized) |
-| 30 | 9439746 | order | version | denied | [OrderVersionIsNotAllowed](#error-OrderVersionIsNotAllowed) |
+| 30 | 9439746 | order | version | denied | [OrderVersionDenied](#error-OrderVersionDenied) |
 | 31 | 9439747 | order | version | unsupported | [UnsupportedOrderVersion](#error-UnsupportedOrderVersion) |
 | 32 | 9440260 | order | pubKey | unexpected | [UnexpectedSender](#error-UnexpectedSender) |
 | 33 | 9440512 | order | signature | common | [OrderInvalidSignature](#error-OrderInvalidSignature) |
-| 34 | 9440770 | order | assetPair | denied | [AssetPairIsNotAllowed](#error-AssetPairIsNotAllowed) |
+| 34 | 9440770 | order | assetPair | denied | [AssetPairIsDenied](#error-AssetPairIsDenied) |
 | 35 | 9440771 | order | assetPair | unsupported | [OrderAssetPairReversed](#error-OrderAssetPairReversed) |
 | 36 | 9440776 | order | assetPair | duplicate | [AssetPairSameAssets](#error-AssetPairSameAssets) |
 | 37 | 9441026 | order | amount | denied | [OrderInvalidAmount](#error-OrderInvalidAmount) |
@@ -113,9 +113,9 @@
 #### MatcherIsStarting
 
 * Code: 13
-* Object: _common_ == 0 == `13 >> 20 & 0xFFF`
-* Part: _common_ == 0 == `13 >> 8 & 0xFFF`
-* Class: _starting_ == 13 == `13 & 0xFF`
+* Object: _common_ == (0 == `13) >> 20 & 0x7FF`
+* Part: _common_ == (0 == `13) >> 8 & 0xFFF`
+* Class: _starting_ == (13 == `13) & 0xFF`
 
 ##### Sample
 
@@ -131,9 +131,9 @@
 #### MatcherIsStopping
 
 * Code: 14
-* Object: _common_ == 0 == `14 >> 20 & 0xFFF`
-* Part: _common_ == 0 == `14 >> 8 & 0xFFF`
-* Class: _stopping_ == 14 == `14 & 0xFF`
+* Object: _common_ == (0 == `14) >> 20 & 0x7FF`
+* Part: _common_ == (0 == `14) >> 8 & 0xFFF`
+* Class: _stopping_ == (14 == `14) & 0xFF`
 
 ##### Sample
 
@@ -149,9 +149,9 @@
 #### FeatureNotImplemented
 
 * Code: 515
-* Object: _common_ == 0 == `515 >> 20 & 0xFFF`
-* Part: _feature_ == 2 == `515 >> 8 & 0xFFF`
-* Class: _unsupported_ == 3 == `515 & 0xFF`
+* Object: _common_ == (0 == `515) >> 20 & 0x7FF`
+* Part: _feature_ == (2 == `515) >> 8 & 0xFFF`
+* Class: _unsupported_ == (3 == `515) & 0xFF`
 
 ##### Sample
 
@@ -167,9 +167,9 @@
 #### FeatureDisabled
 
 * Code: 528
-* Object: _common_ == 0 == `528 >> 20 & 0xFFF`
-* Part: _feature_ == 2 == `528 >> 8 & 0xFFF`
-* Class: _disabled_ == 16 == `528 & 0xFF`
+* Object: _common_ == (0 == `528) >> 20 & 0x7FF`
+* Part: _feature_ == (2 == `528) >> 8 & 0xFFF`
+* Class: _disabled_ == (16 == `528) & 0xFF`
 
 ##### Sample
 
@@ -185,9 +185,9 @@
 #### UnexpectedMatcherPublicKey
 
 * Code: 3076
-* Object: _common_ == 0 == `3076 >> 20 & 0xFFF`
-* Part: _pubKey_ == 12 == `3076 >> 8 & 0xFFF`
-* Class: _unexpected_ == 4 == `3076 & 0xFF`
+* Object: _common_ == (0 == `3076) >> 20 & 0x7FF`
+* Part: _pubKey_ == (12 == `3076) >> 8 & 0xFFF`
+* Class: _unexpected_ == (4 == `3076) & 0xFF`
 
 ##### Sample
 
@@ -207,9 +207,9 @@
 #### CanNotPersistEvent
 
 * Code: 25601
-* Object: _common_ == 0 == `25601 >> 20 & 0xFFF`
-* Part: _producer_ == 100 == `25601 >> 8 & 0xFFF`
-* Class: _broken_ == 1 == `25601 & 0xFF`
+* Object: _common_ == (0 == `25601) >> 20 & 0x7FF`
+* Part: _producer_ == (100 == `25601) >> 8 & 0xFFF`
+* Class: _broken_ == (1 == `25601) & 0xFF`
 
 ##### Sample
 
@@ -228,9 +228,9 @@
 #### CanNotCreateExchangeTransaction
 
 * Code: 5245184
-* Object: _exchangeTx_ == 5 == `5245184 >> 20 & 0xFFF`
-* Part: _order_ == 9 == `5245184 >> 8 & 0xFFF`
-* Class: _common_ == 0 == `5245184 & 0xFF`
+* Object: _exchangeTx_ == (5 == `5245184) >> 20 & 0x7FF`
+* Part: _order_ == (9 == `5245184) >> 8 & 0xFFF`
+* Class: _common_ == (0 == `5245184) & 0xFF`
 
 ##### Sample
 
@@ -252,9 +252,9 @@
 #### CancelRequestIsIncomplete
 
 * Code: 1048580
-* Object: _request_ == 1 == `1048580 >> 20 & 0xFFF`
-* Part: _common_ == 0 == `1048580 >> 8 & 0xFFF`
-* Class: _unexpected_ == 4 == `1048580 & 0xFF`
+* Object: _request_ == (1 == `1048580) >> 20 & 0x7FF`
+* Part: _common_ == (0 == `1048580) >> 8 & 0xFFF`
+* Class: _unexpected_ == (4 == `1048580) & 0xFF`
 
 ##### Sample
 
@@ -270,9 +270,9 @@
 #### RequestInvalidSignature
 
 * Code: 1051904
-* Object: _request_ == 1 == `1051904 >> 20 & 0xFFF`
-* Part: _signature_ == 13 == `1051904 >> 8 & 0xFFF`
-* Class: _common_ == 0 == `1051904 & 0xFF`
+* Object: _request_ == (1 == `1051904) >> 20 & 0x7FF`
+* Part: _signature_ == (13 == `1051904) >> 8 & 0xFFF`
+* Class: _common_ == (0 == `1051904) & 0xFF`
 
 ##### Sample
 
@@ -291,9 +291,9 @@
 #### OrderCommonValidationFailed
 
 * Code: 9437184
-* Object: _order_ == 9 == `9437184 >> 20 & 0xFFF`
-* Part: _common_ == 0 == `9437184 >> 8 & 0xFFF`
-* Class: _common_ == 0 == `9437184 & 0xFF`
+* Object: _order_ == (9 == `9437184) >> 20 & 0x7FF`
+* Part: _common_ == (0 == `9437184) >> 8 & 0xFFF`
+* Class: _common_ == (0 == `9437184) & 0xFF`
 
 ##### Sample
 
@@ -312,9 +312,9 @@
 #### OrderFull
 
 * Code: 9437191
-* Object: _order_ == 9 == `9437191 >> 20 & 0xFFF`
-* Part: _common_ == 0 == `9437191 >> 8 & 0xFFF`
-* Class: _limitReached_ == 7 == `9437191 & 0xFF`
+* Object: _order_ == (9 == `9437191) >> 20 & 0x7FF`
+* Part: _common_ == (0 == `9437191) >> 8 & 0xFFF`
+* Class: _limitReached_ == (7 == `9437191) & 0xFF`
 
 ##### Sample
 
@@ -333,9 +333,9 @@
 #### OrderNotFound
 
 * Code: 9437193
-* Object: _order_ == 9 == `9437193 >> 20 & 0xFFF`
-* Part: _common_ == 0 == `9437193 >> 8 & 0xFFF`
-* Class: _notFound_ == 9 == `9437193 & 0xFF`
+* Object: _order_ == (9 == `9437193) >> 20 & 0x7FF`
+* Part: _common_ == (0 == `9437193) >> 8 & 0xFFF`
+* Class: _notFound_ == (9 == `9437193) & 0xFF`
 
 ##### Sample
 
@@ -354,9 +354,9 @@
 #### OrderCanceled
 
 * Code: 9437194
-* Object: _order_ == 9 == `9437194 >> 20 & 0xFFF`
-* Part: _common_ == 0 == `9437194 >> 8 & 0xFFF`
-* Class: _canceled_ == 10 == `9437194 & 0xFF`
+* Object: _order_ == (9 == `9437194) >> 20 & 0x7FF`
+* Part: _common_ == (0 == `9437194) >> 8 & 0xFFF`
+* Class: _canceled_ == (10 == `9437194) & 0xFF`
 
 ##### Sample
 
@@ -375,9 +375,9 @@
 #### OrderFinalized
 
 * Code: 9437195
-* Object: _order_ == 9 == `9437195 >> 20 & 0xFFF`
-* Part: _common_ == 0 == `9437195 >> 8 & 0xFFF`
-* Class: _immutable_ == 11 == `9437195 & 0xFF`
+* Object: _order_ == (9 == `9437195) >> 20 & 0x7FF`
+* Part: _common_ == (0 == `9437195) >> 8 & 0xFFF`
+* Class: _immutable_ == (11 == `9437195) & 0xFF`
 
 ##### Sample
 
@@ -392,21 +392,21 @@
 }
 ```
 
-<a id="error-OrderVersionIsNotAllowed"></a>
-#### OrderVersionIsNotAllowed
+<a id="error-OrderVersionDenied"></a>
+#### OrderVersionDenied
 
 * Code: 9439746
-* Object: _order_ == 9 == `9439746 >> 20 & 0xFFF`
-* Part: _version_ == 10 == `9439746 >> 8 & 0xFFF`
-* Class: _denied_ == 2 == `9439746 & 0xFF`
+* Object: _order_ == (9 == `9439746) >> 20 & 0x7FF`
+* Part: _version_ == (10 == `9439746) >> 8 & 0xFFF`
+* Class: _denied_ == (2 == `9439746) & 0xFF`
 
 ##### Sample
 
 ```json
 {
-  "template" : "The orders of version {{version}} are not allowed by matcher. Allowed order versions are: {{allowedOrderVersions}}",
+  "template" : "The orders of version {{version}} are denied by matcher. Allowed order versions are: {{allowedOrderVersions}}",
   "error" : 9439746,
-  "message" : "The orders of version 1 are not allowed by matcher. Allowed order versions are: {1}",
+  "message" : "The orders of version 1 are denied by matcher. Allowed order versions are: {1}",
   "params" : {
     "allowedOrderVersions" : [ 1 ],
     "version" : 1
@@ -418,9 +418,9 @@
 #### UnsupportedOrderVersion
 
 * Code: 9439747
-* Object: _order_ == 9 == `9439747 >> 20 & 0xFFF`
-* Part: _version_ == 10 == `9439747 >> 8 & 0xFFF`
-* Class: _unsupported_ == 3 == `9439747 & 0xFF`
+* Object: _order_ == (9 == `9439747) >> 20 & 0x7FF`
+* Part: _version_ == (10 == `9439747) >> 8 & 0xFFF`
+* Class: _unsupported_ == (3 == `9439747) & 0xFF`
 
 ##### Sample
 
@@ -439,9 +439,9 @@
 #### UnexpectedSender
 
 * Code: 9440260
-* Object: _order_ == 9 == `9440260 >> 20 & 0xFFF`
-* Part: _pubKey_ == 12 == `9440260 >> 8 & 0xFFF`
-* Class: _unexpected_ == 4 == `9440260 & 0xFF`
+* Object: _order_ == (9 == `9440260) >> 20 & 0x7FF`
+* Part: _pubKey_ == (12 == `9440260) >> 8 & 0xFFF`
+* Class: _unexpected_ == (4 == `9440260) & 0xFF`
 
 ##### Sample
 
@@ -461,9 +461,9 @@
 #### OrderInvalidSignature
 
 * Code: 9440512
-* Object: _order_ == 9 == `9440512 >> 20 & 0xFFF`
-* Part: _signature_ == 13 == `9440512 >> 8 & 0xFFF`
-* Class: _common_ == 0 == `9440512 & 0xFF`
+* Object: _order_ == (9 == `9440512) >> 20 & 0x7FF`
+* Part: _signature_ == (13 == `9440512) >> 8 & 0xFFF`
+* Class: _common_ == (0 == `9440512) & 0xFF`
 
 ##### Sample
 
@@ -479,21 +479,21 @@
 }
 ```
 
-<a id="error-AssetPairIsNotAllowed"></a>
-#### AssetPairIsNotAllowed
+<a id="error-AssetPairIsDenied"></a>
+#### AssetPairIsDenied
 
 * Code: 9440770
-* Object: _order_ == 9 == `9440770 >> 20 & 0xFFF`
-* Part: _assetPair_ == 14 == `9440770 >> 8 & 0xFFF`
-* Class: _denied_ == 2 == `9440770 & 0xFF`
+* Object: _order_ == (9 == `9440770) >> 20 & 0x7FF`
+* Part: _assetPair_ == (14 == `9440770) >> 8 & 0xFFF`
+* Class: _denied_ == (2 == `9440770) & 0xFF`
 
 ##### Sample
 
 ```json
 {
-  "template" : "Trading is not allowed for the {{assetPair}} asset pair",
+  "template" : "Trading is denied for the {{assetPair}} asset pair",
   "error" : 9440770,
-  "message" : "Trading is not allowed for the BzgirMH-WAVES asset pair",
+  "message" : "Trading is denied for the BzgirMH-WAVES asset pair",
   "params" : {
     "assetPair" : {
       "amountAsset" : "BzgirMH",
@@ -507,9 +507,9 @@
 #### OrderAssetPairReversed
 
 * Code: 9440771
-* Object: _order_ == 9 == `9440771 >> 20 & 0xFFF`
-* Part: _assetPair_ == 14 == `9440771 >> 8 & 0xFFF`
-* Class: _unsupported_ == 3 == `9440771 & 0xFF`
+* Object: _order_ == (9 == `9440771) >> 20 & 0x7FF`
+* Part: _assetPair_ == (14 == `9440771) >> 8 & 0xFFF`
+* Class: _unsupported_ == (3 == `9440771) & 0xFF`
 
 ##### Sample
 
@@ -531,9 +531,9 @@
 #### AssetPairSameAssets
 
 * Code: 9440776
-* Object: _order_ == 9 == `9440776 >> 20 & 0xFFF`
-* Part: _assetPair_ == 14 == `9440776 >> 8 & 0xFFF`
-* Class: _duplicate_ == 8 == `9440776 & 0xFF`
+* Object: _order_ == (9 == `9440776) >> 20 & 0x7FF`
+* Part: _assetPair_ == (14 == `9440776) >> 8 & 0xFFF`
+* Class: _duplicate_ == (8 == `9440776) & 0xFF`
 
 ##### Sample
 
@@ -552,26 +552,23 @@
 #### OrderInvalidAmount
 
 * Code: 9441026
-* Object: _order_ == 9 == `9441026 >> 20 & 0xFFF`
-* Part: _amount_ == 15 == `9441026 >> 8 & 0xFFF`
-* Class: _denied_ == 2 == `9441026 & 0xFF`
+* Object: _order_ == (9 == `9441026) >> 20 & 0x7FF`
+* Part: _amount_ == (15 == `9441026) >> 8 & 0xFFF`
+* Class: _denied_ == (2 == `9441026) & 0xFF`
 
 ##### Sample
 
 ```json
 {
-  "template" : "The order's amount {{amount}} {{assetPair}} does not meet matcher requirements: max amount = {{maxAmount}}, min amount = {{minAmount}}, step amount = {{stepAmount}}",
+  "template" : "The order's amount {{amount}} {{assetId}} does not meet matcher requirements: max amount = {{max}}, min amount = {{min}}, step amount = {{step}}",
   "error" : 9441026,
-  "message" : "The order's amount 0.0005 BzgirMH-WAVES does not meet matcher requirements: max amount = 6, min amount = 6, step amount = 6",
+  "message" : "The order's amount 0.0005 BzgirMH does not meet matcher requirements: max amount = 6, min amount = 6, step amount = 6",
   "params" : {
-    "minAmount" : "6",
     "amount" : "0.0005",
-    "assetPair" : {
-      "amountAsset" : "BzgirMH",
-      "priceAsset" : null
-    },
-    "stepAmount" : "6",
-    "maxAmount" : "6"
+    "min" : "6",
+    "max" : "6",
+    "assetId" : "BzgirMH",
+    "step" : "6"
   }
 }
 ```
@@ -580,26 +577,23 @@
 #### OrderInvalidPrice
 
 * Code: 9441282
-* Object: _order_ == 9 == `9441282 >> 20 & 0xFFF`
-* Part: _price_ == 16 == `9441282 >> 8 & 0xFFF`
-* Class: _denied_ == 2 == `9441282 & 0xFF`
+* Object: _order_ == (9 == `9441282) >> 20 & 0x7FF`
+* Part: _price_ == (16 == `9441282) >> 8 & 0xFFF`
+* Class: _denied_ == (2 == `9441282) & 0xFF`
 
 ##### Sample
 
 ```json
 {
-  "template" : "The order's price {{price}} {{assetPair}} does not meet matcher requirements: max price = {{maxPrice}}, min price = {{minPrice}}, step price = {{stepPrice}}",
+  "template" : "The order's price {{price}} {{assetId}} does not meet matcher requirements: max price = {{max}}, min price = {{min}}, step price = {{step}}",
   "error" : 9441282,
-  "message" : "The order's price 0.00000005 BzgirMH-WAVES does not meet matcher requirements: max price = 6, min price = 6, step price = 6",
+  "message" : "The order's price 0.00000005 WAVES does not meet matcher requirements: max price = 6, min price = 6, step price = 6",
   "params" : {
+    "min" : "6",
+    "max" : "6",
     "price" : "0.00000005",
-    "minPrice" : "6",
-    "assetPair" : {
-      "amountAsset" : "BzgirMH",
-      "priceAsset" : null
-    },
-    "stepPrice" : "6",
-    "maxPrice" : "6"
+    "assetId" : "WAVES",
+    "step" : "6"
   }
 }
 ```
@@ -608,9 +602,9 @@
 #### PriceLastDecimalsMustBeZero
 
 * Code: 9441284
-* Object: _order_ == 9 == `9441284 >> 20 & 0xFFF`
-* Part: _price_ == 16 == `9441284 >> 8 & 0xFFF`
-* Class: _unexpected_ == 4 == `9441284 & 0xFF`
+* Object: _order_ == (9 == `9441284) >> 20 & 0x7FF`
+* Part: _price_ == (16 == `9441284) >> 8 & 0xFFF`
+* Class: _unexpected_ == (4 == `9441284) & 0xFF`
 
 ##### Sample
 
@@ -629,21 +623,21 @@
 #### DeviantOrderPrice
 
 * Code: 9441295
-* Object: _order_ == 9 == `9441295 >> 20 & 0xFFF`
-* Part: _price_ == 16 == `9441295 >> 8 & 0xFFF`
-* Class: _outOfBound_ == 15 == `9441295 & 0xFF`
+* Object: _order_ == (9 == `9441295) >> 20 & 0x7FF`
+* Part: _price_ == (16 == `9441295) >> 8 & 0xFFF`
+* Class: _outOfBound_ == (15 == `9441295) & 0xFF`
 
 ##### Sample
 
 ```json
 {
-  "template" : "The order's price {{price}} is out of deviation bounds (max-price-deviation-profit: {{maxPriceDeviationProfit}}%, max-price-deviation-loss: {{maxPriceDeviationLoss}}%, in relation to the best-bid/ask)",
+  "template" : "The order's price {{price}} is out of deviation bounds (max-profit: {{maxProfit}}%, max-loss: {{maxLoss}}%, in relation to the best-bid/ask)",
   "error" : 9441295,
-  "message" : "The order's price 5 is out of deviation bounds (max-price-deviation-profit: 6.0%, max-price-deviation-loss: 6.0%, in relation to the best-bid/ask)",
+  "message" : "The order's price 5 is out of deviation bounds (max-profit: 6.0%, max-loss: 6.0%, in relation to the best-bid/ask)",
   "params" : {
     "price" : 5,
-    "maxPriceDeviationLoss" : 6,
-    "maxPriceDeviationProfit" : 6
+    "maxProfit" : 6,
+    "maxLoss" : 6
   }
 }
 ```
@@ -652,9 +646,9 @@
 #### UnexpectedFeeAsset
 
 * Code: 9441540
-* Object: _order_ == 9 == `9441540 >> 20 & 0xFFF`
-* Part: _fee_ == 17 == `9441540 >> 8 & 0xFFF`
-* Class: _unexpected_ == 4 == `9441540 & 0xFF`
+* Object: _order_ == (9 == `9441540) >> 20 & 0x7FF`
+* Part: _fee_ == (17 == `9441540) >> 8 & 0xFFF`
+* Class: _unexpected_ == (4 == `9441540) & 0xFF`
 
 ##### Sample
 
@@ -674,17 +668,17 @@
 #### FeeNotEnough
 
 * Code: 9441542
-* Object: _order_ == 9 == `9441542 >> 20 & 0xFFF`
-* Part: _fee_ == 17 == `9441542 >> 8 & 0xFFF`
-* Class: _notEnough_ == 6 == `9441542 & 0xFF`
+* Object: _order_ == (9 == `9441542) >> 20 & 0x7FF`
+* Part: _fee_ == (17 == `9441542) >> 8 & 0xFFF`
+* Class: _notEnough_ == (6 == `9441542) & 0xFF`
 
 ##### Sample
 
 ```json
 {
-  "template" : "Required {{required}} {{assetId}} -> fee for this order, but given {{given}} {{assetId}}",
+  "template" : "Required {{required}} {{assetId}} as fee for this order, but given {{given}} {{assetId}}",
   "error" : 9441542,
-  "message" : "Required 5 WAVES -> fee for this order, but given 5 WAVES",
+  "message" : "Required 5 WAVES as fee for this order, but given 5 WAVES",
   "params" : {
     "given" : 5,
     "assetId" : "WAVES",
@@ -697,20 +691,20 @@
 #### DeviantOrderMatcherFee
 
 * Code: 9441551
-* Object: _order_ == 9 == `9441551 >> 20 & 0xFFF`
-* Part: _fee_ == 17 == `9441551 >> 8 & 0xFFF`
-* Class: _outOfBound_ == 15 == `9441551 & 0xFF`
+* Object: _order_ == (9 == `9441551) >> 20 & 0x7FF`
+* Part: _fee_ == (17 == `9441551) >> 8 & 0xFFF`
+* Class: _outOfBound_ == (15 == `9441551) & 0xFF`
 
 ##### Sample
 
 ```json
 {
-  "template" : "The order's matcher fee {{matcherFee}} is out of deviation bounds (max-price-deviation-fee: {{maxPriceDeviationFee}}%, in relation to the best-bid/ask)",
+  "template" : "The order's matcher fee {{matcherFee}} is out of deviation bounds (max-deviation: {{maxDeviation}}%, in relation to the best-bid/ask)",
   "error" : 9441551,
-  "message" : "The order's matcher fee 5 is out of deviation bounds (max-price-deviation-fee: 6.0%, in relation to the best-bid/ask)",
+  "message" : "The order's matcher fee 5 is out of deviation bounds (max-deviation: 6.0%, in relation to the best-bid/ask)",
   "params" : {
     "matcherFee" : 5,
-    "maxPriceDeviationFee" : 6
+    "maxDeviation" : 6
   }
 }
 ```
@@ -719,9 +713,9 @@
 #### WrongExpiration
 
 * Code: 9441798
-* Object: _order_ == 9 == `9441798 >> 20 & 0xFFF`
-* Part: _expiration_ == 18 == `9441798 >> 8 & 0xFFF`
-* Class: _notEnough_ == 6 == `9441798 & 0xFF`
+* Object: _order_ == (9 == `9441798) >> 20 & 0x7FF`
+* Part: _expiration_ == (18 == `9441798) >> 8 & 0xFFF`
+* Class: _notEnough_ == (6 == `9441798) & 0xFF`
 
 ##### Sample
 
@@ -746,9 +740,9 @@
 #### AccountFeatureUnsupported
 
 * Code: 2097923
-* Object: _feature_ == 2 == `2097923 >> 20 & 0xFFF`
-* Part: _account_ == 3 == `2097923 >> 8 & 0xFFF`
-* Class: _unsupported_ == 3 == `2097923 & 0xFF`
+* Object: _feature_ == (2 == `2097923) >> 20 & 0x7FF`
+* Part: _account_ == (3 == `2097923) >> 8 & 0xFFF`
+* Class: _unsupported_ == (3 == `2097923) & 0xFF`
 
 ##### Sample
 
@@ -767,9 +761,9 @@
 #### OrderVersionUnsupported
 
 * Code: 2099459
-* Object: _feature_ == 2 == `2099459 >> 20 & 0xFFF`
-* Part: _order_ == 9 == `2099459 >> 8 & 0xFFF`
-* Class: _unsupported_ == 3 == `2099459 & 0xFF`
+* Object: _feature_ == (2 == `2099459) >> 20 & 0x7FF`
+* Part: _order_ == (9 == `2099459) >> 8 & 0xFFF`
+* Class: _unsupported_ == (3 == `2099459) & 0xFF`
 
 ##### Sample
 
@@ -789,9 +783,9 @@
 #### AssetFeatureUnsupported
 
 * Code: 2099971
-* Object: _feature_ == 2 == `2099971 >> 20 & 0xFFF`
-* Part: _asset_ == 11 == `2099971 >> 8 & 0xFFF`
-* Class: _unsupported_ == 3 == `2099971 & 0xFF`
+* Object: _feature_ == (2 == `2099971) >> 20 & 0x7FF`
+* Part: _asset_ == (11 == `2099971) >> 8 & 0xFFF`
+* Class: _unsupported_ == (3 == `2099971) & 0xFF`
 
 ##### Sample
 
@@ -814,9 +808,9 @@
 #### AddressIsBlacklisted
 
 * Code: 3145733
-* Object: _account_ == 3 == `3145733 >> 20 & 0xFFF`
-* Part: _common_ == 0 == `3145733 >> 8 & 0xFFF`
-* Class: _blacklisted_ == 5 == `3145733 & 0xFF`
+* Object: _account_ == (3 == `3145733) >> 20 & 0x7FF`
+* Part: _common_ == (0 == `3145733) >> 8 & 0xFFF`
+* Class: _blacklisted_ == (5 == `3145733) & 0xFF`
 
 ##### Sample
 
@@ -835,9 +829,9 @@
 #### BalanceNotEnough
 
 * Code: 3147270
-* Object: _account_ == 3 == `3147270 >> 20 & 0xFFF`
-* Part: _balance_ == 6 == `3147270 >> 8 & 0xFFF`
-* Class: _notEnough_ == 6 == `3147270 & 0xFF`
+* Object: _account_ == (3 == `3147270) >> 20 & 0x7FF`
+* Part: _balance_ == (6 == `3147270) >> 8 & 0xFFF`
+* Class: _notEnough_ == (6 == `3147270) & 0xFF`
 
 ##### Sample
 
@@ -857,9 +851,9 @@
 #### AccountScriptReturnedError
 
 * Code: 3147520
-* Object: _account_ == 3 == `3147520 >> 20 & 0xFFF`
-* Part: _script_ == 7 == `3147520 >> 8 & 0xFFF`
-* Class: _common_ == 0 == `3147520 & 0xFF`
+* Object: _account_ == (3 == `3147520) >> 20 & 0x7FF`
+* Part: _script_ == (7 == `3147520) >> 8 & 0xFFF`
+* Class: _common_ == (0 == `3147520) & 0xFF`
 
 ##### Sample
 
@@ -879,9 +873,9 @@
 #### AccountScriptException
 
 * Code: 3147521
-* Object: _account_ == 3 == `3147521 >> 20 & 0xFFF`
-* Part: _script_ == 7 == `3147521 >> 8 & 0xFFF`
-* Class: _broken_ == 1 == `3147521 & 0xFF`
+* Object: _account_ == (3 == `3147521) >> 20 & 0x7FF`
+* Part: _script_ == (7 == `3147521) >> 8 & 0xFFF`
+* Class: _broken_ == (1 == `3147521) & 0xFF`
 
 ##### Sample
 
@@ -902,9 +896,9 @@
 #### AccountScriptDeniedOrder
 
 * Code: 3147522
-* Object: _account_ == 3 == `3147522 >> 20 & 0xFFF`
-* Part: _script_ == 7 == `3147522 >> 8 & 0xFFF`
-* Class: _denied_ == 2 == `3147522 & 0xFF`
+* Object: _account_ == (3 == `3147522) >> 20 & 0x7FF`
+* Part: _script_ == (7 == `3147522) >> 8 & 0xFFF`
+* Class: _denied_ == (2 == `3147522) & 0xFF`
 
 ##### Sample
 
@@ -923,9 +917,9 @@
 #### AccountScriptUnexpectResult
 
 * Code: 3147524
-* Object: _account_ == 3 == `3147524 >> 20 & 0xFFF`
-* Part: _script_ == 7 == `3147524 >> 8 & 0xFFF`
-* Class: _unexpected_ == 4 == `3147524 & 0xFF`
+* Object: _account_ == (3 == `3147524) >> 20 & 0x7FF`
+* Part: _script_ == (7 == `3147524) >> 8 & 0xFFF`
+* Class: _unexpected_ == (4 == `3147524) & 0xFF`
 
 ##### Sample
 
@@ -945,21 +939,21 @@
 #### AccountNotSupportOrderVersion
 
 * Code: 3148035
-* Object: _account_ == 3 == `3148035 >> 20 & 0xFFF`
-* Part: _order_ == 9 == `3148035 >> 8 & 0xFFF`
-* Class: _unsupported_ == 3 == `3148035 & 0xFF`
+* Object: _account_ == (3 == `3148035) >> 20 & 0x7FF`
+* Part: _order_ == (9 == `3148035) >> 8 & 0xFFF`
+* Class: _unsupported_ == (3 == `3148035) & 0xFF`
 
 ##### Sample
 
 ```json
 {
-  "template" : "The account {{address}} requires the version >= {{requiredVersion}}, but given {{givenVersion}}",
+  "template" : "The account {{address}} requires the version >= {{required}}, but given {{given}}",
   "error" : 3148035,
   "message" : "The account 4h4bzCdkVY requires the version >= 1, but given 1",
   "params" : {
+    "given" : 1,
     "address" : "4h4bzCdkVY",
-    "givenVersion" : 1,
-    "requiredVersion" : 1
+    "required" : 1
   }
 }
 ```
@@ -968,9 +962,9 @@
 #### ActiveOrdersLimitReached
 
 * Code: 3148039
-* Object: _account_ == 3 == `3148039 >> 20 & 0xFFF`
-* Part: _order_ == 9 == `3148039 >> 8 & 0xFFF`
-* Class: _limitReached_ == 7 == `3148039 & 0xFF`
+* Object: _account_ == (3 == `3148039) >> 20 & 0x7FF`
+* Part: _order_ == (9 == `3148039) >> 8 & 0xFFF`
+* Class: _limitReached_ == (7 == `3148039) & 0xFF`
 
 ##### Sample
 
@@ -989,9 +983,9 @@
 #### OrderDuplicate
 
 * Code: 3148040
-* Object: _account_ == 3 == `3148040 >> 20 & 0xFFF`
-* Part: _order_ == 9 == `3148040 >> 8 & 0xFFF`
-* Class: _duplicate_ == 8 == `3148040 & 0xFF`
+* Object: _account_ == (3 == `3148040) >> 20 & 0x7FF`
+* Part: _order_ == (9 == `3148040) >> 8 & 0xFFF`
+* Class: _duplicate_ == (8 == `3148040) & 0xFF`
 
 ##### Sample
 
@@ -1013,9 +1007,9 @@
 #### InvalidAsset
 
 * Code: 11534337
-* Object: _asset_ == 11 == `11534337 >> 20 & 0xFFF`
-* Part: _common_ == 0 == `11534337 >> 8 & 0xFFF`
-* Class: _broken_ == 1 == `11534337 & 0xFF`
+* Object: _asset_ == (11 == `11534337) >> 20 & 0x7FF`
+* Part: _common_ == (0 == `11534337) >> 8 & 0xFFF`
+* Class: _broken_ == (1 == `11534337) & 0xFF`
 
 ##### Sample
 
@@ -1034,9 +1028,9 @@
 #### AssetBlacklisted
 
 * Code: 11534341
-* Object: _asset_ == 11 == `11534341 >> 20 & 0xFFF`
-* Part: _common_ == 0 == `11534341 >> 8 & 0xFFF`
-* Class: _blacklisted_ == 5 == `11534341 & 0xFF`
+* Object: _asset_ == (11 == `11534341) >> 20 & 0x7FF`
+* Part: _common_ == (0 == `11534341) >> 8 & 0xFFF`
+* Class: _blacklisted_ == (5 == `11534341) & 0xFF`
 
 ##### Sample
 
@@ -1055,9 +1049,9 @@
 #### AssetNotFound
 
 * Code: 11534345
-* Object: _asset_ == 11 == `11534345 >> 20 & 0xFFF`
-* Part: _common_ == 0 == `11534345 >> 8 & 0xFFF`
-* Class: _notFound_ == 9 == `11534345 & 0xFF`
+* Object: _asset_ == (11 == `11534345) >> 20 & 0x7FF`
+* Part: _common_ == (0 == `11534345) >> 8 & 0xFFF`
+* Class: _notFound_ == (9 == `11534345) & 0xFF`
 
 ##### Sample
 
@@ -1076,9 +1070,9 @@
 #### AssetScriptReturnedError
 
 * Code: 11536128
-* Object: _asset_ == 11 == `11536128 >> 20 & 0xFFF`
-* Part: _script_ == 7 == `11536128 >> 8 & 0xFFF`
-* Class: _common_ == 0 == `11536128 & 0xFF`
+* Object: _asset_ == (11 == `11536128) >> 20 & 0x7FF`
+* Part: _script_ == (7 == `11536128) >> 8 & 0xFFF`
+* Class: _common_ == (0 == `11536128) & 0xFF`
 
 ##### Sample
 
@@ -1098,9 +1092,9 @@
 #### AssetScriptException
 
 * Code: 11536129
-* Object: _asset_ == 11 == `11536129 >> 20 & 0xFFF`
-* Part: _script_ == 7 == `11536129 >> 8 & 0xFFF`
-* Class: _broken_ == 1 == `11536129 & 0xFF`
+* Object: _asset_ == (11 == `11536129) >> 20 & 0x7FF`
+* Part: _script_ == (7 == `11536129) >> 8 & 0xFFF`
+* Class: _broken_ == (1 == `11536129) & 0xFF`
 
 ##### Sample
 
@@ -1121,9 +1115,9 @@
 #### AssetScriptDeniedOrder
 
 * Code: 11536130
-* Object: _asset_ == 11 == `11536130 >> 20 & 0xFFF`
-* Part: _script_ == 7 == `11536130 >> 8 & 0xFFF`
-* Class: _denied_ == 2 == `11536130 & 0xFF`
+* Object: _asset_ == (11 == `11536130) >> 20 & 0x7FF`
+* Part: _script_ == (7 == `11536130) >> 8 & 0xFFF`
+* Class: _denied_ == (2 == `11536130) & 0xFF`
 
 ##### Sample
 
@@ -1142,9 +1136,9 @@
 #### AssetScriptUnexpectResult
 
 * Code: 11536132
-* Object: _asset_ == 11 == `11536132 >> 20 & 0xFFF`
-* Part: _script_ == 7 == `11536132 >> 8 & 0xFFF`
-* Class: _unexpected_ == 4 == `11536132 & 0xFF`
+* Object: _asset_ == (11 == `11536132) >> 20 & 0x7FF`
+* Part: _script_ == (7 == `11536132) >> 8 & 0xFFF`
+* Class: _unexpected_ == (4 == `11536132) & 0xFF`
 
 ##### Sample
 
@@ -1164,9 +1158,9 @@
 #### AmountAssetBlacklisted
 
 * Code: 11538181
-* Object: _asset_ == 11 == `11538181 >> 20 & 0xFFF`
-* Part: _amount_ == 15 == `11538181 >> 8 & 0xFFF`
-* Class: _blacklisted_ == 5 == `11538181 & 0xFF`
+* Object: _asset_ == (11 == `11538181) >> 20 & 0x7FF`
+* Part: _amount_ == (15 == `11538181) >> 8 & 0xFFF`
+* Class: _blacklisted_ == (5 == `11538181) & 0xFF`
 
 ##### Sample
 
@@ -1185,9 +1179,9 @@
 #### PriceAssetBlacklisted
 
 * Code: 11538437
-* Object: _asset_ == 11 == `11538437 >> 20 & 0xFFF`
-* Part: _price_ == 16 == `11538437 >> 8 & 0xFFF`
-* Class: _blacklisted_ == 5 == `11538437 & 0xFF`
+* Object: _asset_ == (11 == `11538437) >> 20 & 0x7FF`
+* Part: _price_ == (16 == `11538437) >> 8 & 0xFFF`
+* Class: _blacklisted_ == (5 == `11538437) & 0xFF`
 
 ##### Sample
 
@@ -1206,9 +1200,9 @@
 #### FeeAssetBlacklisted
 
 * Code: 11538693
-* Object: _asset_ == 11 == `11538693 >> 20 & 0xFFF`
-* Part: _fee_ == 17 == `11538693 >> 8 & 0xFFF`
-* Class: _blacklisted_ == 5 == `11538693 & 0xFF`
+* Object: _asset_ == (11 == `11538693) >> 20 & 0x7FF`
+* Part: _fee_ == (17 == `11538693) >> 8 & 0xFFF`
+* Class: _blacklisted_ == (5 == `11538693) & 0xFF`
 
 ##### Sample
 
@@ -1230,9 +1224,9 @@
 #### OrderBookBroken
 
 * Code: 8388609
-* Object: _orderBook_ == 8 == `8388609 >> 20 & 0xFFF`
-* Part: _common_ == 0 == `8388609 >> 8 & 0xFFF`
-* Class: _broken_ == 1 == `8388609 & 0xFF`
+* Object: _orderBook_ == (8 == `8388609) >> 20 & 0x7FF`
+* Part: _common_ == (0 == `8388609) >> 8 & 0xFFF`
+* Class: _broken_ == (1 == `8388609) & 0xFF`
 
 ##### Sample
 
@@ -1254,9 +1248,9 @@
 #### OrderBookUnexpectedState
 
 * Code: 8388612
-* Object: _orderBook_ == 8 == `8388612 >> 20 & 0xFFF`
-* Part: _common_ == 0 == `8388612 >> 8 & 0xFFF`
-* Class: _unexpected_ == 4 == `8388612 & 0xFF`
+* Object: _orderBook_ == (8 == `8388612) >> 20 & 0x7FF`
+* Part: _common_ == (0 == `8388612) >> 8 & 0xFFF`
+* Class: _unexpected_ == (4 == `8388612) & 0xFF`
 
 ##### Sample
 
@@ -1278,9 +1272,9 @@
 #### OrderBookStopped
 
 * Code: 8388624
-* Object: _orderBook_ == 8 == `8388624 >> 20 & 0xFFF`
-* Part: _common_ == 0 == `8388624 >> 8 & 0xFFF`
-* Class: _disabled_ == 16 == `8388624 & 0xFF`
+* Object: _orderBook_ == (8 == `8388624) >> 20 & 0x7FF`
+* Part: _common_ == (0 == `8388624) >> 8 & 0xFFF`
+* Class: _disabled_ == (16 == `8388624) & 0xFF`
 
 ##### Sample
 
