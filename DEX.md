@@ -1,4 +1,3 @@
-# DEX
 The Decentralised EXchange for Waves blockchain.
 
 ## Contents
