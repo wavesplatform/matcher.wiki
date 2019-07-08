@@ -112,10 +112,7 @@
 <a id="error-MatcherIsStarting"></a>
 #### MatcherIsStarting
 
-* Code: 13
-* Object: _common_ == (0 == `13) >> 20 & 0x7FF`
-* Part: _common_ == (0 == `13) >> 8 & 0xFFF`
-* Class: _starting_ == (13 == `13) & 0xFF`
+Code: 13
 
 ##### Sample
 
@@ -130,10 +127,7 @@
 <a id="error-MatcherIsStopping"></a>
 #### MatcherIsStopping
 
-* Code: 14
-* Object: _common_ == (0 == `14) >> 20 & 0x7FF`
-* Part: _common_ == (0 == `14) >> 8 & 0xFFF`
-* Class: _stopping_ == (14 == `14) & 0xFF`
+Code: 14
 
 ##### Sample
 
@@ -148,10 +142,7 @@
 <a id="error-FeatureNotImplemented"></a>
 #### FeatureNotImplemented
 
-* Code: 515
-* Object: _common_ == (0 == `515) >> 20 & 0x7FF`
-* Part: _feature_ == (2 == `515) >> 8 & 0xFFF`
-* Class: _unsupported_ == (3 == `515) & 0xFF`
+Code: 515
 
 ##### Sample
 
@@ -166,10 +157,7 @@
 <a id="error-FeatureDisabled"></a>
 #### FeatureDisabled
 
-* Code: 528
-* Object: _common_ == (0 == `528) >> 20 & 0x7FF`
-* Part: _feature_ == (2 == `528) >> 8 & 0xFFF`
-* Class: _disabled_ == (16 == `528) & 0xFF`
+Code: 528
 
 ##### Sample
 
@@ -184,10 +172,7 @@
 <a id="error-UnexpectedMatcherPublicKey"></a>
 #### UnexpectedMatcherPublicKey
 
-* Code: 3076
-* Object: _common_ == (0 == `3076) >> 20 & 0x7FF`
-* Part: _pubKey_ == (12 == `3076) >> 8 & 0xFFF`
-* Class: _unexpected_ == (4 == `3076) & 0xFF`
+Code: 3076
 
 ##### Sample
 
@@ -206,10 +191,7 @@
 <a id="error-CanNotPersistEvent"></a>
 #### CanNotPersistEvent
 
-* Code: 25601
-* Object: _common_ == (0 == `25601) >> 20 & 0x7FF`
-* Part: _producer_ == (100 == `25601) >> 8 & 0xFFF`
-* Class: _broken_ == (1 == `25601) & 0xFF`
+Code: 25601
 
 ##### Sample
 
@@ -227,10 +209,7 @@
 <a id="error-CanNotCreateExchangeTransaction"></a>
 #### CanNotCreateExchangeTransaction
 
-* Code: 5245184
-* Object: _exchangeTx_ == (5 == `5245184) >> 20 & 0x7FF`
-* Part: _order_ == (9 == `5245184) >> 8 & 0xFFF`
-* Class: _common_ == (0 == `5245184) & 0xFF`
+Code: 5245184
 
 ##### Sample
 
@@ -251,10 +230,7 @@
 <a id="error-CancelRequestIsIncomplete"></a>
 #### CancelRequestIsIncomplete
 
-* Code: 1048580
-* Object: _request_ == (1 == `1048580) >> 20 & 0x7FF`
-* Part: _common_ == (0 == `1048580) >> 8 & 0xFFF`
-* Class: _unexpected_ == (4 == `1048580) & 0xFF`
+Code: 1048580
 
 ##### Sample
 
@@ -269,10 +245,7 @@
 <a id="error-RequestInvalidSignature"></a>
 #### RequestInvalidSignature
 
-* Code: 1051904
-* Object: _request_ == (1 == `1051904) >> 20 & 0x7FF`
-* Part: _signature_ == (13 == `1051904) >> 8 & 0xFFF`
-* Class: _common_ == (0 == `1051904) & 0xFF`
+Code: 1051904
 
 ##### Sample
 
@@ -290,10 +263,7 @@
 <a id="error-OrderCommonValidationFailed"></a>
 #### OrderCommonValidationFailed
 
-* Code: 9437184
-* Object: _order_ == (9 == `9437184) >> 20 & 0x7FF`
-* Part: _common_ == (0 == `9437184) >> 8 & 0xFFF`
-* Class: _common_ == (0 == `9437184) & 0xFF`
+Code: 9437184
 
 ##### Sample
 
@@ -311,10 +281,7 @@
 <a id="error-OrderFull"></a>
 #### OrderFull
 
-* Code: 9437191
-* Object: _order_ == (9 == `9437191) >> 20 & 0x7FF`
-* Part: _common_ == (0 == `9437191) >> 8 & 0xFFF`
-* Class: _limitReached_ == (7 == `9437191) & 0xFF`
+Code: 9437191
 
 ##### Sample
 
@@ -332,10 +299,7 @@
 <a id="error-OrderNotFound"></a>
 #### OrderNotFound
 
-* Code: 9437193
-* Object: _order_ == (9 == `9437193) >> 20 & 0x7FF`
-* Part: _common_ == (0 == `9437193) >> 8 & 0xFFF`
-* Class: _notFound_ == (9 == `9437193) & 0xFF`
+Code: 9437193
 
 ##### Sample
 
@@ -353,10 +317,7 @@
 <a id="error-OrderCanceled"></a>
 #### OrderCanceled
 
-* Code: 9437194
-* Object: _order_ == (9 == `9437194) >> 20 & 0x7FF`
-* Part: _common_ == (0 == `9437194) >> 8 & 0xFFF`
-* Class: _canceled_ == (10 == `9437194) & 0xFF`
+Code: 9437194
 
 ##### Sample
 
@@ -374,10 +335,7 @@
 <a id="error-OrderFinalized"></a>
 #### OrderFinalized
 
-* Code: 9437195
-* Object: _order_ == (9 == `9437195) >> 20 & 0x7FF`
-* Part: _common_ == (0 == `9437195) >> 8 & 0xFFF`
-* Class: _immutable_ == (11 == `9437195) & 0xFF`
+Code: 9437195
 
 ##### Sample
 
@@ -395,10 +353,7 @@
 <a id="error-OrderVersionDenied"></a>
 #### OrderVersionDenied
 
-* Code: 9439746
-* Object: _order_ == (9 == `9439746) >> 20 & 0x7FF`
-* Part: _version_ == (10 == `9439746) >> 8 & 0xFFF`
-* Class: _denied_ == (2 == `9439746) & 0xFF`
+Code: 9439746
 
 ##### Sample
 
@@ -406,7 +361,7 @@
 {
   "template" : "The orders of version {{version}} are denied by matcher. Allowed order versions are: {{allowedOrderVersions}}",
   "error" : 9439746,
-  "message" : "The orders of version 1 are denied by matcher. Allowed order versions are: {1}",
+  "message" : "The orders of version 1 are denied by matcher. Allowed order versions are: 1",
   "params" : {
     "allowedOrderVersions" : [ 1 ],
     "version" : 1
@@ -417,10 +372,7 @@
 <a id="error-UnsupportedOrderVersion"></a>
 #### UnsupportedOrderVersion
 
-* Code: 9439747
-* Object: _order_ == (9 == `9439747) >> 20 & 0x7FF`
-* Part: _version_ == (10 == `9439747) >> 8 & 0xFFF`
-* Class: _unsupported_ == (3 == `9439747) & 0xFF`
+Code: 9439747
 
 ##### Sample
 
@@ -438,10 +390,7 @@
 <a id="error-UnexpectedSender"></a>
 #### UnexpectedSender
 
-* Code: 9440260
-* Object: _order_ == (9 == `9440260) >> 20 & 0x7FF`
-* Part: _pubKey_ == (12 == `9440260) >> 8 & 0xFFF`
-* Class: _unexpected_ == (4 == `9440260) & 0xFF`
+Code: 9440260
 
 ##### Sample
 
@@ -460,10 +409,7 @@
 <a id="error-OrderInvalidSignature"></a>
 #### OrderInvalidSignature
 
-* Code: 9440512
-* Object: _order_ == (9 == `9440512) >> 20 & 0x7FF`
-* Part: _signature_ == (13 == `9440512) >> 8 & 0xFFF`
-* Class: _common_ == (0 == `9440512) & 0xFF`
+Code: 9440512
 
 ##### Sample
 
@@ -482,10 +428,7 @@
 <a id="error-AssetPairIsDenied"></a>
 #### AssetPairIsDenied
 
-* Code: 9440770
-* Object: _order_ == (9 == `9440770) >> 20 & 0x7FF`
-* Part: _assetPair_ == (14 == `9440770) >> 8 & 0xFFF`
-* Class: _denied_ == (2 == `9440770) & 0xFF`
+Code: 9440770
 
 ##### Sample
 
@@ -506,10 +449,7 @@
 <a id="error-OrderAssetPairReversed"></a>
 #### OrderAssetPairReversed
 
-* Code: 9440771
-* Object: _order_ == (9 == `9440771) >> 20 & 0x7FF`
-* Part: _assetPair_ == (14 == `9440771) >> 8 & 0xFFF`
-* Class: _unsupported_ == (3 == `9440771) & 0xFF`
+Code: 9440771
 
 ##### Sample
 
@@ -530,10 +470,7 @@
 <a id="error-AssetPairSameAssets"></a>
 #### AssetPairSameAssets
 
-* Code: 9440776
-* Object: _order_ == (9 == `9440776) >> 20 & 0x7FF`
-* Part: _assetPair_ == (14 == `9440776) >> 8 & 0xFFF`
-* Class: _duplicate_ == (8 == `9440776) & 0xFF`
+Code: 9440776
 
 ##### Sample
 
@@ -551,10 +488,7 @@
 <a id="error-OrderInvalidAmount"></a>
 #### OrderInvalidAmount
 
-* Code: 9441026
-* Object: _order_ == (9 == `9441026) >> 20 & 0x7FF`
-* Part: _amount_ == (15 == `9441026) >> 8 & 0xFFF`
-* Class: _denied_ == (2 == `9441026) & 0xFF`
+Code: 9441026
 
 ##### Sample
 
@@ -576,10 +510,7 @@
 <a id="error-OrderInvalidPrice"></a>
 #### OrderInvalidPrice
 
-* Code: 9441282
-* Object: _order_ == (9 == `9441282) >> 20 & 0x7FF`
-* Part: _price_ == (16 == `9441282) >> 8 & 0xFFF`
-* Class: _denied_ == (2 == `9441282) & 0xFF`
+Code: 9441282
 
 ##### Sample
 
@@ -601,10 +532,7 @@
 <a id="error-PriceLastDecimalsMustBeZero"></a>
 #### PriceLastDecimalsMustBeZero
 
-* Code: 9441284
-* Object: _order_ == (9 == `9441284) >> 20 & 0x7FF`
-* Part: _price_ == (16 == `9441284) >> 8 & 0xFFF`
-* Class: _unexpected_ == (4 == `9441284) & 0xFF`
+Code: 9441284
 
 ##### Sample
 
@@ -622,22 +550,19 @@
 <a id="error-DeviantOrderPrice"></a>
 #### DeviantOrderPrice
 
-* Code: 9441295
-* Object: _order_ == (9 == `9441295) >> 20 & 0x7FF`
-* Part: _price_ == (16 == `9441295) >> 8 & 0xFFF`
-* Class: _outOfBound_ == (15 == `9441295) & 0xFF`
+Code: 9441295
 
 ##### Sample
 
 ```json
 {
-  "template" : "The order's price {{price}} is out of deviation bounds (max-profit: {{maxProfit}}%, max-loss: {{maxLoss}}%, in relation to the best-bid/ask)",
+  "template" : "The order's price {{price}} is out of deviation bounds (max profit: {{maxProfit}}% and max loss: {{maxLoss}}% in relation to the best bid/ask)",
   "error" : 9441295,
-  "message" : "The order's price 5 is out of deviation bounds (max-profit: 6.0%, max-loss: 6.0%, in relation to the best-bid/ask)",
+  "message" : "The order's price 5 is out of deviation bounds (max profit: 6% and max loss: 6% in relation to the best bid/ask)",
   "params" : {
     "price" : 5,
-    "maxProfit" : 6,
-    "maxLoss" : 6
+    "maxProfit" : "6",
+    "maxLoss" : "6"
   }
 }
 ```
@@ -645,18 +570,15 @@
 <a id="error-UnexpectedFeeAsset"></a>
 #### UnexpectedFeeAsset
 
-* Code: 9441540
-* Object: _order_ == (9 == `9441540) >> 20 & 0x7FF`
-* Part: _fee_ == (17 == `9441540) >> 8 & 0xFFF`
-* Class: _unexpected_ == (4 == `9441540) & 0xFF`
+Code: 9441540
 
 ##### Sample
 
 ```json
 {
-  "template" : "Required one of the following fee asset: {{required}}, but given {{given}}",
+  "template" : "Required one of the following fee asset: {{required}}. But given {{given}}",
   "error" : 9441540,
-  "message" : "Required one of the following fee asset: {WAVES}, but given WAVES",
+  "message" : "Required one of the following fee asset: WAVES. But given WAVES",
   "params" : {
     "given" : "WAVES",
     "required" : [ "WAVES" ]
@@ -667,10 +589,7 @@
 <a id="error-FeeNotEnough"></a>
 #### FeeNotEnough
 
-* Code: 9441542
-* Object: _order_ == (9 == `9441542) >> 20 & 0x7FF`
-* Part: _fee_ == (17 == `9441542) >> 8 & 0xFFF`
-* Class: _notEnough_ == (6 == `9441542) & 0xFF`
+Code: 9441542
 
 ##### Sample
 
@@ -690,21 +609,18 @@
 <a id="error-DeviantOrderMatcherFee"></a>
 #### DeviantOrderMatcherFee
 
-* Code: 9441551
-* Object: _order_ == (9 == `9441551) >> 20 & 0x7FF`
-* Part: _fee_ == (17 == `9441551) >> 8 & 0xFFF`
-* Class: _outOfBound_ == (15 == `9441551) & 0xFF`
+Code: 9441551
 
 ##### Sample
 
 ```json
 {
-  "template" : "The order's matcher fee {{matcherFee}} is out of deviation bounds (max-deviation: {{maxDeviation}}%, in relation to the best-bid/ask)",
+  "template" : "The order's matcher fee {{matcherFee}} is out of deviation bounds (max deviation: {{maxDeviation}}% in relation to the best bid/ask)",
   "error" : 9441551,
-  "message" : "The order's matcher fee 5 is out of deviation bounds (max-deviation: 6.0%, in relation to the best-bid/ask)",
+  "message" : "The order's matcher fee 5 is out of deviation bounds (max deviation: 6% in relation to the best bid/ask)",
   "params" : {
     "matcherFee" : 5,
-    "maxDeviation" : 6
+    "maxDeviation" : "6"
   }
 }
 ```
@@ -712,10 +628,7 @@
 <a id="error-WrongExpiration"></a>
 #### WrongExpiration
 
-* Code: 9441798
-* Object: _order_ == (9 == `9441798) >> 20 & 0x7FF`
-* Part: _expiration_ == (18 == `9441798) >> 8 & 0xFFF`
-* Class: _notEnough_ == (6 == `9441798) & 0xFF`
+Code: 9441798
 
 ##### Sample
 
@@ -739,10 +652,7 @@
 <a id="error-AccountFeatureUnsupported"></a>
 #### AccountFeatureUnsupported
 
-* Code: 2097923
-* Object: _feature_ == (2 == `2097923) >> 20 & 0x7FF`
-* Part: _account_ == (3 == `2097923) >> 8 & 0xFFF`
-* Class: _unsupported_ == (3 == `2097923) & 0xFF`
+Code: 2097923
 
 ##### Sample
 
@@ -760,10 +670,7 @@
 <a id="error-OrderVersionUnsupported"></a>
 #### OrderVersionUnsupported
 
-* Code: 2099459
-* Object: _feature_ == (2 == `2099459) >> 20 & 0x7FF`
-* Part: _order_ == (9 == `2099459) >> 8 & 0xFFF`
-* Class: _unsupported_ == (3 == `2099459) & 0xFF`
+Code: 2099459
 
 ##### Sample
 
@@ -782,10 +689,7 @@
 <a id="error-AssetFeatureUnsupported"></a>
 #### AssetFeatureUnsupported
 
-* Code: 2099971
-* Object: _feature_ == (2 == `2099971) >> 20 & 0x7FF`
-* Part: _asset_ == (11 == `2099971) >> 8 & 0xFFF`
-* Class: _unsupported_ == (3 == `2099971) & 0xFF`
+Code: 2099971
 
 ##### Sample
 
@@ -807,10 +711,7 @@
 <a id="error-AddressIsBlacklisted"></a>
 #### AddressIsBlacklisted
 
-* Code: 3145733
-* Object: _account_ == (3 == `3145733) >> 20 & 0x7FF`
-* Part: _common_ == (0 == `3145733) >> 8 & 0xFFF`
-* Class: _blacklisted_ == (5 == `3145733) & 0xFF`
+Code: 3145733
 
 ##### Sample
 
@@ -828,21 +729,24 @@
 <a id="error-BalanceNotEnough"></a>
 #### BalanceNotEnough
 
-* Code: 3147270
-* Object: _account_ == (3 == `3147270) >> 20 & 0x7FF`
-* Part: _balance_ == (6 == `3147270) >> 8 & 0xFFF`
-* Class: _notEnough_ == (6 == `3147270) & 0xFF`
+Code: 3147270
 
 ##### Sample
 
 ```json
 {
-  "template" : "Not enough tradable balance. The order requires {{required}}, but only {{actual}} is available",
+  "template" : "Not enough tradable balance. The order requires {{required}}, but available are {{actual}}",
   "error" : 3147270,
-  "message" : "Not enough tradable balance. The order requires {WAVES: 5, BzgirMH: 5}, but only {WAVES: 5, BzgirMH: 5} is available",
+  "message" : "Not enough tradable balance. The order requires 5 WAVES and 5 BzgirMH, but available are 5 WAVES and 5 BzgirMH",
   "params" : {
-    "actual" : [ [ "WAVES", 5 ], [ "BzgirMH", 5 ] ],
-    "required" : [ [ "WAVES", 5 ], [ "BzgirMH", 5 ] ]
+    "actual" : {
+      "WAVES" : 5,
+      "BzgirMH" : 5
+    },
+    "required" : {
+      "WAVES" : 5,
+      "BzgirMH" : 5
+    }
   }
 }
 ```
@@ -850,10 +754,7 @@
 <a id="error-AccountScriptReturnedError"></a>
 #### AccountScriptReturnedError
 
-* Code: 3147520
-* Object: _account_ == (3 == `3147520) >> 20 & 0x7FF`
-* Part: _script_ == (7 == `3147520) >> 8 & 0xFFF`
-* Class: _common_ == (0 == `3147520) & 0xFF`
+Code: 3147520
 
 ##### Sample
 
@@ -872,10 +773,7 @@
 <a id="error-AccountScriptException"></a>
 #### AccountScriptException
 
-* Code: 3147521
-* Object: _account_ == (3 == `3147521) >> 20 & 0x7FF`
-* Part: _script_ == (7 == `3147521) >> 8 & 0xFFF`
-* Class: _broken_ == (1 == `3147521) & 0xFF`
+Code: 3147521
 
 ##### Sample
 
@@ -895,10 +793,7 @@
 <a id="error-AccountScriptDeniedOrder"></a>
 #### AccountScriptDeniedOrder
 
-* Code: 3147522
-* Object: _account_ == (3 == `3147522) >> 20 & 0x7FF`
-* Part: _script_ == (7 == `3147522) >> 8 & 0xFFF`
-* Class: _denied_ == (2 == `3147522) & 0xFF`
+Code: 3147522
 
 ##### Sample
 
@@ -916,21 +811,18 @@
 <a id="error-AccountScriptUnexpectResult"></a>
 #### AccountScriptUnexpectResult
 
-* Code: 3147524
-* Object: _account_ == (3 == `3147524) >> 20 & 0x7FF`
-* Part: _script_ == (7 == `3147524) >> 8 & 0xFFF`
-* Class: _unexpected_ == (4 == `3147524) & 0xFF`
+Code: 3147524
 
 ##### Sample
 
 ```json
 {
-  "template" : "The account's script of {{address}} is broken, please contact with the owner. The returned object is '{{invalidObject}}'",
+  "template" : "The account's script of {{address}} is broken, please contact with the owner. The returned object is '{{returnedObject}}'",
   "error" : 3147524,
   "message" : "The account's script of 4h4bzCdkVY is broken, please contact with the owner. The returned object is 'some string'",
   "params" : {
     "address" : "4h4bzCdkVY",
-    "invalidObject" : "some string"
+    "returnedObject" : "some string"
   }
 }
 ```
@@ -938,10 +830,7 @@
 <a id="error-AccountNotSupportOrderVersion"></a>
 #### AccountNotSupportOrderVersion
 
-* Code: 3148035
-* Object: _account_ == (3 == `3148035) >> 20 & 0x7FF`
-* Part: _order_ == (9 == `3148035) >> 8 & 0xFFF`
-* Class: _unsupported_ == (3 == `3148035) & 0xFF`
+Code: 3148035
 
 ##### Sample
 
@@ -961,10 +850,7 @@
 <a id="error-ActiveOrdersLimitReached"></a>
 #### ActiveOrdersLimitReached
 
-* Code: 3148039
-* Object: _account_ == (3 == `3148039) >> 20 & 0x7FF`
-* Part: _order_ == (9 == `3148039) >> 8 & 0xFFF`
-* Class: _limitReached_ == (7 == `3148039) & 0xFF`
+Code: 3148039
 
 ##### Sample
 
@@ -982,10 +868,7 @@
 <a id="error-OrderDuplicate"></a>
 #### OrderDuplicate
 
-* Code: 3148040
-* Object: _account_ == (3 == `3148040) >> 20 & 0x7FF`
-* Part: _order_ == (9 == `3148040) >> 8 & 0xFFF`
-* Class: _duplicate_ == (8 == `3148040) & 0xFF`
+Code: 3148040
 
 ##### Sample
 
@@ -1006,10 +889,7 @@
 <a id="error-InvalidAsset"></a>
 #### InvalidAsset
 
-* Code: 11534337
-* Object: _asset_ == (11 == `11534337) >> 20 & 0x7FF`
-* Part: _common_ == (0 == `11534337) >> 8 & 0xFFF`
-* Class: _broken_ == (1 == `11534337) & 0xFF`
+Code: 11534337
 
 ##### Sample
 
@@ -1027,10 +907,7 @@
 <a id="error-AssetBlacklisted"></a>
 #### AssetBlacklisted
 
-* Code: 11534341
-* Object: _asset_ == (11 == `11534341) >> 20 & 0x7FF`
-* Part: _common_ == (0 == `11534341) >> 8 & 0xFFF`
-* Class: _blacklisted_ == (5 == `11534341) & 0xFF`
+Code: 11534341
 
 ##### Sample
 
@@ -1048,10 +925,7 @@
 <a id="error-AssetNotFound"></a>
 #### AssetNotFound
 
-* Code: 11534345
-* Object: _asset_ == (11 == `11534345) >> 20 & 0x7FF`
-* Part: _common_ == (0 == `11534345) >> 8 & 0xFFF`
-* Class: _notFound_ == (9 == `11534345) & 0xFF`
+Code: 11534345
 
 ##### Sample
 
@@ -1069,10 +943,7 @@
 <a id="error-AssetScriptReturnedError"></a>
 #### AssetScriptReturnedError
 
-* Code: 11536128
-* Object: _asset_ == (11 == `11536128) >> 20 & 0x7FF`
-* Part: _script_ == (7 == `11536128) >> 8 & 0xFFF`
-* Class: _common_ == (0 == `11536128) & 0xFF`
+Code: 11536128
 
 ##### Sample
 
@@ -1091,10 +962,7 @@
 <a id="error-AssetScriptException"></a>
 #### AssetScriptException
 
-* Code: 11536129
-* Object: _asset_ == (11 == `11536129) >> 20 & 0x7FF`
-* Part: _script_ == (7 == `11536129) >> 8 & 0xFFF`
-* Class: _broken_ == (1 == `11536129) & 0xFF`
+Code: 11536129
 
 ##### Sample
 
@@ -1114,10 +982,7 @@
 <a id="error-AssetScriptDeniedOrder"></a>
 #### AssetScriptDeniedOrder
 
-* Code: 11536130
-* Object: _asset_ == (11 == `11536130) >> 20 & 0x7FF`
-* Part: _script_ == (7 == `11536130) >> 8 & 0xFFF`
-* Class: _denied_ == (2 == `11536130) & 0xFF`
+Code: 11536130
 
 ##### Sample
 
@@ -1135,21 +1000,18 @@
 <a id="error-AssetScriptUnexpectResult"></a>
 #### AssetScriptUnexpectResult
 
-* Code: 11536132
-* Object: _asset_ == (11 == `11536132) >> 20 & 0x7FF`
-* Part: _script_ == (7 == `11536132) >> 8 & 0xFFF`
-* Class: _unexpected_ == (4 == `11536132) & 0xFF`
+Code: 11536132
 
 ##### Sample
 
 ```json
 {
-  "template" : "The asset's script of {{assetId}} is broken, please contact with the owner. The returned object is '{{invalidObject}}'",
+  "template" : "The asset's script of {{assetId}} is broken, please contact with the owner. The returned object is '{{returnedObject}}'",
   "error" : 11536132,
   "message" : "The asset's script of BzgirMH is broken, please contact with the owner. The returned object is 'some string'",
   "params" : {
     "assetId" : "BzgirMH",
-    "invalidObject" : "some string"
+    "returnedObject" : "some string"
   }
 }
 ```
@@ -1157,10 +1019,7 @@
 <a id="error-AmountAssetBlacklisted"></a>
 #### AmountAssetBlacklisted
 
-* Code: 11538181
-* Object: _asset_ == (11 == `11538181) >> 20 & 0x7FF`
-* Part: _amount_ == (15 == `11538181) >> 8 & 0xFFF`
-* Class: _blacklisted_ == (5 == `11538181) & 0xFF`
+Code: 11538181
 
 ##### Sample
 
@@ -1178,10 +1037,7 @@
 <a id="error-PriceAssetBlacklisted"></a>
 #### PriceAssetBlacklisted
 
-* Code: 11538437
-* Object: _asset_ == (11 == `11538437) >> 20 & 0x7FF`
-* Part: _price_ == (16 == `11538437) >> 8 & 0xFFF`
-* Class: _blacklisted_ == (5 == `11538437) & 0xFF`
+Code: 11538437
 
 ##### Sample
 
@@ -1199,10 +1055,7 @@
 <a id="error-FeeAssetBlacklisted"></a>
 #### FeeAssetBlacklisted
 
-* Code: 11538693
-* Object: _asset_ == (11 == `11538693) >> 20 & 0x7FF`
-* Part: _fee_ == (17 == `11538693) >> 8 & 0xFFF`
-* Class: _blacklisted_ == (5 == `11538693) & 0xFF`
+Code: 11538693
 
 ##### Sample
 
@@ -1223,10 +1076,7 @@
 <a id="error-OrderBookBroken"></a>
 #### OrderBookBroken
 
-* Code: 8388609
-* Object: _orderBook_ == (8 == `8388609) >> 20 & 0x7FF`
-* Part: _common_ == (0 == `8388609) >> 8 & 0xFFF`
-* Class: _broken_ == (1 == `8388609) & 0xFF`
+Code: 8388609
 
 ##### Sample
 
@@ -1247,10 +1097,7 @@
 <a id="error-OrderBookUnexpectedState"></a>
 #### OrderBookUnexpectedState
 
-* Code: 8388612
-* Object: _orderBook_ == (8 == `8388612) >> 20 & 0x7FF`
-* Part: _common_ == (0 == `8388612) >> 8 & 0xFFF`
-* Class: _unexpected_ == (4 == `8388612) & 0xFF`
+Code: 8388612
 
 ##### Sample
 
@@ -1271,10 +1118,7 @@
 <a id="error-OrderBookStopped"></a>
 #### OrderBookStopped
 
-* Code: 8388624
-* Object: _orderBook_ == (8 == `8388624) >> 20 & 0x7FF`
-* Part: _common_ == (0 == `8388624) >> 8 & 0xFFF`
-* Class: _disabled_ == (16 == `8388624) & 0xFF`
+Code: 8388624
 
 ##### Sample
 
