@@ -90,21 +90,22 @@
 | 38 | 9441026 | order | amount | denied | [OrderInvalidAmount](#error-OrderInvalidAmount) |
 | 39 | 9441282 | order | price | denied | [OrderInvalidPrice](#error-OrderInvalidPrice) |
 | 40 | 9441284 | order | price | unexpected | [PriceLastDecimalsMustBeZero](#error-PriceLastDecimalsMustBeZero) |
-| 41 | 9441295 | order | price | outOfBound | [DeviantOrderPrice](#error-DeviantOrderPrice) |
-| 42 | 9441540 | order | fee | unexpected | [UnexpectedFeeAsset](#error-UnexpectedFeeAsset) |
-| 43 | 9441542 | order | fee | notEnough | [FeeNotEnough](#error-FeeNotEnough) |
-| 44 | 9441551 | order | fee | outOfBound | [DeviantOrderMatcherFee](#error-DeviantOrderMatcherFee) |
-| 45 | 9441798 | order | expiration | notEnough | [WrongExpiration](#error-WrongExpiration) |
-| 46 | 11534337 | asset | common | broken | [InvalidAsset](#error-InvalidAsset) |
-| 47 | 11534341 | asset | common | blacklisted | [AssetBlacklisted](#error-AssetBlacklisted) |
-| 48 | 11534345 | asset | common | notFound | [AssetNotFound](#error-AssetNotFound) |
-| 49 | 11536128 | asset | script | common | [AssetScriptReturnedError](#error-AssetScriptReturnedError) |
-| 50 | 11536129 | asset | script | broken | [AssetScriptException](#error-AssetScriptException) |
-| 51 | 11536130 | asset | script | denied | [AssetScriptDeniedOrder](#error-AssetScriptDeniedOrder) |
-| 52 | 11536132 | asset | script | unexpected | [AssetScriptUnexpectResult](#error-AssetScriptUnexpectResult) |
-| 53 | 11538181 | asset | amount | blacklisted | [AmountAssetBlacklisted](#error-AmountAssetBlacklisted) |
-| 54 | 11538437 | asset | price | blacklisted | [PriceAssetBlacklisted](#error-PriceAssetBlacklisted) |
-| 55 | 11538693 | asset | fee | blacklisted | [FeeAssetBlacklisted](#error-FeeAssetBlacklisted) |
+| 41 | 9441286 | order | price | notEnough | [OrderInvalidPriceLevel](#error-OrderInvalidPriceLevel) |
+| 42 | 9441295 | order | price | outOfBound | [DeviantOrderPrice](#error-DeviantOrderPrice) |
+| 43 | 9441540 | order | fee | unexpected | [UnexpectedFeeAsset](#error-UnexpectedFeeAsset) |
+| 44 | 9441542 | order | fee | notEnough | [FeeNotEnough](#error-FeeNotEnough) |
+| 45 | 9441551 | order | fee | outOfBound | [DeviantOrderMatcherFee](#error-DeviantOrderMatcherFee) |
+| 46 | 9441798 | order | expiration | notEnough | [WrongExpiration](#error-WrongExpiration) |
+| 47 | 11534337 | asset | common | broken | [InvalidAsset](#error-InvalidAsset) |
+| 48 | 11534341 | asset | common | blacklisted | [AssetBlacklisted](#error-AssetBlacklisted) |
+| 49 | 11534345 | asset | common | notFound | [AssetNotFound](#error-AssetNotFound) |
+| 50 | 11536128 | asset | script | common | [AssetScriptReturnedError](#error-AssetScriptReturnedError) |
+| 51 | 11536129 | asset | script | broken | [AssetScriptException](#error-AssetScriptException) |
+| 52 | 11536130 | asset | script | denied | [AssetScriptDeniedOrder](#error-AssetScriptDeniedOrder) |
+| 53 | 11536132 | asset | script | unexpected | [AssetScriptUnexpectResult](#error-AssetScriptUnexpectResult) |
+| 54 | 11538181 | asset | amount | blacklisted | [AmountAssetBlacklisted](#error-AmountAssetBlacklisted) |
+| 55 | 11538437 | asset | price | blacklisted | [PriceAssetBlacklisted](#error-PriceAssetBlacklisted) |
+| 56 | 11538693 | asset | fee | blacklisted | [FeeAssetBlacklisted](#error-FeeAssetBlacklisted) |
 
 ## Detailed errors
 
@@ -510,9 +511,9 @@ Code: 9441026
 
 ```json
 {
-  "template" : "The order's amount {{amount}} does not meet matcher requirements: max amount = {{max}}, min amount = {{min}}, step amount = {{step}}",
+  "template" : "The order's amount {{amount}} does not meet matcher's requirements: max amount = {{max}}, min amount = {{min}}, step amount = {{step}}",
   "error" : 9441026,
-  "message" : "The order's amount 0.00000005 BzgirMH does not meet matcher requirements: max amount = 6, min amount = 6, step amount = 6",
+  "message" : "The order's amount 0.00000005 BzgirMH does not meet matcher's requirements: max amount = 6, min amount = 6, step amount = 6",
   "params" : {
     "amount" : {
       "volume" : "0.00000005",
@@ -534,9 +535,9 @@ Code: 9441282
 
 ```json
 {
-  "template" : "The order's price {{price}} does not meet matcher requirements: max price = {{max}}, min price = {{min}}, step price = {{step}}",
+  "template" : "The order's price {{price}} does not meet matcher's requirements: max price = {{max}}, min price = {{min}}, step price = {{step}}",
   "error" : 9441282,
-  "message" : "The order's price 0.00000005 does not meet matcher requirements: max price = 6, min price = 6, step price = 6",
+  "message" : "The order's price 0.00000005 does not meet matcher's requirements: max price = 6, min price = 6, step price = 6",
   "params" : {
     "min" : "6",
     "max" : "6",
@@ -560,6 +561,25 @@ Code: 9441284
   "message" : "Invalid price, last 4 digits must be 0",
   "params" : {
     "insignificantDecimals" : 4
+  }
+}
+```
+
+<a id="error-OrderInvalidPriceLevel"></a>
+#### OrderInvalidPriceLevel
+
+Code: 9441286
+
+##### Sample
+
+```json
+{
+  "template" : "The buy order's price {{price}} does not meet matcher's requirements: price >= {{tickSize}} (actual tick size). Orders can not be placed into level with price 0",
+  "error" : 9441286,
+  "message" : "The buy order's price 0.00000005 does not meet matcher's requirements: price >= 0.00000005 (actual tick size). Orders can not be placed into level with price 0",
+  "params" : {
+    "price" : "0.00000005",
+    "tickSize" : "0.00000005"
   }
 }
 ```
