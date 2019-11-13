@@ -21,7 +21,8 @@
 | 17 | 16 | price |
 | 18 | 17 | fee |
 | 19 | 18 | expiration |
-| 20 | 100 | producer |
+| 20 | 20 | rate |
+| 21 | 100 | producer |
 
 ## List of error classes
 
@@ -106,6 +107,10 @@
 | 54 | 11538181 | asset | amount | blacklisted | [AmountAssetBlacklisted](#error-AmountAssetBlacklisted) |
 | 55 | 11538437 | asset | price | blacklisted | [PriceAssetBlacklisted](#error-PriceAssetBlacklisted) |
 | 56 | 11538693 | asset | fee | blacklisted | [FeeAssetBlacklisted](#error-FeeAssetBlacklisted) |
+| 57 | 20971521 | rate | common | broken | [InvalidRateInput](#error-InvalidRateInput) |
+| 58 | 20971529 | rate | common | notFound | [RateNotFound](#error-RateNotFound) |
+| 59 | 20971531 | rate | common | immutable | [WavesImmutableRate](#error-WavesImmutableRate) |
+| 60 | 20971535 | rate | common | outOfBound | [NonPositiveAssetRate](#error-NonPositiveAssetRate) |
 
 ## Detailed errors
 
@@ -223,6 +228,75 @@ Code: 5245184
   "params" : {
     "details" : "some string"
   }
+}
+```
+
+
+### Rate errors
+
+<a id="error-InvalidRateInput"></a>
+#### InvalidRateInput
+
+Code: 20971521
+
+##### Sample
+
+```json
+{
+  "template" : "Invalid input for the asset rate",
+  "error" : 20971521,
+  "message" : "Invalid input for the asset rate"
+}
+```
+
+<a id="error-RateNotFound"></a>
+#### RateNotFound
+
+Code: 20971529
+
+##### Sample
+
+```json
+{
+  "template" : "The rate for the asset {{assetId}} was not specified",
+  "error" : 20971529,
+  "message" : "The rate for the asset WAVES was not specified",
+  "params" : {
+    "assetId" : "WAVES"
+  }
+}
+```
+
+<a id="error-WavesImmutableRate"></a>
+#### WavesImmutableRate
+
+Code: 20971531
+
+##### Sample
+
+```json
+{
+  "template" : "The rate for {{assetId}} cannot be changed",
+  "error" : 20971531,
+  "message" : "The rate for WAVES cannot be changed",
+  "params" : {
+    "assetId" : "WAVES"
+  }
+}
+```
+
+<a id="error-NonPositiveAssetRate"></a>
+#### NonPositiveAssetRate
+
+Code: 20971535
+
+##### Sample
+
+```json
+{
+  "template" : "Asset rate should be positive",
+  "error" : 20971535,
+  "message" : "Asset rate should be positive"
 }
 ```
 
