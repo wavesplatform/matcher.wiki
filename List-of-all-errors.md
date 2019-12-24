@@ -21,8 +21,9 @@
 | 17 | 16 | price |
 | 18 | 17 | fee |
 | 19 | 18 | expiration |
-| 20 | 20 | rate |
-| 21 | 100 | producer |
+| 20 | 19 | marketOrder |
+| 21 | 20 | rate |
+| 22 | 100 | producer |
 
 ## List of error classes
 
@@ -57,60 +58,62 @@
 | 4 | 528 | common | feature | disabled | [FeatureDisabled](#error-FeatureDisabled) |
 | 5 | 3076 | common | pubKey | unexpected | [UnexpectedMatcherPublicKey](#error-UnexpectedMatcherPublicKey) |
 | 6 | 25601 | common | producer | broken | [CanNotPersistEvent](#error-CanNotPersistEvent) |
-| 7 | 1048580 | request | common | unexpected | [CancelRequestIsIncomplete](#error-CancelRequestIsIncomplete) |
-| 8 | 1048590 | request | common | stopping | [RequestTimeout](#error-RequestTimeout) |
-| 9 | 1051904 | request | signature | common | [RequestInvalidSignature](#error-RequestInvalidSignature) |
-| 10 | 2097923 | feature | account | unsupported | [AccountFeatureUnsupported](#error-AccountFeatureUnsupported) |
-| 11 | 2099459 | feature | order | unsupported | [OrderVersionUnsupported](#error-OrderVersionUnsupported) |
-| 12 | 2099971 | feature | asset | unsupported | [AssetFeatureUnsupported](#error-AssetFeatureUnsupported) |
-| 13 | 3145733 | account | common | blacklisted | [AddressIsBlacklisted](#error-AddressIsBlacklisted) |
-| 14 | 3147270 | account | balance | notEnough | [BalanceNotEnough](#error-BalanceNotEnough) |
-| 15 | 3147520 | account | script | common | [AccountScriptReturnedError](#error-AccountScriptReturnedError) |
-| 16 | 3147521 | account | script | broken | [AccountScriptException](#error-AccountScriptException) |
-| 17 | 3147522 | account | script | denied | [AccountScriptDeniedOrder](#error-AccountScriptDeniedOrder) |
-| 18 | 3147524 | account | script | unexpected | [AccountScriptUnexpectResult](#error-AccountScriptUnexpectResult) |
-| 19 | 3148035 | account | order | unsupported | [AccountNotSupportOrderVersion](#error-AccountNotSupportOrderVersion) |
-| 20 | 3148039 | account | order | limitReached | [ActiveOrdersLimitReached](#error-ActiveOrdersLimitReached) |
-| 21 | 3148040 | account | order | duplicate | [OrderDuplicate](#error-OrderDuplicate) |
-| 22 | 5245184 | exchangeTx | order | common | [CanNotCreateExchangeTransaction](#error-CanNotCreateExchangeTransaction) |
-| 23 | 8388609 | orderBook | common | broken | [OrderBookBroken](#error-OrderBookBroken) |
-| 24 | 8388612 | orderBook | common | unexpected | [OrderBookUnexpectedState](#error-OrderBookUnexpectedState) |
-| 25 | 8388624 | orderBook | common | disabled | [OrderBookStopped](#error-OrderBookStopped) |
-| 26 | 9437184 | order | common | common | [OrderCommonValidationFailed](#error-OrderCommonValidationFailed) |
-| 27 | 9437191 | order | common | limitReached | [OrderFull](#error-OrderFull) |
-| 28 | 9437193 | order | common | notFound | [OrderNotFound](#error-OrderNotFound) |
-| 29 | 9437194 | order | common | canceled | [OrderCanceled](#error-OrderCanceled) |
-| 30 | 9437195 | order | common | immutable | [OrderFinalized](#error-OrderFinalized) |
-| 31 | 9439746 | order | version | denied | [OrderVersionDenied](#error-OrderVersionDenied) |
-| 32 | 9439747 | order | version | unsupported | [UnsupportedOrderVersion](#error-UnsupportedOrderVersion) |
-| 33 | 9440260 | order | pubKey | unexpected | [UnexpectedSender](#error-UnexpectedSender) |
-| 34 | 9440512 | order | signature | common | [OrderInvalidSignature](#error-OrderInvalidSignature) |
-| 35 | 9440770 | order | assetPair | denied | [AssetPairIsDenied](#error-AssetPairIsDenied) |
-| 36 | 9440771 | order | assetPair | unsupported | [OrderAssetPairReversed](#error-OrderAssetPairReversed) |
-| 37 | 9440776 | order | assetPair | duplicate | [AssetPairSameAssets](#error-AssetPairSameAssets) |
-| 38 | 9441026 | order | amount | denied | [OrderInvalidAmount](#error-OrderInvalidAmount) |
-| 39 | 9441282 | order | price | denied | [OrderInvalidPrice](#error-OrderInvalidPrice) |
-| 40 | 9441284 | order | price | unexpected | [PriceLastDecimalsMustBeZero](#error-PriceLastDecimalsMustBeZero) |
-| 41 | 9441286 | order | price | notEnough | [OrderInvalidPriceLevel](#error-OrderInvalidPriceLevel) |
-| 42 | 9441295 | order | price | outOfBound | [DeviantOrderPrice](#error-DeviantOrderPrice) |
-| 43 | 9441540 | order | fee | unexpected | [UnexpectedFeeAsset](#error-UnexpectedFeeAsset) |
-| 44 | 9441542 | order | fee | notEnough | [FeeNotEnough](#error-FeeNotEnough) |
-| 45 | 9441551 | order | fee | outOfBound | [DeviantOrderMatcherFee](#error-DeviantOrderMatcherFee) |
-| 46 | 9441798 | order | expiration | notEnough | [WrongExpiration](#error-WrongExpiration) |
-| 47 | 11534337 | asset | common | broken | [InvalidAsset](#error-InvalidAsset) |
-| 48 | 11534341 | asset | common | blacklisted | [AssetBlacklisted](#error-AssetBlacklisted) |
-| 49 | 11534345 | asset | common | notFound | [AssetNotFound](#error-AssetNotFound) |
-| 50 | 11536128 | asset | script | common | [AssetScriptReturnedError](#error-AssetScriptReturnedError) |
-| 51 | 11536129 | asset | script | broken | [AssetScriptException](#error-AssetScriptException) |
-| 52 | 11536130 | asset | script | denied | [AssetScriptDeniedOrder](#error-AssetScriptDeniedOrder) |
-| 53 | 11536132 | asset | script | unexpected | [AssetScriptUnexpectResult](#error-AssetScriptUnexpectResult) |
-| 54 | 11538181 | asset | amount | blacklisted | [AmountAssetBlacklisted](#error-AmountAssetBlacklisted) |
-| 55 | 11538437 | asset | price | blacklisted | [PriceAssetBlacklisted](#error-PriceAssetBlacklisted) |
-| 56 | 11538693 | asset | fee | blacklisted | [FeeAssetBlacklisted](#error-FeeAssetBlacklisted) |
-| 57 | 20971521 | rate | common | broken | [InvalidRateInput](#error-InvalidRateInput) |
-| 58 | 20971529 | rate | common | notFound | [RateNotFound](#error-RateNotFound) |
-| 59 | 20971531 | rate | common | immutable | [WavesImmutableRate](#error-WavesImmutableRate) |
-| 60 | 20971535 | rate | common | outOfBound | [NonPositiveAssetRate](#error-NonPositiveAssetRate) |
+| 7 | 1048577 | request | common | broken | [InvalidJson](#error-InvalidJson) |
+| 8 | 1048580 | request | common | unexpected | [CancelRequestIsIncomplete](#error-CancelRequestIsIncomplete) |
+| 9 | 1048590 | request | common | stopping | [RequestTimeout](#error-RequestTimeout) |
+| 10 | 1051904 | request | signature | common | [RequestInvalidSignature](#error-RequestInvalidSignature) |
+| 11 | 2097923 | feature | account | unsupported | [AccountFeatureUnsupported](#error-AccountFeatureUnsupported) |
+| 12 | 2099459 | feature | order | unsupported | [OrderVersionUnsupported](#error-OrderVersionUnsupported) |
+| 13 | 2099971 | feature | asset | unsupported | [AssetFeatureUnsupported](#error-AssetFeatureUnsupported) |
+| 14 | 3145733 | account | common | blacklisted | [AddressIsBlacklisted](#error-AddressIsBlacklisted) |
+| 15 | 3147270 | account | balance | notEnough | [BalanceNotEnough](#error-BalanceNotEnough) |
+| 16 | 3147520 | account | script | common | [AccountScriptReturnedError](#error-AccountScriptReturnedError) |
+| 17 | 3147521 | account | script | broken | [AccountScriptException](#error-AccountScriptException) |
+| 18 | 3147522 | account | script | denied | [AccountScriptDeniedOrder](#error-AccountScriptDeniedOrder) |
+| 19 | 3147524 | account | script | unexpected | [AccountScriptUnexpectResult](#error-AccountScriptUnexpectResult) |
+| 20 | 3148035 | account | order | unsupported | [AccountNotSupportOrderVersion](#error-AccountNotSupportOrderVersion) |
+| 21 | 3148039 | account | order | limitReached | [ActiveOrdersLimitReached](#error-ActiveOrdersLimitReached) |
+| 22 | 3148040 | account | order | duplicate | [OrderDuplicate](#error-OrderDuplicate) |
+| 23 | 5245184 | exchangeTx | order | common | [CanNotCreateExchangeTransaction](#error-CanNotCreateExchangeTransaction) |
+| 24 | 8388609 | orderBook | common | broken | [OrderBookBroken](#error-OrderBookBroken) |
+| 25 | 8388612 | orderBook | common | unexpected | [OrderBookUnexpectedState](#error-OrderBookUnexpectedState) |
+| 26 | 8388624 | orderBook | common | disabled | [OrderBookStopped](#error-OrderBookStopped) |
+| 27 | 9437184 | order | common | common | [OrderCommonValidationFailed](#error-OrderCommonValidationFailed) |
+| 28 | 9437191 | order | common | limitReached | [OrderFull](#error-OrderFull) |
+| 29 | 9437193 | order | common | notFound | [OrderNotFound](#error-OrderNotFound) |
+| 30 | 9437194 | order | common | canceled | [OrderCanceled](#error-OrderCanceled) |
+| 31 | 9437195 | order | common | immutable | [OrderFinalized](#error-OrderFinalized) |
+| 32 | 9439746 | order | version | denied | [OrderVersionDenied](#error-OrderVersionDenied) |
+| 33 | 9439747 | order | version | unsupported | [UnsupportedOrderVersion](#error-UnsupportedOrderVersion) |
+| 34 | 9440260 | order | pubKey | unexpected | [UnexpectedSender](#error-UnexpectedSender) |
+| 35 | 9440512 | order | signature | common | [OrderInvalidSignature](#error-OrderInvalidSignature) |
+| 36 | 9440770 | order | assetPair | denied | [AssetPairIsDenied](#error-AssetPairIsDenied) |
+| 37 | 9440771 | order | assetPair | unsupported | [OrderAssetPairReversed](#error-OrderAssetPairReversed) |
+| 38 | 9440776 | order | assetPair | duplicate | [AssetPairSameAssets](#error-AssetPairSameAssets) |
+| 39 | 9441026 | order | amount | denied | [OrderInvalidAmount](#error-OrderInvalidAmount) |
+| 40 | 9441282 | order | price | denied | [OrderInvalidPrice](#error-OrderInvalidPrice) |
+| 41 | 9441284 | order | price | unexpected | [PriceLastDecimalsMustBeZero](#error-PriceLastDecimalsMustBeZero) |
+| 42 | 9441286 | order | price | notEnough | [OrderInvalidPriceLevel](#error-OrderInvalidPriceLevel) |
+| 43 | 9441295 | order | price | outOfBound | [DeviantOrderPrice](#error-DeviantOrderPrice) |
+| 44 | 9441540 | order | fee | unexpected | [UnexpectedFeeAsset](#error-UnexpectedFeeAsset) |
+| 45 | 9441542 | order | fee | notEnough | [FeeNotEnough](#error-FeeNotEnough) |
+| 46 | 9441551 | order | fee | outOfBound | [DeviantOrderMatcherFee](#error-DeviantOrderMatcherFee) |
+| 47 | 9441798 | order | expiration | notEnough | [WrongExpiration](#error-WrongExpiration) |
+| 48 | 11534337 | asset | common | broken | [InvalidAsset](#error-InvalidAsset) |
+| 49 | 11534341 | asset | common | blacklisted | [AssetBlacklisted](#error-AssetBlacklisted) |
+| 50 | 11534345 | asset | common | notFound | [AssetNotFound](#error-AssetNotFound) |
+| 51 | 11536128 | asset | script | common | [AssetScriptReturnedError](#error-AssetScriptReturnedError) |
+| 52 | 11536129 | asset | script | broken | [AssetScriptException](#error-AssetScriptException) |
+| 53 | 11536130 | asset | script | denied | [AssetScriptDeniedOrder](#error-AssetScriptDeniedOrder) |
+| 54 | 11536132 | asset | script | unexpected | [AssetScriptUnexpectResult](#error-AssetScriptUnexpectResult) |
+| 55 | 11538181 | asset | amount | blacklisted | [AmountAssetBlacklisted](#error-AmountAssetBlacklisted) |
+| 56 | 11538437 | asset | price | blacklisted | [PriceAssetBlacklisted](#error-PriceAssetBlacklisted) |
+| 57 | 11538693 | asset | fee | blacklisted | [FeeAssetBlacklisted](#error-FeeAssetBlacklisted) |
+| 58 | 19922960 | marketOrder | common | disabled | [MarketOrderCancel](#error-MarketOrderCancel) |
+| 59 | 19927055 | marketOrder | price | outOfBound | [InvalidMarketOrderPrice](#error-InvalidMarketOrderPrice) |
+| 60 | 20971529 | rate | common | notFound | [RateNotFound](#error-RateNotFound) |
+| 61 | 20971531 | rate | common | immutable | [WavesImmutableRate](#error-WavesImmutableRate) |
+| 62 | 20971535 | rate | common | outOfBound | [NonPositiveAssetRate](#error-NonPositiveAssetRate) |
 
 ## Detailed errors
 
@@ -234,21 +237,6 @@ Code: 5245184
 
 ### Rate errors
 
-<a id="error-InvalidRateInput"></a>
-#### InvalidRateInput
-
-Code: 20971521
-
-##### Sample
-
-```json
-{
-  "template" : "Invalid input for the asset rate",
-  "error" : 20971521,
-  "message" : "Invalid input for the asset rate"
-}
-```
-
 <a id="error-RateNotFound"></a>
 #### RateNotFound
 
@@ -302,6 +290,24 @@ Code: 20971535
 
 
 ### Request errors
+
+<a id="error-InvalidJson"></a>
+#### InvalidJson
+
+Code: 1048577
+
+##### Sample
+
+```json
+{
+  "template" : "The provided JSON contains invalid fields: {{invalidFields}}. Check the documentation",
+  "error" : 1048577,
+  "message" : "The provided JSON contains invalid fields: some string. Check the documentation",
+  "params" : {
+    "invalidFields" : [ "some string" ]
+  }
+}
+```
 
 <a id="error-CancelRequestIsIncomplete"></a>
 #### CancelRequestIsIncomplete
@@ -667,13 +673,13 @@ Code: 9441295
 
 ```json
 {
-  "template" : "The order's price {{price}} is out of deviation bounds (max profit: {{maxProfit}}% and max loss: {{maxLoss}}% in relation to the best bid/ask)",
+  "template" : "The buy order's price {{price}} is out of deviation bounds. It should meet the following matcher's requirements: {{bestBidPercent}}% of best bid price <= order price <= {{bestAskPercent}}% of best ask price",
   "error" : 9441295,
-  "message" : "The order's price 0.00000005 is out of deviation bounds (max profit: 6% and max loss: 6% in relation to the best bid/ask)",
+  "message" : "The buy order's price 0.00000005 is out of deviation bounds. It should meet the following matcher's requirements: 94% of best bid price <= order price <= 106% of best ask price",
   "params" : {
+    "bestBidPercent" : "94",
     "price" : "0.00000005",
-    "maxProfit" : "6",
-    "maxLoss" : "6"
+    "bestAskPercent" : "106"
   }
 }
 ```
@@ -687,11 +693,10 @@ Code: 9441540
 
 ```json
 {
-  "template" : "Required one of the following fee asset: {{required}}. But given {{given}}",
+  "template" : "Required one of the following fee asset: {{required}}. But given \"WAVES\" as Base58 string. Remove this field if you want to specify WAVES in JSON",
   "error" : 9441540,
-  "message" : "Required one of the following fee asset: WAVES. But given WAVES",
+  "message" : "Required one of the following fee asset: WAVES. But given \"WAVES\" as Base58 string. Remove this field if you want to specify WAVES in JSON",
   "params" : {
-    "given" : "WAVES",
     "required" : [ "WAVES" ]
   }
 }
@@ -731,15 +736,15 @@ Code: 9441551
 
 ```json
 {
-  "template" : "The order's matcher fee {{matcherFee}} is out of deviation bounds (max deviation: {{maxDeviation}}% in relation to the best bid/ask)",
+  "template" : "The buy order's matcher fee {{matcherFee}} is out of deviation bounds. It should meet the following matcher's requirements: matcher fee >= {{bestAskFeePercent}}% of fee which should be paid in case of matching with best ask",
   "error" : 9441551,
-  "message" : "The order's matcher fee 0.00000005 WAVES is out of deviation bounds (max deviation: 6% in relation to the best bid/ask)",
+  "message" : "The buy order's matcher fee 0.00000005 WAVES is out of deviation bounds. It should meet the following matcher's requirements: matcher fee >= 94% of fee which should be paid in case of matching with best ask",
   "params" : {
     "matcherFee" : {
       "volume" : "0.00000005",
       "assetId" : "WAVES"
     },
-    "maxDeviation" : "6"
+    "bestAskFeePercent" : "94"
   }
 }
 ```
@@ -1251,6 +1256,45 @@ Code: 8388624
       "amountAsset" : "BzgirMH",
       "priceAsset" : null
     }
+  }
+}
+```
+
+
+### MarketOrder errors
+
+<a id="error-MarketOrderCancel"></a>
+#### MarketOrderCancel
+
+Code: 19922960
+
+##### Sample
+
+```json
+{
+  "template" : "The market order {{id}} cannot be cancelled manually",
+  "error" : 19922960,
+  "message" : "The market order 4jSaBhDPm3 cannot be cancelled manually",
+  "params" : {
+    "id" : "4jSaBhDPm3"
+  }
+}
+```
+
+<a id="error-InvalidMarketOrderPrice"></a>
+#### InvalidMarketOrderPrice
+
+Code: 19927055
+
+##### Sample
+
+```json
+{
+  "template" : "Price of the buy market order ({{orderPrice}}) is too low for its full execution with the current market state",
+  "error" : 19927055,
+  "message" : "Price of the buy market order (0.00000005) is too low for its full execution with the current market state",
+  "params" : {
+    "orderPrice" : "0.00000005"
   }
 }
 ```
