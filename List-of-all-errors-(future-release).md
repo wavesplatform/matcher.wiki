@@ -23,9 +23,15 @@
 | 19 | 18 | expiration |
 | 20 | 19 | marketOrder |
 | 21 | 20 | rate |
-| 22 | 100 | producer |
-| 23 | 101 | connectivity |
-| 24 | 102 | auth |
+| 22 | 21 | tpe |
+| 23 | 22 | network |
+| 24 | 100 | producer |
+| 25 | 101 | connectivity |
+| 26 | 102 | auth |
+| 27 | 103 | params |
+| 28 | 104 | webSocket |
+| 29 | 105 | token |
+| 30 | 106 | payload |
 
 ## List of error classes
 
@@ -62,65 +68,78 @@
 | 5 | 528 | common | feature | disabled | [FeatureDisabled](#error-FeatureDisabled) |
 | 6 | 3076 | common | pubKey | unexpected | [UnexpectedMatcherPublicKey](#error-UnexpectedMatcherPublicKey) |
 | 7 | 25601 | common | producer | broken | [CanNotPersistEvent](#error-CanNotPersistEvent) |
-| 8 | 1048577 | request | common | broken | [InvalidJson](#error-InvalidJson) |
-| 9 | 1048580 | request | common | unexpected | [CancelRequestIsIncomplete](#error-CancelRequestIsIncomplete) |
-| 10 | 1048590 | request | common | stopping | [RequestTimeout](#error-RequestTimeout) |
-| 11 | 1051904 | request | signature | common | [RequestInvalidSignature](#error-RequestInvalidSignature) |
-| 12 | 2097923 | feature | account | unsupported | [AccountFeatureUnsupported](#error-AccountFeatureUnsupported) |
-| 13 | 2099459 | feature | order | unsupported | [OrderVersionUnsupported](#error-OrderVersionUnsupported) |
-| 14 | 2099971 | feature | asset | unsupported | [AssetFeatureUnsupported](#error-AssetFeatureUnsupported) |
-| 15 | 3145733 | account | common | blacklisted | [AddressIsBlacklisted](#error-AddressIsBlacklisted) |
-| 16 | 3147270 | account | balance | notEnough | [BalanceNotEnough](#error-BalanceNotEnough) |
-| 17 | 3147520 | account | script | common | [AccountScriptReturnedError](#error-AccountScriptReturnedError) |
-| 18 | 3147521 | account | script | broken | [AccountScriptException](#error-AccountScriptException) |
-| 19 | 3147522 | account | script | denied | [AccountScriptDeniedOrder](#error-AccountScriptDeniedOrder) |
-| 20 | 3147524 | account | script | unexpected | [AccountScriptUnexpectResult](#error-AccountScriptUnexpectResult) |
-| 21 | 3148035 | account | order | unsupported | [AccountNotSupportOrderVersion](#error-AccountNotSupportOrderVersion) |
-| 22 | 3148039 | account | order | limitReached | [ActiveOrdersLimitReached](#error-ActiveOrdersLimitReached) |
-| 23 | 3148040 | account | order | duplicate | [OrderDuplicate](#error-OrderDuplicate) |
-| 24 | 5245184 | exchangeTx | order | common | [CanNotCreateExchangeTransaction](#error-CanNotCreateExchangeTransaction) |
-| 25 | 8388609 | orderBook | common | broken | [OrderBookBroken](#error-OrderBookBroken) |
-| 26 | 8388612 | orderBook | common | unexpected | [OrderBookUnexpectedState](#error-OrderBookUnexpectedState) |
-| 27 | 8388624 | orderBook | common | disabled | [OrderBookStopped](#error-OrderBookStopped) |
-| 28 | 9437184 | order | common | common | [OrderCommonValidationFailed](#error-OrderCommonValidationFailed) |
-| 29 | 9437191 | order | common | limitReached | [OrderFull](#error-OrderFull) |
-| 30 | 9437193 | order | common | notFound | [OrderNotFound](#error-OrderNotFound) |
-| 31 | 9437194 | order | common | canceled | [OrderCanceled](#error-OrderCanceled) |
-| 32 | 9437195 | order | common | immutable | [OrderFinalized](#error-OrderFinalized) |
-| 33 | 9439746 | order | version | denied | [OrderVersionDenied](#error-OrderVersionDenied) |
-| 34 | 9439747 | order | version | unsupported | [UnsupportedOrderVersion](#error-UnsupportedOrderVersion) |
-| 35 | 9440260 | order | pubKey | unexpected | [UnexpectedSender](#error-UnexpectedSender) |
-| 36 | 9440512 | order | signature | common | [OrderInvalidSignature](#error-OrderInvalidSignature) |
-| 37 | 9440770 | order | assetPair | denied | [AssetPairIsDenied](#error-AssetPairIsDenied) |
-| 38 | 9440771 | order | assetPair | unsupported | [OrderAssetPairReversed](#error-OrderAssetPairReversed) |
-| 39 | 9440776 | order | assetPair | duplicate | [AssetPairSameAssets](#error-AssetPairSameAssets) |
-| 40 | 9441026 | order | amount | denied | [OrderInvalidAmount](#error-OrderInvalidAmount) |
-| 41 | 9441282 | order | price | denied | [OrderInvalidPrice](#error-OrderInvalidPrice) |
-| 42 | 9441284 | order | price | unexpected | [PriceLastDecimalsMustBeZero](#error-PriceLastDecimalsMustBeZero) |
-| 43 | 9441286 | order | price | notEnough | [OrderInvalidPriceLevel](#error-OrderInvalidPriceLevel) |
-| 44 | 9441295 | order | price | outOfBound | [DeviantOrderPrice](#error-DeviantOrderPrice) |
-| 45 | 9441540 | order | fee | unexpected | [UnexpectedFeeAsset](#error-UnexpectedFeeAsset) |
-| 46 | 9441542 | order | fee | notEnough | [FeeNotEnough](#error-FeeNotEnough) |
-| 47 | 9441551 | order | fee | outOfBound | [DeviantOrderMatcherFee](#error-DeviantOrderMatcherFee) |
-| 48 | 9441798 | order | expiration | notEnough | [WrongExpiration](#error-WrongExpiration) |
-| 49 | 11534337 | asset | common | broken | [InvalidAsset](#error-InvalidAsset) |
-| 50 | 11534341 | asset | common | blacklisted | [AssetBlacklisted](#error-AssetBlacklisted) |
-| 51 | 11534345 | asset | common | notFound | [AssetNotFound](#error-AssetNotFound) |
-| 52 | 11536128 | asset | script | common | [AssetScriptReturnedError](#error-AssetScriptReturnedError) |
-| 53 | 11536129 | asset | script | broken | [AssetScriptException](#error-AssetScriptException) |
-| 54 | 11536130 | asset | script | denied | [AssetScriptDeniedOrder](#error-AssetScriptDeniedOrder) |
-| 55 | 11536132 | asset | script | unexpected | [AssetScriptUnexpectResult](#error-AssetScriptUnexpectResult) |
-| 56 | 11538181 | asset | amount | blacklisted | [AmountAssetBlacklisted](#error-AmountAssetBlacklisted) |
-| 57 | 11538437 | asset | price | blacklisted | [PriceAssetBlacklisted](#error-PriceAssetBlacklisted) |
-| 58 | 11538693 | asset | fee | blacklisted | [FeeAssetBlacklisted](#error-FeeAssetBlacklisted) |
-| 59 | 19922960 | marketOrder | common | disabled | [MarketOrderCancel](#error-MarketOrderCancel) |
-| 60 | 19927055 | marketOrder | price | outOfBound | [InvalidMarketOrderPrice](#error-InvalidMarketOrderPrice) |
-| 61 | 20971529 | rate | common | notFound | [RateNotFound](#error-RateNotFound) |
-| 62 | 20971531 | rate | common | immutable | [WavesImmutableRate](#error-WavesImmutableRate) |
-| 63 | 20971535 | rate | common | outOfBound | [NonPositiveAssetRate](#error-NonPositiveAssetRate) |
-| 64 | 105906177 | connectivity | common | broken | [WavesNodeConnectionBroken](#error-WavesNodeConnectionBroken) |
-| 65 | 106954752 | auth | common | common | [ApiKeyIsNotValid](#error-ApiKeyIsNotValid) |
-| 66 | 106954769 | auth | common | notProvided | [ApiKeyIsNotProvided](#error-ApiKeyIsNotProvided) |
+| 8 | 1048576 | request | common | common | [RequestArgumentInvalid](#error-RequestArgumentInvalid) |
+| 9 | 1048577 | request | common | broken | [InvalidJson](#error-InvalidJson) |
+| 10 | 1048580 | request | common | unexpected | [CancelRequestIsIncomplete](#error-CancelRequestIsIncomplete) |
+| 11 | 1048590 | request | common | stopping | [RequestTimeout](#error-RequestTimeout) |
+| 12 | 1051904 | request | signature | common | [RequestInvalidSignature](#error-RequestInvalidSignature) |
+| 13 | 2097923 | feature | account | unsupported | [AccountFeatureUnsupported](#error-AccountFeatureUnsupported) |
+| 14 | 2099459 | feature | order | unsupported | [OrderVersionUnsupported](#error-OrderVersionUnsupported) |
+| 15 | 2099971 | feature | asset | unsupported | [AssetFeatureUnsupported](#error-AssetFeatureUnsupported) |
+| 16 | 3145733 | account | common | blacklisted | [AddressIsBlacklisted](#error-AddressIsBlacklisted) |
+| 17 | 3147270 | account | balance | notEnough | [BalanceNotEnough](#error-BalanceNotEnough) |
+| 18 | 3147520 | account | script | common | [AccountScriptReturnedError](#error-AccountScriptReturnedError) |
+| 19 | 3147521 | account | script | broken | [AccountScriptException](#error-AccountScriptException) |
+| 20 | 3147522 | account | script | denied | [AccountScriptDeniedOrder](#error-AccountScriptDeniedOrder) |
+| 21 | 3147524 | account | script | unexpected | [AccountScriptUnexpectResult](#error-AccountScriptUnexpectResult) |
+| 22 | 3148035 | account | order | unsupported | [AccountNotSupportOrderVersion](#error-AccountNotSupportOrderVersion) |
+| 23 | 3148039 | account | order | limitReached | [ActiveOrdersLimitReached](#error-ActiveOrdersLimitReached) |
+| 24 | 3148040 | account | order | duplicate | [OrderDuplicate](#error-OrderDuplicate) |
+| 25 | 3148801 | account | pubKey | broken | [UserPublicKeyIsNotValid](#error-UserPublicKeyIsNotValid) |
+| 26 | 5245184 | exchangeTx | order | common | [CanNotCreateExchangeTransaction](#error-CanNotCreateExchangeTransaction) |
+| 27 | 8388609 | orderBook | common | broken | [OrderBookBroken](#error-OrderBookBroken) |
+| 28 | 8388612 | orderBook | common | unexpected | [OrderBookUnexpectedState](#error-OrderBookUnexpectedState) |
+| 29 | 8388624 | orderBook | common | disabled | [OrderBookStopped](#error-OrderBookStopped) |
+| 30 | 9437184 | order | common | common | [OrderCommonValidationFailed](#error-OrderCommonValidationFailed) |
+| 31 | 9437191 | order | common | limitReached | [OrderFull](#error-OrderFull) |
+| 32 | 9437193 | order | common | notFound | [OrderNotFound](#error-OrderNotFound) |
+| 33 | 9437194 | order | common | canceled | [OrderCanceled](#error-OrderCanceled) |
+| 34 | 9437195 | order | common | immutable | [OrderFinalized](#error-OrderFinalized) |
+| 35 | 9439746 | order | version | denied | [OrderVersionDenied](#error-OrderVersionDenied) |
+| 36 | 9439747 | order | version | unsupported | [UnsupportedOrderVersion](#error-UnsupportedOrderVersion) |
+| 37 | 9440260 | order | pubKey | unexpected | [UnexpectedSender](#error-UnexpectedSender) |
+| 38 | 9440512 | order | signature | common | [OrderInvalidSignature](#error-OrderInvalidSignature) |
+| 39 | 9440770 | order | assetPair | denied | [AssetPairIsDenied](#error-AssetPairIsDenied) |
+| 40 | 9440771 | order | assetPair | unsupported | [OrderAssetPairReversed](#error-OrderAssetPairReversed) |
+| 41 | 9440776 | order | assetPair | duplicate | [AssetPairSameAssets](#error-AssetPairSameAssets) |
+| 42 | 9441026 | order | amount | denied | [OrderInvalidAmount](#error-OrderInvalidAmount) |
+| 43 | 9441282 | order | price | denied | [OrderInvalidPrice](#error-OrderInvalidPrice) |
+| 44 | 9441284 | order | price | unexpected | [PriceLastDecimalsMustBeZero](#error-PriceLastDecimalsMustBeZero) |
+| 45 | 9441286 | order | price | notEnough | [OrderInvalidPriceLevel](#error-OrderInvalidPriceLevel) |
+| 46 | 9441295 | order | price | outOfBound | [DeviantOrderPrice](#error-DeviantOrderPrice) |
+| 47 | 9441540 | order | fee | unexpected | [UnexpectedFeeAsset](#error-UnexpectedFeeAsset) |
+| 48 | 9441542 | order | fee | notEnough | [FeeNotEnough](#error-FeeNotEnough) |
+| 49 | 9441551 | order | fee | outOfBound | [DeviantOrderMatcherFee](#error-DeviantOrderMatcherFee) |
+| 50 | 9441798 | order | expiration | notEnough | [WrongExpiration](#error-WrongExpiration) |
+| 51 | 11534337 | asset | common | broken | [InvalidAsset](#error-InvalidAsset) |
+| 52 | 11534341 | asset | common | blacklisted | [AssetBlacklisted](#error-AssetBlacklisted) |
+| 53 | 11534345 | asset | common | notFound | [AssetNotFound](#error-AssetNotFound) |
+| 54 | 11536128 | asset | script | common | [AssetScriptReturnedError](#error-AssetScriptReturnedError) |
+| 55 | 11536129 | asset | script | broken | [AssetScriptException](#error-AssetScriptException) |
+| 56 | 11536130 | asset | script | denied | [AssetScriptDeniedOrder](#error-AssetScriptDeniedOrder) |
+| 57 | 11536132 | asset | script | unexpected | [AssetScriptUnexpectResult](#error-AssetScriptUnexpectResult) |
+| 58 | 11538181 | asset | amount | blacklisted | [AmountAssetBlacklisted](#error-AmountAssetBlacklisted) |
+| 59 | 11538437 | asset | price | blacklisted | [PriceAssetBlacklisted](#error-PriceAssetBlacklisted) |
+| 60 | 11538693 | asset | fee | blacklisted | [FeeAssetBlacklisted](#error-FeeAssetBlacklisted) |
+| 61 | 19922960 | marketOrder | common | disabled | [MarketOrderCancel](#error-MarketOrderCancel) |
+| 62 | 19927055 | marketOrder | price | outOfBound | [InvalidMarketOrderPrice](#error-InvalidMarketOrderPrice) |
+| 63 | 20971529 | rate | common | notFound | [RateNotFound](#error-RateNotFound) |
+| 64 | 20971531 | rate | common | immutable | [WavesImmutableRate](#error-WavesImmutableRate) |
+| 65 | 20971535 | rate | common | outOfBound | [NonPositiveAssetRate](#error-NonPositiveAssetRate) |
+| 66 | 105906177 | connectivity | common | broken | [WavesNodeConnectionBroken](#error-WavesNodeConnectionBroken) |
+| 67 | 106954752 | auth | common | common | [ApiKeyIsNotValid](#error-ApiKeyIsNotValid) |
+| 68 | 106954769 | auth | common | notProvided | [ApiKeyIsNotProvided](#error-ApiKeyIsNotProvided) |
+| 69 | 106957828 | auth | pubKey | unexpected | [AddressAndPublicKeyAreIncompatible](#error-AddressAndPublicKeyAreIncompatible) |
+| 70 | 106960131 | auth | tpe | unsupported | [SubscriptionAuthTypeUnsupported](#error-SubscriptionAuthTypeUnsupported) |
+| 71 | 106981137 | auth | params | notProvided | [AuthIsRequired](#error-AuthIsRequired) |
+| 72 | 109077767 | webSocket | connectivity | limitReached | [WsConnectionMaxLifetimeExceeded](#error-WsConnectionMaxLifetimeExceeded) |
+| 73 | 109077772 | webSocket | connectivity | timedOut | [WsConnectionPongTimeout](#error-WsConnectionPongTimeout) |
+| 74 | 110100480 | token | common | common | [JwtCommonError](#error-JwtCommonError) |
+| 75 | 110100481 | token | common | broken | [JwtBroken](#error-JwtBroken) |
+| 76 | 110103809 | token | signature | broken | [InvalidJwtSignature](#error-InvalidJwtSignature) |
+| 77 | 110105088 | token | expiration | common | [SubscriptionTokenExpired](#error-SubscriptionTokenExpired) |
+| 78 | 110106116 | token | network | unexpected | [TokenNetworkUnexpected](#error-TokenNetworkUnexpected) |
+| 79 | 110127617 | token | payload | broken | [JwtPayloadBroken](#error-JwtPayloadBroken) |
 
 ## Detailed errors
 
@@ -331,6 +350,24 @@ Code: 20971535
 
 ### Request errors
 
+<a id="error-RequestArgumentInvalid"></a>
+#### RequestArgumentInvalid
+
+Code: 1048576
+
+##### Sample
+
+```json
+{
+  "template" : "The request argument '{{name}}' is invalid",
+  "error" : 1048576,
+  "message" : "The request argument 'some string' is invalid",
+  "params" : {
+    "name" : "some string"
+  }
+}
+```
+
 <a id="error-InvalidJson"></a>
 #### InvalidJson
 
@@ -424,6 +461,59 @@ Code: 106954769
   "template" : "API key is not provided in the configuration, please contact with the administrator",
   "error" : 106954769,
   "message" : "API key is not provided in the configuration, please contact with the administrator"
+}
+```
+
+<a id="error-AddressAndPublicKeyAreIncompatible"></a>
+#### AddressAndPublicKeyAreIncompatible
+
+Code: 106957828
+
+##### Sample
+
+```json
+{
+  "template" : "Address {{address}} and public key {{publicKey}} are incompatible",
+  "error" : 106957828,
+  "message" : "Address 4h4bzCdkVY and public key 4jSaBhDPm3 are incompatible",
+  "params" : {
+    "address" : "4h4bzCdkVY",
+    "publicKey" : "4jSaBhDPm3"
+  }
+}
+```
+
+<a id="error-SubscriptionAuthTypeUnsupported"></a>
+#### SubscriptionAuthTypeUnsupported
+
+Code: 106960131
+
+##### Sample
+
+```json
+{
+  "template" : "The subscription authentication type '{{given}}' is not supported. Required one of: {{required}}",
+  "error" : 106960131,
+  "message" : "The subscription authentication type 'some string' is not supported. Required one of: some string",
+  "params" : {
+    "given" : "some string",
+    "required" : [ "some string" ]
+  }
+}
+```
+
+<a id="error-AuthIsRequired"></a>
+#### AuthIsRequired
+
+Code: 106981137
+
+##### Sample
+
+```json
+{
+  "template" : "The authentication is required. Please read the documentation",
+  "error" : 106981137,
+  "message" : "The authentication is required. Please read the documentation"
 }
 ```
 
@@ -845,6 +935,106 @@ Code: 9441798
 ```
 
 
+### Token errors
+
+<a id="error-JwtCommonError"></a>
+#### JwtCommonError
+
+Code: 110100480
+
+##### Sample
+
+```json
+{
+  "template" : "JWT parsing and validation failed: {{message}}",
+  "error" : 110100480,
+  "message" : "JWT parsing and validation failed: some string",
+  "params" : {
+    "message" : "some string"
+  }
+}
+```
+
+<a id="error-JwtBroken"></a>
+#### JwtBroken
+
+Code: 110100481
+
+##### Sample
+
+```json
+{
+  "template" : "JWT has invalid format",
+  "error" : 110100481,
+  "message" : "JWT has invalid format"
+}
+```
+
+<a id="error-InvalidJwtSignature"></a>
+#### InvalidJwtSignature
+
+Code: 110103809
+
+##### Sample
+
+```json
+{
+  "template" : "The token signature is invalid",
+  "error" : 110103809,
+  "message" : "The token signature is invalid"
+}
+```
+
+<a id="error-SubscriptionTokenExpired"></a>
+#### SubscriptionTokenExpired
+
+Code: 110105088
+
+##### Sample
+
+```json
+{
+  "template" : "The subscription token expired",
+  "error" : 110105088,
+  "message" : "The subscription token expired"
+}
+```
+
+<a id="error-TokenNetworkUnexpected"></a>
+#### TokenNetworkUnexpected
+
+Code: 110106116
+
+##### Sample
+
+```json
+{
+  "template" : "The required network is {{required}}, but given {{given}}",
+  "error" : 110106116,
+  "message" : "The required network is 1, but given 1",
+  "params" : {
+    "required" : 1,
+    "given" : 1
+  }
+}
+```
+
+<a id="error-JwtPayloadBroken"></a>
+#### JwtPayloadBroken
+
+Code: 110127617
+
+##### Sample
+
+```json
+{
+  "template" : "JWT payload has not expected fields",
+  "error" : 110127617,
+  "message" : "JWT payload has not expected fields"
+}
+```
+
+
 ### Feature errors
 
 <a id="error-AccountFeatureUnsupported"></a>
@@ -933,9 +1123,9 @@ Code: 3147270
 
 ```json
 {
-  "template" : "Not enough tradable balance. The order requires {{required}}, but available are {{actual}}",
+  "template" : "Not enough tradable balance. The order requires at least {{required}} on balance, but available are {{actual}}",
   "error" : 3147270,
-  "message" : "Not enough tradable balance. The order requires 7.2 Co11Tbj83TeZCnuXrZQwv6Bs4XG2sm1vGQiQ4FLDjJWs, but available are 7.2 Co11Tbj83TeZCnuXrZQwv6Bs4XG2sm1vGQiQ4FLDjJWs",
+  "message" : "Not enough tradable balance. The order requires at least 7.2 Co11Tbj83TeZCnuXrZQwv6Bs4XG2sm1vGQiQ4FLDjJWs on balance, but available are 7.2 Co11Tbj83TeZCnuXrZQwv6Bs4XG2sm1vGQiQ4FLDjJWs",
   "params" : {
     "required" : {
       "Co11Tbj83TeZCnuXrZQwv6Bs4XG2sm1vGQiQ4FLDjJWs" : "7.2"
@@ -1076,6 +1266,21 @@ Code: 3148040
   "params" : {
     "id" : "4jSaBhDPm3"
   }
+}
+```
+
+<a id="error-UserPublicKeyIsNotValid"></a>
+#### UserPublicKeyIsNotValid
+
+Code: 3148801
+
+##### Sample
+
+```json
+{
+  "template" : "Provided user public key is not correct",
+  "error" : 3148801,
+  "message" : "Provided user public key is not correct"
 }
 ```
 
@@ -1263,6 +1468,39 @@ Code: 11538693
   "params" : {
     "assetId" : "Emn8cyGDFgnLCKLTXqVWhKJARhtR2muBUuZaSmqNzDfn"
   }
+}
+```
+
+
+### WebSocket errors
+
+<a id="error-WsConnectionMaxLifetimeExceeded"></a>
+#### WsConnectionMaxLifetimeExceeded
+
+Code: 109077767
+
+##### Sample
+
+```json
+{
+  "template" : "WebSocket has reached max allowed lifetime",
+  "error" : 109077767,
+  "message" : "WebSocket has reached max allowed lifetime"
+}
+```
+
+<a id="error-WsConnectionPongTimeout"></a>
+#### WsConnectionPongTimeout
+
+Code: 109077772
+
+##### Sample
+
+```json
+{
+  "template" : "WebSocket has reached pong timeout",
+  "error" : 109077772,
+  "message" : "WebSocket has reached pong timeout"
 }
 ```
 
