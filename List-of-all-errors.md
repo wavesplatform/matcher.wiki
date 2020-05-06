@@ -78,49 +78,50 @@
 | 21 | 3148035 | account | order | unsupported | [AccountNotSupportOrderVersion](#error-AccountNotSupportOrderVersion) |
 | 22 | 3148039 | account | order | limitReached | [ActiveOrdersLimitReached](#error-ActiveOrdersLimitReached) |
 | 23 | 3148040 | account | order | duplicate | [OrderDuplicate](#error-OrderDuplicate) |
-| 24 | 5245184 | exchangeTx | order | common | [CanNotCreateExchangeTransaction](#error-CanNotCreateExchangeTransaction) |
-| 25 | 8388609 | orderBook | common | broken | [OrderBookBroken](#error-OrderBookBroken) |
-| 26 | 8388612 | orderBook | common | unexpected | [OrderBookUnexpectedState](#error-OrderBookUnexpectedState) |
-| 27 | 8388624 | orderBook | common | disabled | [OrderBookStopped](#error-OrderBookStopped) |
-| 28 | 9437184 | order | common | common | [OrderCommonValidationFailed](#error-OrderCommonValidationFailed) |
-| 29 | 9437191 | order | common | limitReached | [OrderFull](#error-OrderFull) |
-| 30 | 9437193 | order | common | notFound | [OrderNotFound](#error-OrderNotFound) |
-| 31 | 9437194 | order | common | canceled | [OrderCanceled](#error-OrderCanceled) |
-| 32 | 9437195 | order | common | immutable | [OrderFinalized](#error-OrderFinalized) |
-| 33 | 9439746 | order | version | denied | [OrderVersionDenied](#error-OrderVersionDenied) |
-| 34 | 9439747 | order | version | unsupported | [UnsupportedOrderVersion](#error-UnsupportedOrderVersion) |
-| 35 | 9440260 | order | pubKey | unexpected | [UnexpectedSender](#error-UnexpectedSender) |
-| 36 | 9440512 | order | signature | common | [OrderInvalidSignature](#error-OrderInvalidSignature) |
-| 37 | 9440770 | order | assetPair | denied | [AssetPairIsDenied](#error-AssetPairIsDenied) |
-| 38 | 9440771 | order | assetPair | unsupported | [OrderAssetPairReversed](#error-OrderAssetPairReversed) |
-| 39 | 9440776 | order | assetPair | duplicate | [AssetPairSameAssets](#error-AssetPairSameAssets) |
-| 40 | 9441026 | order | amount | denied | [OrderInvalidAmount](#error-OrderInvalidAmount) |
-| 41 | 9441282 | order | price | denied | [OrderInvalidPrice](#error-OrderInvalidPrice) |
-| 42 | 9441284 | order | price | unexpected | [PriceLastDecimalsMustBeZero](#error-PriceLastDecimalsMustBeZero) |
-| 43 | 9441286 | order | price | notEnough | [OrderInvalidPriceLevel](#error-OrderInvalidPriceLevel) |
-| 44 | 9441295 | order | price | outOfBound | [DeviantOrderPrice](#error-DeviantOrderPrice) |
-| 45 | 9441540 | order | fee | unexpected | [UnexpectedFeeAsset](#error-UnexpectedFeeAsset) |
-| 46 | 9441542 | order | fee | notEnough | [FeeNotEnough](#error-FeeNotEnough) |
-| 47 | 9441551 | order | fee | outOfBound | [DeviantOrderMatcherFee](#error-DeviantOrderMatcherFee) |
-| 48 | 9441798 | order | expiration | notEnough | [WrongExpiration](#error-WrongExpiration) |
-| 49 | 11534337 | asset | common | broken | [InvalidAsset](#error-InvalidAsset) |
-| 50 | 11534341 | asset | common | blacklisted | [AssetBlacklisted](#error-AssetBlacklisted) |
-| 51 | 11534345 | asset | common | notFound | [AssetNotFound](#error-AssetNotFound) |
-| 52 | 11536128 | asset | script | common | [AssetScriptReturnedError](#error-AssetScriptReturnedError) |
-| 53 | 11536129 | asset | script | broken | [AssetScriptException](#error-AssetScriptException) |
-| 54 | 11536130 | asset | script | denied | [AssetScriptDeniedOrder](#error-AssetScriptDeniedOrder) |
-| 55 | 11536132 | asset | script | unexpected | [AssetScriptUnexpectResult](#error-AssetScriptUnexpectResult) |
-| 56 | 11538181 | asset | amount | blacklisted | [AmountAssetBlacklisted](#error-AmountAssetBlacklisted) |
-| 57 | 11538437 | asset | price | blacklisted | [PriceAssetBlacklisted](#error-PriceAssetBlacklisted) |
-| 58 | 11538693 | asset | fee | blacklisted | [FeeAssetBlacklisted](#error-FeeAssetBlacklisted) |
-| 59 | 19922960 | marketOrder | common | disabled | [MarketOrderCancel](#error-MarketOrderCancel) |
-| 60 | 19927055 | marketOrder | price | outOfBound | [InvalidMarketOrderPrice](#error-InvalidMarketOrderPrice) |
-| 61 | 20971529 | rate | common | notFound | [RateNotFound](#error-RateNotFound) |
-| 62 | 20971531 | rate | common | immutable | [WavesImmutableRate](#error-WavesImmutableRate) |
-| 63 | 20971535 | rate | common | outOfBound | [NonPositiveAssetRate](#error-NonPositiveAssetRate) |
-| 64 | 105906177 | connectivity | common | broken | [WavesNodeConnectionBroken](#error-WavesNodeConnectionBroken) |
-| 65 | 106954752 | auth | common | common | [ApiKeyIsNotValid](#error-ApiKeyIsNotValid) |
-| 66 | 106954769 | auth | common | notProvided | [ApiKeyIsNotProvided](#error-ApiKeyIsNotProvided) |
+| 24 | 3148801 | account | pubKey | broken | [UserPublicKeyIsNotValid](#error-UserPublicKeyIsNotValid) |
+| 25 | 5245184 | exchangeTx | order | common | [CanNotCreateExchangeTransaction](#error-CanNotCreateExchangeTransaction) |
+| 26 | 8388609 | orderBook | common | broken | [OrderBookBroken](#error-OrderBookBroken) |
+| 27 | 8388612 | orderBook | common | unexpected | [OrderBookUnexpectedState](#error-OrderBookUnexpectedState) |
+| 28 | 8388624 | orderBook | common | disabled | [OrderBookStopped](#error-OrderBookStopped) |
+| 29 | 9437184 | order | common | common | [OrderCommonValidationFailed](#error-OrderCommonValidationFailed) |
+| 30 | 9437191 | order | common | limitReached | [OrderFull](#error-OrderFull) |
+| 31 | 9437193 | order | common | notFound | [OrderNotFound](#error-OrderNotFound) |
+| 32 | 9437194 | order | common | canceled | [OrderCanceled](#error-OrderCanceled) |
+| 33 | 9437195 | order | common | immutable | [OrderFinalized](#error-OrderFinalized) |
+| 34 | 9439746 | order | version | denied | [OrderVersionDenied](#error-OrderVersionDenied) |
+| 35 | 9439747 | order | version | unsupported | [UnsupportedOrderVersion](#error-UnsupportedOrderVersion) |
+| 36 | 9440260 | order | pubKey | unexpected | [UnexpectedSender](#error-UnexpectedSender) |
+| 37 | 9440512 | order | signature | common | [OrderInvalidSignature](#error-OrderInvalidSignature) |
+| 38 | 9440770 | order | assetPair | denied | [AssetPairIsDenied](#error-AssetPairIsDenied) |
+| 39 | 9440771 | order | assetPair | unsupported | [OrderAssetPairReversed](#error-OrderAssetPairReversed) |
+| 40 | 9440776 | order | assetPair | duplicate | [AssetPairSameAssets](#error-AssetPairSameAssets) |
+| 41 | 9441026 | order | amount | denied | [OrderInvalidAmount](#error-OrderInvalidAmount) |
+| 42 | 9441282 | order | price | denied | [OrderInvalidPrice](#error-OrderInvalidPrice) |
+| 43 | 9441284 | order | price | unexpected | [PriceLastDecimalsMustBeZero](#error-PriceLastDecimalsMustBeZero) |
+| 44 | 9441286 | order | price | notEnough | [OrderInvalidPriceLevel](#error-OrderInvalidPriceLevel) |
+| 45 | 9441295 | order | price | outOfBound | [DeviantOrderPrice](#error-DeviantOrderPrice) |
+| 46 | 9441540 | order | fee | unexpected | [UnexpectedFeeAsset](#error-UnexpectedFeeAsset) |
+| 47 | 9441542 | order | fee | notEnough | [FeeNotEnough](#error-FeeNotEnough) |
+| 48 | 9441551 | order | fee | outOfBound | [DeviantOrderMatcherFee](#error-DeviantOrderMatcherFee) |
+| 49 | 9441798 | order | expiration | notEnough | [WrongExpiration](#error-WrongExpiration) |
+| 50 | 11534337 | asset | common | broken | [InvalidAsset](#error-InvalidAsset) |
+| 51 | 11534341 | asset | common | blacklisted | [AssetBlacklisted](#error-AssetBlacklisted) |
+| 52 | 11534345 | asset | common | notFound | [AssetNotFound](#error-AssetNotFound) |
+| 53 | 11536128 | asset | script | common | [AssetScriptReturnedError](#error-AssetScriptReturnedError) |
+| 54 | 11536129 | asset | script | broken | [AssetScriptException](#error-AssetScriptException) |
+| 55 | 11536130 | asset | script | denied | [AssetScriptDeniedOrder](#error-AssetScriptDeniedOrder) |
+| 56 | 11536132 | asset | script | unexpected | [AssetScriptUnexpectResult](#error-AssetScriptUnexpectResult) |
+| 57 | 11538181 | asset | amount | blacklisted | [AmountAssetBlacklisted](#error-AmountAssetBlacklisted) |
+| 58 | 11538437 | asset | price | blacklisted | [PriceAssetBlacklisted](#error-PriceAssetBlacklisted) |
+| 59 | 11538693 | asset | fee | blacklisted | [FeeAssetBlacklisted](#error-FeeAssetBlacklisted) |
+| 60 | 19922960 | marketOrder | common | disabled | [MarketOrderCancel](#error-MarketOrderCancel) |
+| 61 | 19927055 | marketOrder | price | outOfBound | [InvalidMarketOrderPrice](#error-InvalidMarketOrderPrice) |
+| 62 | 20971529 | rate | common | notFound | [RateNotFound](#error-RateNotFound) |
+| 63 | 20971531 | rate | common | immutable | [WavesImmutableRate](#error-WavesImmutableRate) |
+| 64 | 20971535 | rate | common | outOfBound | [NonPositiveAssetRate](#error-NonPositiveAssetRate) |
+| 65 | 105906177 | connectivity | common | broken | [WavesNodeConnectionBroken](#error-WavesNodeConnectionBroken) |
+| 66 | 106954752 | auth | common | common | [ApiKeyIsNotValid](#error-ApiKeyIsNotValid) |
+| 67 | 106954769 | auth | common | notProvided | [ApiKeyIsNotProvided](#error-ApiKeyIsNotProvided) |
 
 ## Detailed errors
 
@@ -933,9 +934,9 @@ Code: 3147270
 
 ```json
 {
-  "template" : "Not enough tradable balance. The order requires {{required}}, but available are {{actual}}",
+  "template" : "Not enough tradable balance. The order requires at least {{required}} on balance, but available are {{actual}}",
   "error" : 3147270,
-  "message" : "Not enough tradable balance. The order requires 7.2 Co11Tbj83TeZCnuXrZQwv6Bs4XG2sm1vGQiQ4FLDjJWs, but available are 7.2 Co11Tbj83TeZCnuXrZQwv6Bs4XG2sm1vGQiQ4FLDjJWs",
+  "message" : "Not enough tradable balance. The order requires at least 7.2 Co11Tbj83TeZCnuXrZQwv6Bs4XG2sm1vGQiQ4FLDjJWs on balance, but available are 7.2 Co11Tbj83TeZCnuXrZQwv6Bs4XG2sm1vGQiQ4FLDjJWs",
   "params" : {
     "required" : {
       "Co11Tbj83TeZCnuXrZQwv6Bs4XG2sm1vGQiQ4FLDjJWs" : "7.2"
@@ -1076,6 +1077,21 @@ Code: 3148040
   "params" : {
     "id" : "4jSaBhDPm3"
   }
+}
+```
+
+<a id="error-UserPublicKeyIsNotValid"></a>
+#### UserPublicKeyIsNotValid
+
+Code: 3148801
+
+##### Sample
+
+```json
+{
+  "template" : "Provided user public key is not correct",
+  "error" : 3148801,
+  "message" : "Provided user public key is not correct"
 }
 ```
 
