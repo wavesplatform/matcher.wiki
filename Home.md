@@ -1,4 +1,4 @@
-The Decentralised EXchange for Waves blockchain.
+The Decentralized EXchange for Waves blockchain.
 
 ## Contents
 
