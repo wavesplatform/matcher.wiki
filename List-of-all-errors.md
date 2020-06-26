@@ -477,9 +477,9 @@ Code: 106957828
 {
   "template" : "Address {{address}} and public key {{publicKey}} are incompatible",
   "error" : 106957828,
-  "message" : "Address 4h4bzCdkVY and public key 4jSaBhDPm3 are incompatible",
+  "message" : "Address 3N4ptMNQiJuKt3BauPjzAhfDww8ruJLGAbe and public key 4jSaBhDPm3 are incompatible",
   "params" : {
-    "address" : "4h4bzCdkVY",
+    "address" : "3N4ptMNQiJuKt3BauPjzAhfDww8ruJLGAbe",
     "publicKey" : "4jSaBhDPm3"
   }
 }
@@ -660,10 +660,10 @@ Code: 9440260
 {
   "template" : "The sender {{given}} does not match expected {{required}}",
   "error" : 9440260,
-  "message" : "The sender 4h4bzCdkVY does not match expected 4h4bzCdkVY",
+  "message" : "The sender 3N4ptMNQiJuKt3BauPjzAhfDww8ruJLGAbe does not match expected 3N4ptMNQiJuKt3BauPjzAhfDww8ruJLGAbe",
   "params" : {
-    "given" : "4h4bzCdkVY",
-    "required" : "4h4bzCdkVY"
+    "given" : "3N4ptMNQiJuKt3BauPjzAhfDww8ruJLGAbe",
+    "required" : "3N4ptMNQiJuKt3BauPjzAhfDww8ruJLGAbe"
   }
 }
 ```
@@ -998,9 +998,9 @@ Code: 110105088
 {
   "template" : "The subscription token for address {{address}} expired",
   "error" : 110105088,
-  "message" : "The subscription token for address 4h4bzCdkVY expired",
+  "message" : "The subscription token for address 3N4ptMNQiJuKt3BauPjzAhfDww8ruJLGAbe expired",
   "params" : {
-    "address" : "4h4bzCdkVY"
+    "address" : "3N4ptMNQiJuKt3BauPjzAhfDww8ruJLGAbe"
   }
 }
 ```
@@ -1112,9 +1112,9 @@ Code: 3145733
 {
   "template" : "The account {{address}} is blacklisted",
   "error" : 3145733,
-  "message" : "The account 4h4bzCdkVY is blacklisted",
+  "message" : "The account 3N4ptMNQiJuKt3BauPjzAhfDww8ruJLGAbe is blacklisted",
   "params" : {
-    "address" : "4h4bzCdkVY"
+    "address" : "3N4ptMNQiJuKt3BauPjzAhfDww8ruJLGAbe"
   }
 }
 ```
@@ -1153,9 +1153,9 @@ Code: 3147520
 {
   "template" : "The account's script of {{address}} returned the error: {{scriptError}}",
   "error" : 3147520,
-  "message" : "The account's script of 4h4bzCdkVY returned the error: some string",
+  "message" : "The account's script of 3N4ptMNQiJuKt3BauPjzAhfDww8ruJLGAbe returned the error: some string",
   "params" : {
-    "address" : "4h4bzCdkVY",
+    "address" : "3N4ptMNQiJuKt3BauPjzAhfDww8ruJLGAbe",
     "scriptError" : "some string"
   }
 }
@@ -1172,9 +1172,9 @@ Code: 3147521
 {
   "template" : "The account's script of {{address}} is broken, please contact with the owner. The returned error is {{errorName}}, the text is: {{errorText}}",
   "error" : 3147521,
-  "message" : "The account's script of 4h4bzCdkVY is broken, please contact with the owner. The returned error is some string, the text is: some string",
+  "message" : "The account's script of 3N4ptMNQiJuKt3BauPjzAhfDww8ruJLGAbe is broken, please contact with the owner. The returned error is some string, the text is: some string",
   "params" : {
-    "address" : "4h4bzCdkVY",
+    "address" : "3N4ptMNQiJuKt3BauPjzAhfDww8ruJLGAbe",
     "errorName" : "some string",
     "errorText" : "some string"
   }
@@ -1192,9 +1192,9 @@ Code: 3147522
 {
   "template" : "The account's script of {{address}} rejected the order",
   "error" : 3147522,
-  "message" : "The account's script of 4h4bzCdkVY rejected the order",
+  "message" : "The account's script of 3N4ptMNQiJuKt3BauPjzAhfDww8ruJLGAbe rejected the order",
   "params" : {
-    "address" : "4h4bzCdkVY"
+    "address" : "3N4ptMNQiJuKt3BauPjzAhfDww8ruJLGAbe"
   }
 }
 ```
@@ -1210,9 +1210,9 @@ Code: 3147524
 {
   "template" : "The account's script of {{address}} is broken, please contact with the owner. The returned object is '{{returnedObject}}'",
   "error" : 3147524,
-  "message" : "The account's script of 4h4bzCdkVY is broken, please contact with the owner. The returned object is 'some string'",
+  "message" : "The account's script of 3N4ptMNQiJuKt3BauPjzAhfDww8ruJLGAbe is broken, please contact with the owner. The returned object is 'some string'",
   "params" : {
-    "address" : "4h4bzCdkVY",
+    "address" : "3N4ptMNQiJuKt3BauPjzAhfDww8ruJLGAbe",
     "returnedObject" : "some string"
   }
 }
@@ -1229,9 +1229,9 @@ Code: 3148035
 {
   "template" : "The account {{address}} requires the version >= {{required}}, but given {{given}}",
   "error" : 3148035,
-  "message" : "The account 4h4bzCdkVY requires the version >= 1, but given 1",
+  "message" : "The account 3N4ptMNQiJuKt3BauPjzAhfDww8ruJLGAbe requires the version >= 1, but given 1",
   "params" : {
-    "address" : "4h4bzCdkVY",
+    "address" : "3N4ptMNQiJuKt3BauPjzAhfDww8ruJLGAbe",
     "required" : 1,
     "given" : 1
   }
