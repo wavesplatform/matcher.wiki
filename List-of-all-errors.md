@@ -87,18 +87,18 @@
 | 23 | 3148039 | account | order | limitReached | [ActiveOrdersLimitReached](#error-ActiveOrdersLimitReached) |
 | 24 | 3148040 | account | order | duplicate | [OrderDuplicate](#error-OrderDuplicate) |
 | 25 | 3148801 | account | pubKey | broken | [UserPublicKeyIsNotValid](#error-UserPublicKeyIsNotValid) |
-| 26 | 5245184 | exchangeTx | order | common | [CanNotCreateExchangeTransaction](#error-CanNotCreateExchangeTransaction) |
-| 27 | 8388609 | orderBook | common | broken | [OrderBookBroken](#error-OrderBookBroken) |
-| 28 | 8388612 | orderBook | common | unexpected | [OrderBookUnexpectedState](#error-OrderBookUnexpectedState) |
-| 29 | 8388624 | orderBook | common | disabled | [OrderBookStopped](#error-OrderBookStopped) |
-| 30 | 9437184 | order | common | common | [OrderCommonValidationFailed](#error-OrderCommonValidationFailed) |
-| 31 | 9437191 | order | common | limitReached | [OrderFull](#error-OrderFull) |
-| 32 | 9437193 | order | common | notFound | [OrderNotFound](#error-OrderNotFound) |
-| 33 | 9437194 | order | common | canceled | [OrderCanceled](#error-OrderCanceled) |
-| 34 | 9437195 | order | common | immutable | [OrderFinalized](#error-OrderFinalized) |
-| 35 | 9439746 | order | version | denied | [OrderVersionDenied](#error-OrderVersionDenied) |
-| 36 | 9439747 | order | version | unsupported | [UnsupportedOrderVersion](#error-UnsupportedOrderVersion) |
-| 37 | 9440260 | order | pubKey | unexpected | [UnexpectedSender](#error-UnexpectedSender) |
+| 26 | 4194304 | address | common | common | [InvalidAddress](#error-InvalidAddress) |
+| 27 | 5245184 | exchangeTx | order | common | [CanNotCreateExchangeTransaction](#error-CanNotCreateExchangeTransaction) |
+| 28 | 8388609 | orderBook | common | broken | [OrderBookBroken](#error-OrderBookBroken) |
+| 29 | 8388612 | orderBook | common | unexpected | [OrderBookUnexpectedState](#error-OrderBookUnexpectedState) |
+| 30 | 8388624 | orderBook | common | disabled | [OrderBookStopped](#error-OrderBookStopped) |
+| 31 | 9437184 | order | common | common | [OrderCommonValidationFailed](#error-OrderCommonValidationFailed) |
+| 32 | 9437191 | order | common | limitReached | [OrderFull](#error-OrderFull) |
+| 33 | 9437193 | order | common | notFound | [OrderNotFound](#error-OrderNotFound) |
+| 34 | 9437194 | order | common | canceled | [OrderCanceled](#error-OrderCanceled) |
+| 35 | 9437195 | order | common | immutable | [OrderFinalized](#error-OrderFinalized) |
+| 36 | 9439746 | order | version | denied | [OrderVersionDenied](#error-OrderVersionDenied) |
+| 37 | 9439747 | order | version | unsupported | [UnsupportedOrderVersion](#error-UnsupportedOrderVersion) |
 | 38 | 9440512 | order | signature | common | [OrderInvalidSignature](#error-OrderInvalidSignature) |
 | 39 | 9440770 | order | assetPair | denied | [AssetPairIsDenied](#error-AssetPairIsDenied) |
 | 40 | 9440771 | order | assetPair | unsupported | [OrderAssetPairReversed](#error-OrderAssetPairReversed) |
@@ -144,6 +144,1205 @@
 | 80 | 110127617 | token | payload | broken | [JwtPayloadBroken](#error-JwtPayloadBroken) |
 
 ## Detailed errors
+
+### ExchangeTx errors
+
+<a id="error-CanNotCreateExchangeTransaction"></a>
+#### CanNotCreateExchangeTransaction
+
+Code: 5245184
+
+##### Sample
+
+```json
+{
+  "template" : "Can't verify the order by an exchange transaction: {{details}}",
+  "params" : {
+    "details" : "some string"
+  },
+  "error" : 5245184,
+  "message" : "Can't verify the order by an exchange transaction: some string"
+}
+```
+
+
+### Rate errors
+
+<a id="error-RateNotFound"></a>
+#### RateNotFound
+
+Code: 20971529
+
+##### Sample
+
+```json
+{
+  "template" : "The rate for the asset {{assetId}} was not specified",
+  "params" : {
+    "assetId" : "Co11Tbj83TeZCnuXrZQwv6Bs4XG2sm1vGQiQ4FLDjJWs"
+  },
+  "error" : 20971529,
+  "message" : "The rate for the asset Co11Tbj83TeZCnuXrZQwv6Bs4XG2sm1vGQiQ4FLDjJWs was not specified"
+}
+```
+
+<a id="error-WavesImmutableRate"></a>
+#### WavesImmutableRate
+
+Code: 20971531
+
+##### Sample
+
+```json
+{
+  "template" : "The rate for {{assetId}} cannot be changed",
+  "params" : {
+    "assetId" : "WAVES"
+  },
+  "error" : 20971531,
+  "message" : "The rate for WAVES cannot be changed"
+}
+```
+
+<a id="error-NonPositiveAssetRate"></a>
+#### NonPositiveAssetRate
+
+Code: 20971535
+
+##### Sample
+
+```json
+{
+  "template" : "Asset rate should be positive",
+  "error" : 20971535,
+  "message" : "Asset rate should be positive"
+}
+```
+
+
+### Request errors
+
+<a id="error-RequestArgumentInvalid"></a>
+#### RequestArgumentInvalid
+
+Code: 1048576
+
+##### Sample
+
+```json
+{
+  "template" : "The request argument '{{name}}' is invalid",
+  "params" : {
+    "name" : "some string"
+  },
+  "error" : 1048576,
+  "message" : "The request argument 'some string' is invalid"
+}
+```
+
+<a id="error-InvalidJson"></a>
+#### InvalidJson
+
+Code: 1048577
+
+##### Sample
+
+```json
+{
+  "template" : "The provided JSON contains invalid fields: {{invalidFields}}. Check the documentation",
+  "params" : {
+    "invalidFields" : [ "some string" ]
+  },
+  "error" : 1048577,
+  "message" : "The provided JSON contains invalid fields: some string. Check the documentation"
+}
+```
+
+<a id="error-CancelRequestIsIncomplete"></a>
+#### CancelRequestIsIncomplete
+
+Code: 1048580
+
+##### Sample
+
+```json
+{
+  "template" : "Either timestamp or orderId must be specified",
+  "error" : 1048580,
+  "message" : "Either timestamp or orderId must be specified"
+}
+```
+
+<a id="error-RequestTimeout"></a>
+#### RequestTimeout
+
+Code: 1048590
+
+##### Sample
+
+```json
+{
+  "template" : "Request timed out. Please retry later",
+  "error" : 1048590,
+  "message" : "Request timed out. Please retry later"
+}
+```
+
+<a id="error-RequestInvalidSignature"></a>
+#### RequestInvalidSignature
+
+Code: 1051904
+
+##### Sample
+
+```json
+{
+  "template" : "The request has an invalid signature",
+  "error" : 1051904,
+  "message" : "The request has an invalid signature"
+}
+```
+
+
+### Auth errors
+
+<a id="error-ApiKeyIsNotValid"></a>
+#### ApiKeyIsNotValid
+
+Code: 106954752
+
+##### Sample
+
+```json
+{
+  "template" : "Provided API key is not correct",
+  "error" : 106954752,
+  "message" : "Provided API key is not correct"
+}
+```
+
+<a id="error-ApiKeyIsNotProvided"></a>
+#### ApiKeyIsNotProvided
+
+Code: 106954769
+
+##### Sample
+
+```json
+{
+  "template" : "API key is not provided in the configuration, please contact with the administrator",
+  "error" : 106954769,
+  "message" : "API key is not provided in the configuration, please contact with the administrator"
+}
+```
+
+<a id="error-AddressAndPublicKeyAreIncompatible"></a>
+#### AddressAndPublicKeyAreIncompatible
+
+Code: 106957828
+
+##### Sample
+
+```json
+{
+  "template" : "Address {{address}} and public key {{publicKey}} are incompatible",
+  "params" : {
+    "address" : "3N4ptMNQiJuKt3BauPjzAhfDww8ruJLGAbe",
+    "publicKey" : "4jSaBhDPm3"
+  },
+  "error" : 106957828,
+  "message" : "Address 3N4ptMNQiJuKt3BauPjzAhfDww8ruJLGAbe and public key 4jSaBhDPm3 are incompatible"
+}
+```
+
+<a id="error-SubscriptionAuthTypeUnsupported"></a>
+#### SubscriptionAuthTypeUnsupported
+
+Code: 106960131
+
+##### Sample
+
+```json
+{
+  "template" : "The subscription authentication type '{{given}}' is not supported. Required one of: {{required}}",
+  "params" : {
+    "given" : "some string",
+    "required" : [ "some string" ]
+  },
+  "error" : 106960131,
+  "message" : "The subscription authentication type 'some string' is not supported. Required one of: some string"
+}
+```
+
+<a id="error-AuthIsRequired"></a>
+#### AuthIsRequired
+
+Code: 106981137
+
+##### Sample
+
+```json
+{
+  "template" : "The authentication is required. Please read the documentation",
+  "error" : 106981137,
+  "message" : "The authentication is required. Please read the documentation"
+}
+```
+
+
+### Order errors
+
+<a id="error-OrderCommonValidationFailed"></a>
+#### OrderCommonValidationFailed
+
+Code: 9437184
+
+##### Sample
+
+```json
+{
+  "template" : "The order is invalid: {{details}}",
+  "params" : {
+    "details" : "some string"
+  },
+  "error" : 9437184,
+  "message" : "The order is invalid: some string"
+}
+```
+
+<a id="error-OrderFull"></a>
+#### OrderFull
+
+Code: 9437191
+
+##### Sample
+
+```json
+{
+  "template" : "The order {{id}} is filled",
+  "params" : {
+    "id" : "4jSaBhDPm3"
+  },
+  "error" : 9437191,
+  "message" : "The order 4jSaBhDPm3 is filled"
+}
+```
+
+<a id="error-OrderNotFound"></a>
+#### OrderNotFound
+
+Code: 9437193
+
+##### Sample
+
+```json
+{
+  "template" : "The order {{id}} not found",
+  "params" : {
+    "id" : "4jSaBhDPm3"
+  },
+  "error" : 9437193,
+  "message" : "The order 4jSaBhDPm3 not found"
+}
+```
+
+<a id="error-OrderCanceled"></a>
+#### OrderCanceled
+
+Code: 9437194
+
+##### Sample
+
+```json
+{
+  "template" : "The order {{id}} is canceled",
+  "params" : {
+    "id" : "4jSaBhDPm3"
+  },
+  "error" : 9437194,
+  "message" : "The order 4jSaBhDPm3 is canceled"
+}
+```
+
+<a id="error-OrderFinalized"></a>
+#### OrderFinalized
+
+Code: 9437195
+
+##### Sample
+
+```json
+{
+  "template" : "The order {{id}} is finalized",
+  "params" : {
+    "id" : "4jSaBhDPm3"
+  },
+  "error" : 9437195,
+  "message" : "The order 4jSaBhDPm3 is finalized"
+}
+```
+
+<a id="error-OrderVersionDenied"></a>
+#### OrderVersionDenied
+
+Code: 9439746
+
+##### Sample
+
+```json
+{
+  "template" : "The orders of version {{version}} are denied by matcher. Allowed order versions are: {{allowedOrderVersions}}",
+  "params" : {
+    "version" : 1,
+    "allowedOrderVersions" : [ 1 ]
+  },
+  "error" : 9439746,
+  "message" : "The orders of version 1 are denied by matcher. Allowed order versions are: 1"
+}
+```
+
+<a id="error-UnsupportedOrderVersion"></a>
+#### UnsupportedOrderVersion
+
+Code: 9439747
+
+##### Sample
+
+```json
+{
+  "template" : "The orders of version {{version}} is not supported. Supported order versions can be obtained via /matcher/settings GET method",
+  "params" : {
+    "version" : 1
+  },
+  "error" : 9439747,
+  "message" : "The orders of version 1 is not supported. Supported order versions can be obtained via /matcher/settings GET method"
+}
+```
+
+<a id="error-OrderInvalidSignature"></a>
+#### OrderInvalidSignature
+
+Code: 9440512
+
+##### Sample
+
+```json
+{
+  "template" : "The signature of order {{id}} is invalid: {{details}}",
+  "params" : {
+    "id" : "4jSaBhDPm3",
+    "details" : "some string"
+  },
+  "error" : 9440512,
+  "message" : "The signature of order 4jSaBhDPm3 is invalid: some string"
+}
+```
+
+<a id="error-AssetPairIsDenied"></a>
+#### AssetPairIsDenied
+
+Code: 9440770
+
+##### Sample
+
+```json
+{
+  "template" : "Trading is denied for the {{assetPair}} asset pair",
+  "params" : {
+    "assetPair" : {
+      "amountAsset" : "Emn8cyGDFgnLCKLTXqVWhKJARhtR2muBUuZaSmqNzDfn",
+      "priceAsset" : "Co11Tbj83TeZCnuXrZQwv6Bs4XG2sm1vGQiQ4FLDjJWs"
+    }
+  },
+  "error" : 9440770,
+  "message" : "Trading is denied for the Emn8cyGDFgnLCKLTXqVWhKJARhtR2muBUuZaSmqNzDfn-Co11Tbj83TeZCnuXrZQwv6Bs4XG2sm1vGQiQ4FLDjJWs asset pair"
+}
+```
+
+<a id="error-OrderAssetPairReversed"></a>
+#### OrderAssetPairReversed
+
+Code: 9440771
+
+##### Sample
+
+```json
+{
+  "template" : "The {{assetPair}} asset pair should be reversed",
+  "params" : {
+    "assetPair" : {
+      "amountAsset" : "Emn8cyGDFgnLCKLTXqVWhKJARhtR2muBUuZaSmqNzDfn",
+      "priceAsset" : "Co11Tbj83TeZCnuXrZQwv6Bs4XG2sm1vGQiQ4FLDjJWs"
+    }
+  },
+  "error" : 9440771,
+  "message" : "The Emn8cyGDFgnLCKLTXqVWhKJARhtR2muBUuZaSmqNzDfn-Co11Tbj83TeZCnuXrZQwv6Bs4XG2sm1vGQiQ4FLDjJWs asset pair should be reversed"
+}
+```
+
+<a id="error-AssetPairSameAssets"></a>
+#### AssetPairSameAssets
+
+Code: 9440776
+
+##### Sample
+
+```json
+{
+  "template" : "The amount and price assets must be different, but they are: {{assetId}}",
+  "params" : {
+    "assetId" : "Co11Tbj83TeZCnuXrZQwv6Bs4XG2sm1vGQiQ4FLDjJWs"
+  },
+  "error" : 9440776,
+  "message" : "The amount and price assets must be different, but they are: Co11Tbj83TeZCnuXrZQwv6Bs4XG2sm1vGQiQ4FLDjJWs"
+}
+```
+
+<a id="error-OrderInvalidAmount"></a>
+#### OrderInvalidAmount
+
+Code: 9441026
+
+##### Sample
+
+```json
+{
+  "template" : "The order's amount {{amount}} does not meet matcher's requirements: max amount = {{max}}, min amount = {{min}}, step amount = {{step}}",
+  "params" : {
+    "amount" : {
+      "volume" : "7.2",
+      "assetId" : "Co11Tbj83TeZCnuXrZQwv6Bs4XG2sm1vGQiQ4FLDjJWs"
+    },
+    "max" : "6.1",
+    "min" : "6.1",
+    "step" : "6.1"
+  },
+  "error" : 9441026,
+  "message" : "The order's amount 7.2 Co11Tbj83TeZCnuXrZQwv6Bs4XG2sm1vGQiQ4FLDjJWs does not meet matcher's requirements: max amount = 6.1, min amount = 6.1, step amount = 6.1"
+}
+```
+
+<a id="error-OrderInvalidPrice"></a>
+#### OrderInvalidPrice
+
+Code: 9441282
+
+##### Sample
+
+```json
+{
+  "template" : "The order's price {{price}} does not meet matcher's requirements: max price = {{max}}, min price = {{min}}, step price = {{step}}",
+  "params" : {
+    "price" : "7.2",
+    "max" : "6.1",
+    "min" : "6.1",
+    "step" : "6.1"
+  },
+  "error" : 9441282,
+  "message" : "The order's price 7.2 does not meet matcher's requirements: max price = 6.1, min price = 6.1, step price = 6.1"
+}
+```
+
+<a id="error-PriceLastDecimalsMustBeZero"></a>
+#### PriceLastDecimalsMustBeZero
+
+Code: 9441284
+
+##### Sample
+
+```json
+{
+  "template" : "Invalid price, last {{insignificantDecimals}} digits must be 0",
+  "params" : {
+    "insignificantDecimals" : 4
+  },
+  "error" : 9441284,
+  "message" : "Invalid price, last 4 digits must be 0"
+}
+```
+
+<a id="error-OrderInvalidPriceLevel"></a>
+#### OrderInvalidPriceLevel
+
+Code: 9441286
+
+##### Sample
+
+```json
+{
+  "template" : "The buy order's price {{price}} does not meet matcher's requirements: price >= {{tickSize}} (actual tick size). Orders can not be placed into level with price 0",
+  "params" : {
+    "price" : "7.2",
+    "tickSize" : "7.2"
+  },
+  "error" : 9441286,
+  "message" : "The buy order's price 7.2 does not meet matcher's requirements: price >= 7.2 (actual tick size). Orders can not be placed into level with price 0"
+}
+```
+
+<a id="error-DeviantOrderPrice"></a>
+#### DeviantOrderPrice
+
+Code: 9441295
+
+##### Sample
+
+```json
+{
+  "template" : "The buy order's price {{price}} is out of deviation bounds. It should meet the following matcher's requirements: {{bestBidPercent}}% of best bid price <= order price <= {{bestAskPercent}}% of best ask price",
+  "params" : {
+    "price" : "7.2",
+    "bestBidPercent" : "93.9",
+    "bestAskPercent" : "106.1"
+  },
+  "error" : 9441295,
+  "message" : "The buy order's price 7.2 is out of deviation bounds. It should meet the following matcher's requirements: 93.9% of best bid price <= order price <= 106.1% of best ask price"
+}
+```
+
+<a id="error-UnexpectedFeeAsset"></a>
+#### UnexpectedFeeAsset
+
+Code: 9441540
+
+##### Sample
+
+```json
+{
+  "template" : "Required one of the following fee asset: {{required}}. But given {{given}}",
+  "params" : {
+    "required" : [ "Co11Tbj83TeZCnuXrZQwv6Bs4XG2sm1vGQiQ4FLDjJWs" ],
+    "given" : "Co11Tbj83TeZCnuXrZQwv6Bs4XG2sm1vGQiQ4FLDjJWs"
+  },
+  "error" : 9441540,
+  "message" : "Required one of the following fee asset: Co11Tbj83TeZCnuXrZQwv6Bs4XG2sm1vGQiQ4FLDjJWs. But given Co11Tbj83TeZCnuXrZQwv6Bs4XG2sm1vGQiQ4FLDjJWs"
+}
+```
+
+<a id="error-FeeNotEnough"></a>
+#### FeeNotEnough
+
+Code: 9441542
+
+##### Sample
+
+```json
+{
+  "template" : "Required {{required}} as fee for this order, but given {{given}}",
+  "params" : {
+    "required" : {
+      "volume" : "7.2",
+      "assetId" : "Co11Tbj83TeZCnuXrZQwv6Bs4XG2sm1vGQiQ4FLDjJWs"
+    },
+    "given" : {
+      "volume" : "7.2",
+      "assetId" : "Co11Tbj83TeZCnuXrZQwv6Bs4XG2sm1vGQiQ4FLDjJWs"
+    }
+  },
+  "error" : 9441542,
+  "message" : "Required 7.2 Co11Tbj83TeZCnuXrZQwv6Bs4XG2sm1vGQiQ4FLDjJWs as fee for this order, but given 7.2 Co11Tbj83TeZCnuXrZQwv6Bs4XG2sm1vGQiQ4FLDjJWs"
+}
+```
+
+<a id="error-DeviantOrderMatcherFee"></a>
+#### DeviantOrderMatcherFee
+
+Code: 9441551
+
+##### Sample
+
+```json
+{
+  "template" : "The buy order's matcher fee {{matcherFee}} is out of deviation bounds. It should meet the following matcher's requirements: matcher fee >= {{bestAskFeePercent}}% of fee which should be paid in case of matching with best ask",
+  "params" : {
+    "matcherFee" : {
+      "volume" : "7.2",
+      "assetId" : "Co11Tbj83TeZCnuXrZQwv6Bs4XG2sm1vGQiQ4FLDjJWs"
+    },
+    "bestAskFeePercent" : "93.9"
+  },
+  "error" : 9441551,
+  "message" : "The buy order's matcher fee 7.2 Co11Tbj83TeZCnuXrZQwv6Bs4XG2sm1vGQiQ4FLDjJWs is out of deviation bounds. It should meet the following matcher's requirements: matcher fee >= 93.9% of fee which should be paid in case of matching with best ask"
+}
+```
+
+<a id="error-WrongExpiration"></a>
+#### WrongExpiration
+
+Code: 9441798
+
+##### Sample
+
+```json
+{
+  "template" : "The expiration should be at least {{currentTimestamp}} + {{minExpirationOffset}} = {{minExpiration}}, but it is {{given}}",
+  "params" : {
+    "currentTimestamp" : 5,
+    "minExpirationOffset" : 5,
+    "minExpiration" : 10,
+    "given" : 5
+  },
+  "error" : 9441798,
+  "message" : "The expiration should be at least 5 + 5 = 10, but it is 5"
+}
+```
+
+
+### Account errors
+
+<a id="error-AddressIsBlacklisted"></a>
+#### AddressIsBlacklisted
+
+Code: 3145733
+
+##### Sample
+
+```json
+{
+  "template" : "The account {{address}} is blacklisted",
+  "params" : {
+    "address" : "3N4ptMNQiJuKt3BauPjzAhfDww8ruJLGAbe"
+  },
+  "error" : 3145733,
+  "message" : "The account 3N4ptMNQiJuKt3BauPjzAhfDww8ruJLGAbe is blacklisted"
+}
+```
+
+<a id="error-BalanceNotEnough"></a>
+#### BalanceNotEnough
+
+Code: 3147270
+
+##### Sample
+
+```json
+{
+  "template" : "Not enough tradable balance. The order requires at least {{required}} on balance, but available are {{actual}}",
+  "params" : {
+    "required" : {
+      "Co11Tbj83TeZCnuXrZQwv6Bs4XG2sm1vGQiQ4FLDjJWs" : "7.2"
+    },
+    "actual" : {
+      "Co11Tbj83TeZCnuXrZQwv6Bs4XG2sm1vGQiQ4FLDjJWs" : "7.2"
+    }
+  },
+  "error" : 3147270,
+  "message" : "Not enough tradable balance. The order requires at least 7.2 Co11Tbj83TeZCnuXrZQwv6Bs4XG2sm1vGQiQ4FLDjJWs on balance, but available are 7.2 Co11Tbj83TeZCnuXrZQwv6Bs4XG2sm1vGQiQ4FLDjJWs"
+}
+```
+
+<a id="error-AccountScriptReturnedError"></a>
+#### AccountScriptReturnedError
+
+Code: 3147520
+
+##### Sample
+
+```json
+{
+  "template" : "The account's script of {{address}} returned the error: {{scriptError}}",
+  "params" : {
+    "address" : "3N4ptMNQiJuKt3BauPjzAhfDww8ruJLGAbe",
+    "scriptError" : "some string"
+  },
+  "error" : 3147520,
+  "message" : "The account's script of 3N4ptMNQiJuKt3BauPjzAhfDww8ruJLGAbe returned the error: some string"
+}
+```
+
+<a id="error-AccountScriptException"></a>
+#### AccountScriptException
+
+Code: 3147521
+
+##### Sample
+
+```json
+{
+  "template" : "The account's script of {{address}} is broken, please contact with the owner. The returned error is {{errorName}}, the text is: {{errorText}}",
+  "params" : {
+    "address" : "3N4ptMNQiJuKt3BauPjzAhfDww8ruJLGAbe",
+    "errorName" : "some string",
+    "errorText" : "some string"
+  },
+  "error" : 3147521,
+  "message" : "The account's script of 3N4ptMNQiJuKt3BauPjzAhfDww8ruJLGAbe is broken, please contact with the owner. The returned error is some string, the text is: some string"
+}
+```
+
+<a id="error-AccountScriptDeniedOrder"></a>
+#### AccountScriptDeniedOrder
+
+Code: 3147522
+
+##### Sample
+
+```json
+{
+  "template" : "The account's script of {{address}} rejected the order",
+  "params" : {
+    "address" : "3N4ptMNQiJuKt3BauPjzAhfDww8ruJLGAbe"
+  },
+  "error" : 3147522,
+  "message" : "The account's script of 3N4ptMNQiJuKt3BauPjzAhfDww8ruJLGAbe rejected the order"
+}
+```
+
+<a id="error-AccountScriptUnexpectResult"></a>
+#### AccountScriptUnexpectResult
+
+Code: 3147524
+
+##### Sample
+
+```json
+{
+  "template" : "The account's script of {{address}} is broken, please contact with the owner. The returned object is '{{returnedObject}}'",
+  "params" : {
+    "address" : "3N4ptMNQiJuKt3BauPjzAhfDww8ruJLGAbe",
+    "returnedObject" : "some string"
+  },
+  "error" : 3147524,
+  "message" : "The account's script of 3N4ptMNQiJuKt3BauPjzAhfDww8ruJLGAbe is broken, please contact with the owner. The returned object is 'some string'"
+}
+```
+
+<a id="error-AccountNotSupportOrderVersion"></a>
+#### AccountNotSupportOrderVersion
+
+Code: 3148035
+
+##### Sample
+
+```json
+{
+  "template" : "The account {{address}} requires the version >= {{required}}, but given {{given}}",
+  "params" : {
+    "address" : "3N4ptMNQiJuKt3BauPjzAhfDww8ruJLGAbe",
+    "required" : 1,
+    "given" : 1
+  },
+  "error" : 3148035,
+  "message" : "The account 3N4ptMNQiJuKt3BauPjzAhfDww8ruJLGAbe requires the version >= 1, but given 1"
+}
+```
+
+<a id="error-ActiveOrdersLimitReached"></a>
+#### ActiveOrdersLimitReached
+
+Code: 3148039
+
+##### Sample
+
+```json
+{
+  "template" : "The limit of {{limit}} active orders has been reached",
+  "params" : {
+    "limit" : 5
+  },
+  "error" : 3148039,
+  "message" : "The limit of 5 active orders has been reached"
+}
+```
+
+<a id="error-OrderDuplicate"></a>
+#### OrderDuplicate
+
+Code: 3148040
+
+##### Sample
+
+```json
+{
+  "template" : "The order {{id}} has already been placed",
+  "params" : {
+    "id" : "4jSaBhDPm3"
+  },
+  "error" : 3148040,
+  "message" : "The order 4jSaBhDPm3 has already been placed"
+}
+```
+
+<a id="error-UserPublicKeyIsNotValid"></a>
+#### UserPublicKeyIsNotValid
+
+Code: 3148801
+
+##### Sample
+
+```json
+{
+  "template" : "Provided user public key is not correct",
+  "error" : 3148801,
+  "message" : "Provided user public key is not correct"
+}
+```
+
+
+### Asset errors
+
+<a id="error-InvalidAsset"></a>
+#### InvalidAsset
+
+Code: 11534337
+
+##### Sample
+
+```json
+{
+  "template" : "The asset '{{assetId}}' is wrong. It should be 'WAVES' or a Base58 string",
+  "params" : {
+    "assetId" : "some string"
+  },
+  "error" : 11534337,
+  "message" : "The asset 'some string' is wrong. It should be 'WAVES' or a Base58 string"
+}
+```
+
+<a id="error-AssetBlacklisted"></a>
+#### AssetBlacklisted
+
+Code: 11534341
+
+##### Sample
+
+```json
+{
+  "template" : "The asset {{assetId}} is blacklisted",
+  "params" : {
+    "assetId" : "Emn8cyGDFgnLCKLTXqVWhKJARhtR2muBUuZaSmqNzDfn"
+  },
+  "error" : 11534341,
+  "message" : "The asset Emn8cyGDFgnLCKLTXqVWhKJARhtR2muBUuZaSmqNzDfn is blacklisted"
+}
+```
+
+<a id="error-AssetNotFound"></a>
+#### AssetNotFound
+
+Code: 11534345
+
+##### Sample
+
+```json
+{
+  "template" : "The asset {{assetId}} not found",
+  "params" : {
+    "assetId" : "Emn8cyGDFgnLCKLTXqVWhKJARhtR2muBUuZaSmqNzDfn"
+  },
+  "error" : 11534345,
+  "message" : "The asset Emn8cyGDFgnLCKLTXqVWhKJARhtR2muBUuZaSmqNzDfn not found"
+}
+```
+
+<a id="error-AssetScriptReturnedError"></a>
+#### AssetScriptReturnedError
+
+Code: 11536128
+
+##### Sample
+
+```json
+{
+  "template" : "The asset's script of {{assetId}} returned the error: {{scriptError}}",
+  "params" : {
+    "assetId" : "Emn8cyGDFgnLCKLTXqVWhKJARhtR2muBUuZaSmqNzDfn",
+    "scriptError" : "some string"
+  },
+  "error" : 11536128,
+  "message" : "The asset's script of Emn8cyGDFgnLCKLTXqVWhKJARhtR2muBUuZaSmqNzDfn returned the error: some string"
+}
+```
+
+<a id="error-AssetScriptException"></a>
+#### AssetScriptException
+
+Code: 11536129
+
+##### Sample
+
+```json
+{
+  "template" : "The asset's script of {{assetId}} is broken, please contact with the owner. The returned error is {{errorName}}, the text is: {{errorText}}",
+  "params" : {
+    "assetId" : "Emn8cyGDFgnLCKLTXqVWhKJARhtR2muBUuZaSmqNzDfn",
+    "errorName" : "some string",
+    "errorText" : "some string"
+  },
+  "error" : 11536129,
+  "message" : "The asset's script of Emn8cyGDFgnLCKLTXqVWhKJARhtR2muBUuZaSmqNzDfn is broken, please contact with the owner. The returned error is some string, the text is: some string"
+}
+```
+
+<a id="error-AssetScriptDeniedOrder"></a>
+#### AssetScriptDeniedOrder
+
+Code: 11536130
+
+##### Sample
+
+```json
+{
+  "template" : "The asset's script of {{assetId}} rejected the order",
+  "params" : {
+    "assetId" : "Emn8cyGDFgnLCKLTXqVWhKJARhtR2muBUuZaSmqNzDfn"
+  },
+  "error" : 11536130,
+  "message" : "The asset's script of Emn8cyGDFgnLCKLTXqVWhKJARhtR2muBUuZaSmqNzDfn rejected the order"
+}
+```
+
+<a id="error-AssetScriptUnexpectResult"></a>
+#### AssetScriptUnexpectResult
+
+Code: 11536132
+
+##### Sample
+
+```json
+{
+  "template" : "The asset's script of {{assetId}} is broken, please contact with the owner. The returned object is '{{returnedObject}}'",
+  "params" : {
+    "assetId" : "Emn8cyGDFgnLCKLTXqVWhKJARhtR2muBUuZaSmqNzDfn",
+    "returnedObject" : "some string"
+  },
+  "error" : 11536132,
+  "message" : "The asset's script of Emn8cyGDFgnLCKLTXqVWhKJARhtR2muBUuZaSmqNzDfn is broken, please contact with the owner. The returned object is 'some string'"
+}
+```
+
+<a id="error-AmountAssetBlacklisted"></a>
+#### AmountAssetBlacklisted
+
+Code: 11538181
+
+##### Sample
+
+```json
+{
+  "template" : "The amount asset {{assetId}} is blacklisted",
+  "params" : {
+    "assetId" : "Emn8cyGDFgnLCKLTXqVWhKJARhtR2muBUuZaSmqNzDfn"
+  },
+  "error" : 11538181,
+  "message" : "The amount asset Emn8cyGDFgnLCKLTXqVWhKJARhtR2muBUuZaSmqNzDfn is blacklisted"
+}
+```
+
+<a id="error-PriceAssetBlacklisted"></a>
+#### PriceAssetBlacklisted
+
+Code: 11538437
+
+##### Sample
+
+```json
+{
+  "template" : "The price asset {{assetId}} is blacklisted",
+  "params" : {
+    "assetId" : "Emn8cyGDFgnLCKLTXqVWhKJARhtR2muBUuZaSmqNzDfn"
+  },
+  "error" : 11538437,
+  "message" : "The price asset Emn8cyGDFgnLCKLTXqVWhKJARhtR2muBUuZaSmqNzDfn is blacklisted"
+}
+```
+
+<a id="error-FeeAssetBlacklisted"></a>
+#### FeeAssetBlacklisted
+
+Code: 11538693
+
+##### Sample
+
+```json
+{
+  "template" : "The fee asset {{assetId}} is blacklisted",
+  "params" : {
+    "assetId" : "Emn8cyGDFgnLCKLTXqVWhKJARhtR2muBUuZaSmqNzDfn"
+  },
+  "error" : 11538693,
+  "message" : "The fee asset Emn8cyGDFgnLCKLTXqVWhKJARhtR2muBUuZaSmqNzDfn is blacklisted"
+}
+```
+
+
+### WebSocket errors
+
+<a id="error-WsConnectionMaxLifetimeExceeded"></a>
+#### WsConnectionMaxLifetimeExceeded
+
+Code: 109077767
+
+##### Sample
+
+```json
+{
+  "template" : "WebSocket has reached max allowed lifetime",
+  "error" : 109077767,
+  "message" : "WebSocket has reached max allowed lifetime"
+}
+```
+
+<a id="error-WsConnectionPongTimeout"></a>
+#### WsConnectionPongTimeout
+
+Code: 109077772
+
+##### Sample
+
+```json
+{
+  "template" : "WebSocket has reached pong timeout",
+  "error" : 109077772,
+  "message" : "WebSocket has reached pong timeout"
+}
+```
+
+<a id="error-SubscriptionsLimitReached"></a>
+#### SubscriptionsLimitReached
+
+Code: 109079303
+
+##### Sample
+
+```json
+{
+  "template" : "The limit of {{limit}} subscriptions of this type was reached. The subscription of {{id}} was stopped",
+  "params" : {
+    "limit" : 4,
+    "id" : "some string"
+  },
+  "error" : 109079303,
+  "message" : "The limit of 4 subscriptions of this type was reached. The subscription of some string was stopped"
+}
+```
+
+
+### OrderBook errors
+
+<a id="error-OrderBookBroken"></a>
+#### OrderBookBroken
+
+Code: 8388609
+
+##### Sample
+
+```json
+{
+  "template" : "The order book for {{assetPair}} is unavailable, please contact with the administrator",
+  "params" : {
+    "assetPair" : {
+      "amountAsset" : "Emn8cyGDFgnLCKLTXqVWhKJARhtR2muBUuZaSmqNzDfn",
+      "priceAsset" : "Co11Tbj83TeZCnuXrZQwv6Bs4XG2sm1vGQiQ4FLDjJWs"
+    }
+  },
+  "error" : 8388609,
+  "message" : "The order book for Emn8cyGDFgnLCKLTXqVWhKJARhtR2muBUuZaSmqNzDfn-Co11Tbj83TeZCnuXrZQwv6Bs4XG2sm1vGQiQ4FLDjJWs is unavailable, please contact with the administrator"
+}
+```
+
+<a id="error-OrderBookUnexpectedState"></a>
+#### OrderBookUnexpectedState
+
+Code: 8388612
+
+##### Sample
+
+```json
+{
+  "template" : "The order book for {{assetPair}} is unexpected state, please contact with the administrator",
+  "params" : {
+    "assetPair" : {
+      "amountAsset" : "Emn8cyGDFgnLCKLTXqVWhKJARhtR2muBUuZaSmqNzDfn",
+      "priceAsset" : "Co11Tbj83TeZCnuXrZQwv6Bs4XG2sm1vGQiQ4FLDjJWs"
+    }
+  },
+  "error" : 8388612,
+  "message" : "The order book for Emn8cyGDFgnLCKLTXqVWhKJARhtR2muBUuZaSmqNzDfn-Co11Tbj83TeZCnuXrZQwv6Bs4XG2sm1vGQiQ4FLDjJWs is unexpected state, please contact with the administrator"
+}
+```
+
+<a id="error-OrderBookStopped"></a>
+#### OrderBookStopped
+
+Code: 8388624
+
+##### Sample
+
+```json
+{
+  "template" : "The order book for {{assetPair}} is stopped, please contact with the administrator",
+  "params" : {
+    "assetPair" : {
+      "amountAsset" : "Emn8cyGDFgnLCKLTXqVWhKJARhtR2muBUuZaSmqNzDfn",
+      "priceAsset" : "Co11Tbj83TeZCnuXrZQwv6Bs4XG2sm1vGQiQ4FLDjJWs"
+    }
+  },
+  "error" : 8388624,
+  "message" : "The order book for Emn8cyGDFgnLCKLTXqVWhKJARhtR2muBUuZaSmqNzDfn-Co11Tbj83TeZCnuXrZQwv6Bs4XG2sm1vGQiQ4FLDjJWs is stopped, please contact with the administrator"
+}
+```
+
+
+### MarketOrder errors
+
+<a id="error-MarketOrderCancel"></a>
+#### MarketOrderCancel
+
+Code: 19922960
+
+##### Sample
+
+```json
+{
+  "template" : "The market order {{id}} cannot be cancelled manually",
+  "params" : {
+    "id" : "4jSaBhDPm3"
+  },
+  "error" : 19922960,
+  "message" : "The market order 4jSaBhDPm3 cannot be cancelled manually"
+}
+```
+
+<a id="error-InvalidMarketOrderPrice"></a>
+#### InvalidMarketOrderPrice
+
+Code: 19927055
+
+##### Sample
+
+```json
+{
+  "template" : "Price of the buy market order ({{orderPrice}}) is too low for its full execution with the current market state",
+  "params" : {
+    "orderPrice" : "7.2"
+  },
+  "error" : 19927055,
+  "message" : "Price of the buy market order (7.2) is too low for its full execution with the current market state"
+}
+```
+
+
+### Address errors
+
+<a id="error-InvalidAddress"></a>
+#### InvalidAddress
+
+Code: 4194304
+
+##### Sample
+
+```json
+{
+  "template" : "Provided address in not correct, reason: {{reason}}",
+  "params" : {
+    "reason" : "some string"
+  },
+  "error" : 4194304,
+  "message" : "Provided address in not correct, reason: some string"
+}
+```
+
 
 ### Connectivity errors
 
@@ -250,12 +1449,12 @@ Code: 3076
 ```json
 {
   "template" : "The required matcher public key for this DEX is {{required}}, but given {{given}}",
-  "error" : 3076,
-  "message" : "The required matcher public key for this DEX is 4jSaBhDPm3, but given 4jSaBhDPm3",
   "params" : {
     "required" : "4jSaBhDPm3",
     "given" : "4jSaBhDPm3"
-  }
+  },
+  "error" : 3076,
+  "message" : "The required matcher public key for this DEX is 4jSaBhDPm3, but given 4jSaBhDPm3"
 }
 ```
 
@@ -275,668 +1474,6 @@ Code: 25601
 ```
 
 
-### ExchangeTx errors
-
-<a id="error-CanNotCreateExchangeTransaction"></a>
-#### CanNotCreateExchangeTransaction
-
-Code: 5245184
-
-##### Sample
-
-```json
-{
-  "template" : "Can't verify the order by an exchange transaction: {{details}}",
-  "error" : 5245184,
-  "message" : "Can't verify the order by an exchange transaction: some string",
-  "params" : {
-    "details" : "some string"
-  }
-}
-```
-
-
-### Rate errors
-
-<a id="error-RateNotFound"></a>
-#### RateNotFound
-
-Code: 20971529
-
-##### Sample
-
-```json
-{
-  "template" : "The rate for the asset {{assetId}} was not specified",
-  "error" : 20971529,
-  "message" : "The rate for the asset Co11Tbj83TeZCnuXrZQwv6Bs4XG2sm1vGQiQ4FLDjJWs was not specified",
-  "params" : {
-    "assetId" : "Co11Tbj83TeZCnuXrZQwv6Bs4XG2sm1vGQiQ4FLDjJWs"
-  }
-}
-```
-
-<a id="error-WavesImmutableRate"></a>
-#### WavesImmutableRate
-
-Code: 20971531
-
-##### Sample
-
-```json
-{
-  "template" : "The rate for {{assetId}} cannot be changed",
-  "error" : 20971531,
-  "message" : "The rate for WAVES cannot be changed",
-  "params" : {
-    "assetId" : "WAVES"
-  }
-}
-```
-
-<a id="error-NonPositiveAssetRate"></a>
-#### NonPositiveAssetRate
-
-Code: 20971535
-
-##### Sample
-
-```json
-{
-  "template" : "Asset rate should be positive",
-  "error" : 20971535,
-  "message" : "Asset rate should be positive"
-}
-```
-
-
-### Request errors
-
-<a id="error-RequestArgumentInvalid"></a>
-#### RequestArgumentInvalid
-
-Code: 1048576
-
-##### Sample
-
-```json
-{
-  "template" : "The request argument '{{name}}' is invalid",
-  "error" : 1048576,
-  "message" : "The request argument 'some string' is invalid",
-  "params" : {
-    "name" : "some string"
-  }
-}
-```
-
-<a id="error-InvalidJson"></a>
-#### InvalidJson
-
-Code: 1048577
-
-##### Sample
-
-```json
-{
-  "template" : "The provided JSON contains invalid fields: {{invalidFields}}. Check the documentation",
-  "error" : 1048577,
-  "message" : "The provided JSON contains invalid fields: some string. Check the documentation",
-  "params" : {
-    "invalidFields" : [ "some string" ]
-  }
-}
-```
-
-<a id="error-CancelRequestIsIncomplete"></a>
-#### CancelRequestIsIncomplete
-
-Code: 1048580
-
-##### Sample
-
-```json
-{
-  "template" : "Either timestamp or orderId must be specified",
-  "error" : 1048580,
-  "message" : "Either timestamp or orderId must be specified"
-}
-```
-
-<a id="error-RequestTimeout"></a>
-#### RequestTimeout
-
-Code: 1048590
-
-##### Sample
-
-```json
-{
-  "template" : "Request timed out. Please retry later",
-  "error" : 1048590,
-  "message" : "Request timed out. Please retry later"
-}
-```
-
-<a id="error-RequestInvalidSignature"></a>
-#### RequestInvalidSignature
-
-Code: 1051904
-
-##### Sample
-
-```json
-{
-  "template" : "The request has an invalid signature",
-  "error" : 1051904,
-  "message" : "The request has an invalid signature"
-}
-```
-
-
-### Auth errors
-
-<a id="error-ApiKeyIsNotValid"></a>
-#### ApiKeyIsNotValid
-
-Code: 106954752
-
-##### Sample
-
-```json
-{
-  "template" : "Provided API key is not correct",
-  "error" : 106954752,
-  "message" : "Provided API key is not correct"
-}
-```
-
-<a id="error-ApiKeyIsNotProvided"></a>
-#### ApiKeyIsNotProvided
-
-Code: 106954769
-
-##### Sample
-
-```json
-{
-  "template" : "API key is not provided in the configuration, please contact with the administrator",
-  "error" : 106954769,
-  "message" : "API key is not provided in the configuration, please contact with the administrator"
-}
-```
-
-<a id="error-AddressAndPublicKeyAreIncompatible"></a>
-#### AddressAndPublicKeyAreIncompatible
-
-Code: 106957828
-
-##### Sample
-
-```json
-{
-  "template" : "Address {{address}} and public key {{publicKey}} are incompatible",
-  "error" : 106957828,
-  "message" : "Address 3N4ptMNQiJuKt3BauPjzAhfDww8ruJLGAbe and public key 4jSaBhDPm3 are incompatible",
-  "params" : {
-    "address" : "3N4ptMNQiJuKt3BauPjzAhfDww8ruJLGAbe",
-    "publicKey" : "4jSaBhDPm3"
-  }
-}
-```
-
-<a id="error-SubscriptionAuthTypeUnsupported"></a>
-#### SubscriptionAuthTypeUnsupported
-
-Code: 106960131
-
-##### Sample
-
-```json
-{
-  "template" : "The subscription authentication type '{{given}}' is not supported. Required one of: {{required}}",
-  "error" : 106960131,
-  "message" : "The subscription authentication type 'some string' is not supported. Required one of: some string",
-  "params" : {
-    "given" : "some string",
-    "required" : [ "some string" ]
-  }
-}
-```
-
-<a id="error-AuthIsRequired"></a>
-#### AuthIsRequired
-
-Code: 106981137
-
-##### Sample
-
-```json
-{
-  "template" : "The authentication is required. Please read the documentation",
-  "error" : 106981137,
-  "message" : "The authentication is required. Please read the documentation"
-}
-```
-
-
-### Order errors
-
-<a id="error-OrderCommonValidationFailed"></a>
-#### OrderCommonValidationFailed
-
-Code: 9437184
-
-##### Sample
-
-```json
-{
-  "template" : "The order is invalid: {{details}}",
-  "error" : 9437184,
-  "message" : "The order is invalid: some string",
-  "params" : {
-    "details" : "some string"
-  }
-}
-```
-
-<a id="error-OrderFull"></a>
-#### OrderFull
-
-Code: 9437191
-
-##### Sample
-
-```json
-{
-  "template" : "The order {{id}} is filled",
-  "error" : 9437191,
-  "message" : "The order 4jSaBhDPm3 is filled",
-  "params" : {
-    "id" : "4jSaBhDPm3"
-  }
-}
-```
-
-<a id="error-OrderNotFound"></a>
-#### OrderNotFound
-
-Code: 9437193
-
-##### Sample
-
-```json
-{
-  "template" : "The order {{id}} not found",
-  "error" : 9437193,
-  "message" : "The order 4jSaBhDPm3 not found",
-  "params" : {
-    "id" : "4jSaBhDPm3"
-  }
-}
-```
-
-<a id="error-OrderCanceled"></a>
-#### OrderCanceled
-
-Code: 9437194
-
-##### Sample
-
-```json
-{
-  "template" : "The order {{id}} is canceled",
-  "error" : 9437194,
-  "message" : "The order 4jSaBhDPm3 is canceled",
-  "params" : {
-    "id" : "4jSaBhDPm3"
-  }
-}
-```
-
-<a id="error-OrderFinalized"></a>
-#### OrderFinalized
-
-Code: 9437195
-
-##### Sample
-
-```json
-{
-  "template" : "The order {{id}} is finalized",
-  "error" : 9437195,
-  "message" : "The order 4jSaBhDPm3 is finalized",
-  "params" : {
-    "id" : "4jSaBhDPm3"
-  }
-}
-```
-
-<a id="error-OrderVersionDenied"></a>
-#### OrderVersionDenied
-
-Code: 9439746
-
-##### Sample
-
-```json
-{
-  "template" : "The orders of version {{version}} are denied by matcher. Allowed order versions are: {{allowedOrderVersions}}",
-  "error" : 9439746,
-  "message" : "The orders of version 1 are denied by matcher. Allowed order versions are: 1",
-  "params" : {
-    "version" : 1,
-    "allowedOrderVersions" : [ 1 ]
-  }
-}
-```
-
-<a id="error-UnsupportedOrderVersion"></a>
-#### UnsupportedOrderVersion
-
-Code: 9439747
-
-##### Sample
-
-```json
-{
-  "template" : "The orders of version {{version}} is not supported. Supported order versions can be obtained via /matcher/settings GET method",
-  "error" : 9439747,
-  "message" : "The orders of version 1 is not supported. Supported order versions can be obtained via /matcher/settings GET method",
-  "params" : {
-    "version" : 1
-  }
-}
-```
-
-<a id="error-UnexpectedSender"></a>
-#### UnexpectedSender
-
-Code: 9440260
-
-##### Sample
-
-```json
-{
-  "template" : "The sender {{given}} does not match expected {{required}}",
-  "error" : 9440260,
-  "message" : "The sender 3N4ptMNQiJuKt3BauPjzAhfDww8ruJLGAbe does not match expected 3N4ptMNQiJuKt3BauPjzAhfDww8ruJLGAbe",
-  "params" : {
-    "given" : "3N4ptMNQiJuKt3BauPjzAhfDww8ruJLGAbe",
-    "required" : "3N4ptMNQiJuKt3BauPjzAhfDww8ruJLGAbe"
-  }
-}
-```
-
-<a id="error-OrderInvalidSignature"></a>
-#### OrderInvalidSignature
-
-Code: 9440512
-
-##### Sample
-
-```json
-{
-  "template" : "The signature of order {{id}} is invalid: {{details}}",
-  "error" : 9440512,
-  "message" : "The signature of order 4jSaBhDPm3 is invalid: some string",
-  "params" : {
-    "id" : "4jSaBhDPm3",
-    "details" : "some string"
-  }
-}
-```
-
-<a id="error-AssetPairIsDenied"></a>
-#### AssetPairIsDenied
-
-Code: 9440770
-
-##### Sample
-
-```json
-{
-  "template" : "Trading is denied for the {{assetPair}} asset pair",
-  "error" : 9440770,
-  "message" : "Trading is denied for the Emn8cyGDFgnLCKLTXqVWhKJARhtR2muBUuZaSmqNzDfn-Co11Tbj83TeZCnuXrZQwv6Bs4XG2sm1vGQiQ4FLDjJWs asset pair",
-  "params" : {
-    "assetPair" : {
-      "amountAsset" : "Emn8cyGDFgnLCKLTXqVWhKJARhtR2muBUuZaSmqNzDfn",
-      "priceAsset" : "Co11Tbj83TeZCnuXrZQwv6Bs4XG2sm1vGQiQ4FLDjJWs"
-    }
-  }
-}
-```
-
-<a id="error-OrderAssetPairReversed"></a>
-#### OrderAssetPairReversed
-
-Code: 9440771
-
-##### Sample
-
-```json
-{
-  "template" : "The {{assetPair}} asset pair should be reversed",
-  "error" : 9440771,
-  "message" : "The Emn8cyGDFgnLCKLTXqVWhKJARhtR2muBUuZaSmqNzDfn-Co11Tbj83TeZCnuXrZQwv6Bs4XG2sm1vGQiQ4FLDjJWs asset pair should be reversed",
-  "params" : {
-    "assetPair" : {
-      "amountAsset" : "Emn8cyGDFgnLCKLTXqVWhKJARhtR2muBUuZaSmqNzDfn",
-      "priceAsset" : "Co11Tbj83TeZCnuXrZQwv6Bs4XG2sm1vGQiQ4FLDjJWs"
-    }
-  }
-}
-```
-
-<a id="error-AssetPairSameAssets"></a>
-#### AssetPairSameAssets
-
-Code: 9440776
-
-##### Sample
-
-```json
-{
-  "template" : "The amount and price assets must be different, but they are: {{assetId}}",
-  "error" : 9440776,
-  "message" : "The amount and price assets must be different, but they are: Co11Tbj83TeZCnuXrZQwv6Bs4XG2sm1vGQiQ4FLDjJWs",
-  "params" : {
-    "assetId" : "Co11Tbj83TeZCnuXrZQwv6Bs4XG2sm1vGQiQ4FLDjJWs"
-  }
-}
-```
-
-<a id="error-OrderInvalidAmount"></a>
-#### OrderInvalidAmount
-
-Code: 9441026
-
-##### Sample
-
-```json
-{
-  "template" : "The order's amount {{amount}} does not meet matcher's requirements: max amount = {{max}}, min amount = {{min}}, step amount = {{step}}",
-  "error" : 9441026,
-  "message" : "The order's amount 7.2 Co11Tbj83TeZCnuXrZQwv6Bs4XG2sm1vGQiQ4FLDjJWs does not meet matcher's requirements: max amount = 6.1, min amount = 6.1, step amount = 6.1",
-  "params" : {
-    "amount" : {
-      "volume" : "7.2",
-      "assetId" : "Co11Tbj83TeZCnuXrZQwv6Bs4XG2sm1vGQiQ4FLDjJWs"
-    },
-    "max" : "6.1",
-    "min" : "6.1",
-    "step" : "6.1"
-  }
-}
-```
-
-<a id="error-OrderInvalidPrice"></a>
-#### OrderInvalidPrice
-
-Code: 9441282
-
-##### Sample
-
-```json
-{
-  "template" : "The order's price {{price}} does not meet matcher's requirements: max price = {{max}}, min price = {{min}}, step price = {{step}}",
-  "error" : 9441282,
-  "message" : "The order's price 7.2 does not meet matcher's requirements: max price = 6.1, min price = 6.1, step price = 6.1",
-  "params" : {
-    "price" : "7.2",
-    "max" : "6.1",
-    "min" : "6.1",
-    "step" : "6.1"
-  }
-}
-```
-
-<a id="error-PriceLastDecimalsMustBeZero"></a>
-#### PriceLastDecimalsMustBeZero
-
-Code: 9441284
-
-##### Sample
-
-```json
-{
-  "template" : "Invalid price, last {{insignificantDecimals}} digits must be 0",
-  "error" : 9441284,
-  "message" : "Invalid price, last 4 digits must be 0",
-  "params" : {
-    "insignificantDecimals" : 4
-  }
-}
-```
-
-<a id="error-OrderInvalidPriceLevel"></a>
-#### OrderInvalidPriceLevel
-
-Code: 9441286
-
-##### Sample
-
-```json
-{
-  "template" : "The buy order's price {{price}} does not meet matcher's requirements: price >= {{tickSize}} (actual tick size). Orders can not be placed into level with price 0",
-  "error" : 9441286,
-  "message" : "The buy order's price 7.2 does not meet matcher's requirements: price >= 7.2 (actual tick size). Orders can not be placed into level with price 0",
-  "params" : {
-    "price" : "7.2",
-    "tickSize" : "7.2"
-  }
-}
-```
-
-<a id="error-DeviantOrderPrice"></a>
-#### DeviantOrderPrice
-
-Code: 9441295
-
-##### Sample
-
-```json
-{
-  "template" : "The buy order's price {{price}} is out of deviation bounds. It should meet the following matcher's requirements: {{bestBidPercent}}% of best bid price <= order price <= {{bestAskPercent}}% of best ask price",
-  "error" : 9441295,
-  "message" : "The buy order's price 7.2 is out of deviation bounds. It should meet the following matcher's requirements: 93.9% of best bid price <= order price <= 106.1% of best ask price",
-  "params" : {
-    "price" : "7.2",
-    "bestBidPercent" : "93.9",
-    "bestAskPercent" : "106.1"
-  }
-}
-```
-
-<a id="error-UnexpectedFeeAsset"></a>
-#### UnexpectedFeeAsset
-
-Code: 9441540
-
-##### Sample
-
-```json
-{
-  "template" : "Required one of the following fee asset: {{required}}. But given {{given}}",
-  "error" : 9441540,
-  "message" : "Required one of the following fee asset: Co11Tbj83TeZCnuXrZQwv6Bs4XG2sm1vGQiQ4FLDjJWs. But given Co11Tbj83TeZCnuXrZQwv6Bs4XG2sm1vGQiQ4FLDjJWs",
-  "params" : {
-    "required" : [ "Co11Tbj83TeZCnuXrZQwv6Bs4XG2sm1vGQiQ4FLDjJWs" ],
-    "given" : "Co11Tbj83TeZCnuXrZQwv6Bs4XG2sm1vGQiQ4FLDjJWs"
-  }
-}
-```
-
-<a id="error-FeeNotEnough"></a>
-#### FeeNotEnough
-
-Code: 9441542
-
-##### Sample
-
-```json
-{
-  "template" : "Required {{required}} as fee for this order, but given {{given}}",
-  "error" : 9441542,
-  "message" : "Required 7.2 Co11Tbj83TeZCnuXrZQwv6Bs4XG2sm1vGQiQ4FLDjJWs as fee for this order, but given 7.2 Co11Tbj83TeZCnuXrZQwv6Bs4XG2sm1vGQiQ4FLDjJWs",
-  "params" : {
-    "required" : {
-      "volume" : "7.2",
-      "assetId" : "Co11Tbj83TeZCnuXrZQwv6Bs4XG2sm1vGQiQ4FLDjJWs"
-    },
-    "given" : {
-      "volume" : "7.2",
-      "assetId" : "Co11Tbj83TeZCnuXrZQwv6Bs4XG2sm1vGQiQ4FLDjJWs"
-    }
-  }
-}
-```
-
-<a id="error-DeviantOrderMatcherFee"></a>
-#### DeviantOrderMatcherFee
-
-Code: 9441551
-
-##### Sample
-
-```json
-{
-  "template" : "The buy order's matcher fee {{matcherFee}} is out of deviation bounds. It should meet the following matcher's requirements: matcher fee >= {{bestAskFeePercent}}% of fee which should be paid in case of matching with best ask",
-  "error" : 9441551,
-  "message" : "The buy order's matcher fee 7.2 Co11Tbj83TeZCnuXrZQwv6Bs4XG2sm1vGQiQ4FLDjJWs is out of deviation bounds. It should meet the following matcher's requirements: matcher fee >= 93.9% of fee which should be paid in case of matching with best ask",
-  "params" : {
-    "matcherFee" : {
-      "volume" : "7.2",
-      "assetId" : "Co11Tbj83TeZCnuXrZQwv6Bs4XG2sm1vGQiQ4FLDjJWs"
-    },
-    "bestAskFeePercent" : "93.9"
-  }
-}
-```
-
-<a id="error-WrongExpiration"></a>
-#### WrongExpiration
-
-Code: 9441798
-
-##### Sample
-
-```json
-{
-  "template" : "The expiration should be at least {{currentTimestamp}} + {{minExpirationOffset}} = {{minExpiration}}, but it is {{given}}",
-  "error" : 9441798,
-  "message" : "The expiration should be at least 5 + 5 = 10, but it is 5",
-  "params" : {
-    "currentTimestamp" : 5,
-    "minExpirationOffset" : 5,
-    "minExpiration" : 10,
-    "given" : 5
-  }
-}
-```
-
-
 ### Token errors
 
 <a id="error-JwtCommonError"></a>
@@ -949,11 +1486,11 @@ Code: 110100480
 ```json
 {
   "template" : "JWT parsing and validation failed: {{message}}",
-  "error" : 110100480,
-  "message" : "JWT parsing and validation failed: some string",
   "params" : {
     "message" : "some string"
-  }
+  },
+  "error" : 110100480,
+  "message" : "JWT parsing and validation failed: some string"
 }
 ```
 
@@ -997,11 +1534,11 @@ Code: 110105088
 ```json
 {
   "template" : "The subscription token for address {{address}} expired",
-  "error" : 110105088,
-  "message" : "The subscription token for address 3N4ptMNQiJuKt3BauPjzAhfDww8ruJLGAbe expired",
   "params" : {
     "address" : "3N4ptMNQiJuKt3BauPjzAhfDww8ruJLGAbe"
-  }
+  },
+  "error" : 110105088,
+  "message" : "The subscription token for address 3N4ptMNQiJuKt3BauPjzAhfDww8ruJLGAbe expired"
 }
 ```
 
@@ -1015,12 +1552,12 @@ Code: 110106116
 ```json
 {
   "template" : "The required network is {{required}}, but given {{given}}",
-  "error" : 110106116,
-  "message" : "The required network is 1, but given 1",
   "params" : {
     "required" : 1,
     "given" : 1
-  }
+  },
+  "error" : 110106116,
+  "message" : "The required network is 1, but given 1"
 }
 ```
 
@@ -1052,11 +1589,11 @@ Code: 2097923
 ```json
 {
   "template" : "An account's feature isn't yet supported, see the activation status of '{{featureName}}'",
-  "error" : 2097923,
-  "message" : "An account's feature isn't yet supported, see the activation status of 'The most stronger feature'",
   "params" : {
     "featureName" : "The most stronger feature"
-  }
+  },
+  "error" : 2097923,
+  "message" : "An account's feature isn't yet supported, see the activation status of 'The most stronger feature'"
 }
 ```
 
@@ -1070,12 +1607,12 @@ Code: 2099459
 ```json
 {
   "template" : "The order of version {{version}} isn't yet supported, see the activation status of '{{featureName}}'",
-  "error" : 2099459,
-  "message" : "The order of version 1 isn't yet supported, see the activation status of 'The most stronger feature'",
   "params" : {
     "version" : 1,
     "featureName" : "The most stronger feature"
-  }
+  },
+  "error" : 2099459,
+  "message" : "The order of version 1 isn't yet supported, see the activation status of 'The most stronger feature'"
 }
 ```
 
@@ -1089,546 +1626,11 @@ Code: 2099971
 ```json
 {
   "template" : "An asset's feature isn't yet supported for '{{assetId}}', see the activation status of '{{featureName}}'",
-  "error" : 2099971,
-  "message" : "An asset's feature isn't yet supported for 'Emn8cyGDFgnLCKLTXqVWhKJARhtR2muBUuZaSmqNzDfn', see the activation status of 'The most stronger feature'",
   "params" : {
     "assetId" : "Emn8cyGDFgnLCKLTXqVWhKJARhtR2muBUuZaSmqNzDfn",
     "featureName" : "The most stronger feature"
-  }
-}
-```
-
-
-### Account errors
-
-<a id="error-AddressIsBlacklisted"></a>
-#### AddressIsBlacklisted
-
-Code: 3145733
-
-##### Sample
-
-```json
-{
-  "template" : "The account {{address}} is blacklisted",
-  "error" : 3145733,
-  "message" : "The account 3N4ptMNQiJuKt3BauPjzAhfDww8ruJLGAbe is blacklisted",
-  "params" : {
-    "address" : "3N4ptMNQiJuKt3BauPjzAhfDww8ruJLGAbe"
-  }
-}
-```
-
-<a id="error-BalanceNotEnough"></a>
-#### BalanceNotEnough
-
-Code: 3147270
-
-##### Sample
-
-```json
-{
-  "template" : "Not enough tradable balance. The order requires at least {{required}} on balance, but available are {{actual}}",
-  "error" : 3147270,
-  "message" : "Not enough tradable balance. The order requires at least 7.2 Co11Tbj83TeZCnuXrZQwv6Bs4XG2sm1vGQiQ4FLDjJWs on balance, but available are 7.2 Co11Tbj83TeZCnuXrZQwv6Bs4XG2sm1vGQiQ4FLDjJWs",
-  "params" : {
-    "required" : {
-      "Co11Tbj83TeZCnuXrZQwv6Bs4XG2sm1vGQiQ4FLDjJWs" : "7.2"
-    },
-    "actual" : {
-      "Co11Tbj83TeZCnuXrZQwv6Bs4XG2sm1vGQiQ4FLDjJWs" : "7.2"
-    }
-  }
-}
-```
-
-<a id="error-AccountScriptReturnedError"></a>
-#### AccountScriptReturnedError
-
-Code: 3147520
-
-##### Sample
-
-```json
-{
-  "template" : "The account's script of {{address}} returned the error: {{scriptError}}",
-  "error" : 3147520,
-  "message" : "The account's script of 3N4ptMNQiJuKt3BauPjzAhfDww8ruJLGAbe returned the error: some string",
-  "params" : {
-    "address" : "3N4ptMNQiJuKt3BauPjzAhfDww8ruJLGAbe",
-    "scriptError" : "some string"
-  }
-}
-```
-
-<a id="error-AccountScriptException"></a>
-#### AccountScriptException
-
-Code: 3147521
-
-##### Sample
-
-```json
-{
-  "template" : "The account's script of {{address}} is broken, please contact with the owner. The returned error is {{errorName}}, the text is: {{errorText}}",
-  "error" : 3147521,
-  "message" : "The account's script of 3N4ptMNQiJuKt3BauPjzAhfDww8ruJLGAbe is broken, please contact with the owner. The returned error is some string, the text is: some string",
-  "params" : {
-    "address" : "3N4ptMNQiJuKt3BauPjzAhfDww8ruJLGAbe",
-    "errorName" : "some string",
-    "errorText" : "some string"
-  }
-}
-```
-
-<a id="error-AccountScriptDeniedOrder"></a>
-#### AccountScriptDeniedOrder
-
-Code: 3147522
-
-##### Sample
-
-```json
-{
-  "template" : "The account's script of {{address}} rejected the order",
-  "error" : 3147522,
-  "message" : "The account's script of 3N4ptMNQiJuKt3BauPjzAhfDww8ruJLGAbe rejected the order",
-  "params" : {
-    "address" : "3N4ptMNQiJuKt3BauPjzAhfDww8ruJLGAbe"
-  }
-}
-```
-
-<a id="error-AccountScriptUnexpectResult"></a>
-#### AccountScriptUnexpectResult
-
-Code: 3147524
-
-##### Sample
-
-```json
-{
-  "template" : "The account's script of {{address}} is broken, please contact with the owner. The returned object is '{{returnedObject}}'",
-  "error" : 3147524,
-  "message" : "The account's script of 3N4ptMNQiJuKt3BauPjzAhfDww8ruJLGAbe is broken, please contact with the owner. The returned object is 'some string'",
-  "params" : {
-    "address" : "3N4ptMNQiJuKt3BauPjzAhfDww8ruJLGAbe",
-    "returnedObject" : "some string"
-  }
-}
-```
-
-<a id="error-AccountNotSupportOrderVersion"></a>
-#### AccountNotSupportOrderVersion
-
-Code: 3148035
-
-##### Sample
-
-```json
-{
-  "template" : "The account {{address}} requires the version >= {{required}}, but given {{given}}",
-  "error" : 3148035,
-  "message" : "The account 3N4ptMNQiJuKt3BauPjzAhfDww8ruJLGAbe requires the version >= 1, but given 1",
-  "params" : {
-    "address" : "3N4ptMNQiJuKt3BauPjzAhfDww8ruJLGAbe",
-    "required" : 1,
-    "given" : 1
-  }
-}
-```
-
-<a id="error-ActiveOrdersLimitReached"></a>
-#### ActiveOrdersLimitReached
-
-Code: 3148039
-
-##### Sample
-
-```json
-{
-  "template" : "The limit of {{limit}} active orders has been reached",
-  "error" : 3148039,
-  "message" : "The limit of 5 active orders has been reached",
-  "params" : {
-    "limit" : 5
-  }
-}
-```
-
-<a id="error-OrderDuplicate"></a>
-#### OrderDuplicate
-
-Code: 3148040
-
-##### Sample
-
-```json
-{
-  "template" : "The order {{id}} has already been placed",
-  "error" : 3148040,
-  "message" : "The order 4jSaBhDPm3 has already been placed",
-  "params" : {
-    "id" : "4jSaBhDPm3"
-  }
-}
-```
-
-<a id="error-UserPublicKeyIsNotValid"></a>
-#### UserPublicKeyIsNotValid
-
-Code: 3148801
-
-##### Sample
-
-```json
-{
-  "template" : "Provided user public key is not correct",
-  "error" : 3148801,
-  "message" : "Provided user public key is not correct"
-}
-```
-
-
-### Asset errors
-
-<a id="error-InvalidAsset"></a>
-#### InvalidAsset
-
-Code: 11534337
-
-##### Sample
-
-```json
-{
-  "template" : "The asset '{{assetId}}' is wrong. It should be 'WAVES' or a Base58 string",
-  "error" : 11534337,
-  "message" : "The asset 'some string' is wrong. It should be 'WAVES' or a Base58 string",
-  "params" : {
-    "assetId" : "some string"
-  }
-}
-```
-
-<a id="error-AssetBlacklisted"></a>
-#### AssetBlacklisted
-
-Code: 11534341
-
-##### Sample
-
-```json
-{
-  "template" : "The asset {{assetId}} is blacklisted",
-  "error" : 11534341,
-  "message" : "The asset Emn8cyGDFgnLCKLTXqVWhKJARhtR2muBUuZaSmqNzDfn is blacklisted",
-  "params" : {
-    "assetId" : "Emn8cyGDFgnLCKLTXqVWhKJARhtR2muBUuZaSmqNzDfn"
-  }
-}
-```
-
-<a id="error-AssetNotFound"></a>
-#### AssetNotFound
-
-Code: 11534345
-
-##### Sample
-
-```json
-{
-  "template" : "The asset {{assetId}} not found",
-  "error" : 11534345,
-  "message" : "The asset Emn8cyGDFgnLCKLTXqVWhKJARhtR2muBUuZaSmqNzDfn not found",
-  "params" : {
-    "assetId" : "Emn8cyGDFgnLCKLTXqVWhKJARhtR2muBUuZaSmqNzDfn"
-  }
-}
-```
-
-<a id="error-AssetScriptReturnedError"></a>
-#### AssetScriptReturnedError
-
-Code: 11536128
-
-##### Sample
-
-```json
-{
-  "template" : "The asset's script of {{assetId}} returned the error: {{scriptError}}",
-  "error" : 11536128,
-  "message" : "The asset's script of Emn8cyGDFgnLCKLTXqVWhKJARhtR2muBUuZaSmqNzDfn returned the error: some string",
-  "params" : {
-    "assetId" : "Emn8cyGDFgnLCKLTXqVWhKJARhtR2muBUuZaSmqNzDfn",
-    "scriptError" : "some string"
-  }
-}
-```
-
-<a id="error-AssetScriptException"></a>
-#### AssetScriptException
-
-Code: 11536129
-
-##### Sample
-
-```json
-{
-  "template" : "The asset's script of {{assetId}} is broken, please contact with the owner. The returned error is {{errorName}}, the text is: {{errorText}}",
-  "error" : 11536129,
-  "message" : "The asset's script of Emn8cyGDFgnLCKLTXqVWhKJARhtR2muBUuZaSmqNzDfn is broken, please contact with the owner. The returned error is some string, the text is: some string",
-  "params" : {
-    "assetId" : "Emn8cyGDFgnLCKLTXqVWhKJARhtR2muBUuZaSmqNzDfn",
-    "errorName" : "some string",
-    "errorText" : "some string"
-  }
-}
-```
-
-<a id="error-AssetScriptDeniedOrder"></a>
-#### AssetScriptDeniedOrder
-
-Code: 11536130
-
-##### Sample
-
-```json
-{
-  "template" : "The asset's script of {{assetId}} rejected the order",
-  "error" : 11536130,
-  "message" : "The asset's script of Emn8cyGDFgnLCKLTXqVWhKJARhtR2muBUuZaSmqNzDfn rejected the order",
-  "params" : {
-    "assetId" : "Emn8cyGDFgnLCKLTXqVWhKJARhtR2muBUuZaSmqNzDfn"
-  }
-}
-```
-
-<a id="error-AssetScriptUnexpectResult"></a>
-#### AssetScriptUnexpectResult
-
-Code: 11536132
-
-##### Sample
-
-```json
-{
-  "template" : "The asset's script of {{assetId}} is broken, please contact with the owner. The returned object is '{{returnedObject}}'",
-  "error" : 11536132,
-  "message" : "The asset's script of Emn8cyGDFgnLCKLTXqVWhKJARhtR2muBUuZaSmqNzDfn is broken, please contact with the owner. The returned object is 'some string'",
-  "params" : {
-    "assetId" : "Emn8cyGDFgnLCKLTXqVWhKJARhtR2muBUuZaSmqNzDfn",
-    "returnedObject" : "some string"
-  }
-}
-```
-
-<a id="error-AmountAssetBlacklisted"></a>
-#### AmountAssetBlacklisted
-
-Code: 11538181
-
-##### Sample
-
-```json
-{
-  "template" : "The amount asset {{assetId}} is blacklisted",
-  "error" : 11538181,
-  "message" : "The amount asset Emn8cyGDFgnLCKLTXqVWhKJARhtR2muBUuZaSmqNzDfn is blacklisted",
-  "params" : {
-    "assetId" : "Emn8cyGDFgnLCKLTXqVWhKJARhtR2muBUuZaSmqNzDfn"
-  }
-}
-```
-
-<a id="error-PriceAssetBlacklisted"></a>
-#### PriceAssetBlacklisted
-
-Code: 11538437
-
-##### Sample
-
-```json
-{
-  "template" : "The price asset {{assetId}} is blacklisted",
-  "error" : 11538437,
-  "message" : "The price asset Emn8cyGDFgnLCKLTXqVWhKJARhtR2muBUuZaSmqNzDfn is blacklisted",
-  "params" : {
-    "assetId" : "Emn8cyGDFgnLCKLTXqVWhKJARhtR2muBUuZaSmqNzDfn"
-  }
-}
-```
-
-<a id="error-FeeAssetBlacklisted"></a>
-#### FeeAssetBlacklisted
-
-Code: 11538693
-
-##### Sample
-
-```json
-{
-  "template" : "The fee asset {{assetId}} is blacklisted",
-  "error" : 11538693,
-  "message" : "The fee asset Emn8cyGDFgnLCKLTXqVWhKJARhtR2muBUuZaSmqNzDfn is blacklisted",
-  "params" : {
-    "assetId" : "Emn8cyGDFgnLCKLTXqVWhKJARhtR2muBUuZaSmqNzDfn"
-  }
-}
-```
-
-
-### WebSocket errors
-
-<a id="error-WsConnectionMaxLifetimeExceeded"></a>
-#### WsConnectionMaxLifetimeExceeded
-
-Code: 109077767
-
-##### Sample
-
-```json
-{
-  "template" : "WebSocket has reached max allowed lifetime",
-  "error" : 109077767,
-  "message" : "WebSocket has reached max allowed lifetime"
-}
-```
-
-<a id="error-WsConnectionPongTimeout"></a>
-#### WsConnectionPongTimeout
-
-Code: 109077772
-
-##### Sample
-
-```json
-{
-  "template" : "WebSocket has reached pong timeout",
-  "error" : 109077772,
-  "message" : "WebSocket has reached pong timeout"
-}
-```
-
-<a id="error-SubscriptionsLimitReached"></a>
-#### SubscriptionsLimitReached
-
-Code: 109079303
-
-##### Sample
-
-```json
-{
-  "template" : "The limit of {{limit}} subscriptions of this type was reached. The subscription of {{id}} was stopped",
-  "error" : 109079303,
-  "message" : "The limit of 4 subscriptions of this type was reached. The subscription of some string was stopped",
-  "params" : {
-    "limit" : 4,
-    "id" : "some string"
-  }
-}
-```
-
-
-### OrderBook errors
-
-<a id="error-OrderBookBroken"></a>
-#### OrderBookBroken
-
-Code: 8388609
-
-##### Sample
-
-```json
-{
-  "template" : "The order book for {{assetPair}} is unavailable, please contact with the administrator",
-  "error" : 8388609,
-  "message" : "The order book for Emn8cyGDFgnLCKLTXqVWhKJARhtR2muBUuZaSmqNzDfn-Co11Tbj83TeZCnuXrZQwv6Bs4XG2sm1vGQiQ4FLDjJWs is unavailable, please contact with the administrator",
-  "params" : {
-    "assetPair" : {
-      "amountAsset" : "Emn8cyGDFgnLCKLTXqVWhKJARhtR2muBUuZaSmqNzDfn",
-      "priceAsset" : "Co11Tbj83TeZCnuXrZQwv6Bs4XG2sm1vGQiQ4FLDjJWs"
-    }
-  }
-}
-```
-
-<a id="error-OrderBookUnexpectedState"></a>
-#### OrderBookUnexpectedState
-
-Code: 8388612
-
-##### Sample
-
-```json
-{
-  "template" : "The order book for {{assetPair}} is unexpected state, please contact with the administrator",
-  "error" : 8388612,
-  "message" : "The order book for Emn8cyGDFgnLCKLTXqVWhKJARhtR2muBUuZaSmqNzDfn-Co11Tbj83TeZCnuXrZQwv6Bs4XG2sm1vGQiQ4FLDjJWs is unexpected state, please contact with the administrator",
-  "params" : {
-    "assetPair" : {
-      "amountAsset" : "Emn8cyGDFgnLCKLTXqVWhKJARhtR2muBUuZaSmqNzDfn",
-      "priceAsset" : "Co11Tbj83TeZCnuXrZQwv6Bs4XG2sm1vGQiQ4FLDjJWs"
-    }
-  }
-}
-```
-
-<a id="error-OrderBookStopped"></a>
-#### OrderBookStopped
-
-Code: 8388624
-
-##### Sample
-
-```json
-{
-  "template" : "The order book for {{assetPair}} is stopped, please contact with the administrator",
-  "error" : 8388624,
-  "message" : "The order book for Emn8cyGDFgnLCKLTXqVWhKJARhtR2muBUuZaSmqNzDfn-Co11Tbj83TeZCnuXrZQwv6Bs4XG2sm1vGQiQ4FLDjJWs is stopped, please contact with the administrator",
-  "params" : {
-    "assetPair" : {
-      "amountAsset" : "Emn8cyGDFgnLCKLTXqVWhKJARhtR2muBUuZaSmqNzDfn",
-      "priceAsset" : "Co11Tbj83TeZCnuXrZQwv6Bs4XG2sm1vGQiQ4FLDjJWs"
-    }
-  }
-}
-```
-
-
-### MarketOrder errors
-
-<a id="error-MarketOrderCancel"></a>
-#### MarketOrderCancel
-
-Code: 19922960
-
-##### Sample
-
-```json
-{
-  "template" : "The market order {{id}} cannot be cancelled manually",
-  "error" : 19922960,
-  "message" : "The market order 4jSaBhDPm3 cannot be cancelled manually",
-  "params" : {
-    "id" : "4jSaBhDPm3"
-  }
-}
-```
-
-<a id="error-InvalidMarketOrderPrice"></a>
-#### InvalidMarketOrderPrice
-
-Code: 19927055
-
-##### Sample
-
-```json
-{
-  "template" : "Price of the buy market order ({{orderPrice}}) is too low for its full execution with the current market state",
-  "error" : 19927055,
-  "message" : "Price of the buy market order (7.2) is too low for its full execution with the current market state",
-  "params" : {
-    "orderPrice" : "7.2"
-  }
+  },
+  "error" : 2099971,
+  "message" : "An asset's feature isn't yet supported for 'Emn8cyGDFgnLCKLTXqVWhKJARhtR2muBUuZaSmqNzDfn', see the activation status of 'The most stronger feature'"
 }
 ```
