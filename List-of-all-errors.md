@@ -56,6 +56,7 @@
 | 16 | 15 | outOfBound |
 | 17 | 16 | disabled |
 | 18 | 17 | notProvided |
+| 19 | 18 | optimization |
 
 
 ## List of errors
@@ -133,15 +134,16 @@
 | 69 | 106957828 | auth | pubKey | unexpected | [AddressAndPublicKeyAreIncompatible](#error-AddressAndPublicKeyAreIncompatible) |
 | 70 | 106960131 | auth | tpe | unsupported | [SubscriptionAuthTypeUnsupported](#error-SubscriptionAuthTypeUnsupported) |
 | 71 | 106981137 | auth | params | notProvided | [AuthIsRequired](#error-AuthIsRequired) |
-| 72 | 109077767 | webSocket | connectivity | limitReached | [WsConnectionMaxLifetimeExceeded](#error-WsConnectionMaxLifetimeExceeded) |
-| 73 | 109077772 | webSocket | connectivity | timedOut | [WsConnectionPongTimeout](#error-WsConnectionPongTimeout) |
-| 74 | 109079303 | webSocket | subscription | limitReached | [SubscriptionsLimitReached](#error-SubscriptionsLimitReached) |
-| 75 | 110100480 | token | common | common | [JwtCommonError](#error-JwtCommonError) |
-| 76 | 110100481 | token | common | broken | [JwtBroken](#error-JwtBroken) |
-| 77 | 110103809 | token | signature | broken | [InvalidJwtPayloadSignature](#error-InvalidJwtPayloadSignature) |
-| 78 | 110105088 | token | expiration | common | [SubscriptionTokenExpired](#error-SubscriptionTokenExpired) |
-| 79 | 110106116 | token | network | unexpected | [TokenNetworkUnexpected](#error-TokenNetworkUnexpected) |
-| 80 | 110127617 | token | payload | broken | [JwtPayloadBroken](#error-JwtPayloadBroken) |
+| 72 | 109051922 | webSocket | common | optimization | [Balancing](#error-Balancing) |
+| 73 | 109077767 | webSocket | connectivity | limitReached | [WsConnectionMaxLifetimeExceeded](#error-WsConnectionMaxLifetimeExceeded) |
+| 74 | 109077772 | webSocket | connectivity | timedOut | [WsConnectionPongTimeout](#error-WsConnectionPongTimeout) |
+| 75 | 109079303 | webSocket | subscription | limitReached | [SubscriptionsLimitReached](#error-SubscriptionsLimitReached) |
+| 76 | 110100480 | token | common | common | [JwtCommonError](#error-JwtCommonError) |
+| 77 | 110100481 | token | common | broken | [JwtBroken](#error-JwtBroken) |
+| 78 | 110103809 | token | signature | broken | [InvalidJwtPayloadSignature](#error-InvalidJwtPayloadSignature) |
+| 79 | 110105088 | token | expiration | common | [SubscriptionTokenExpired](#error-SubscriptionTokenExpired) |
+| 80 | 110106116 | token | network | unexpected | [TokenNetworkUnexpected](#error-TokenNetworkUnexpected) |
+| 81 | 110127617 | token | payload | broken | [JwtPayloadBroken](#error-JwtPayloadBroken) |
 
 ## Detailed errors
 
@@ -1167,6 +1169,21 @@ Code: 11538693
 
 
 ### WebSocket errors
+
+<a id="error-Balancing"></a>
+#### Balancing
+
+Code: 109051922
+
+##### Sample
+
+```json
+{
+  "template" : "System is balancing the load. Please reconnect",
+  "error" : 109051922,
+  "message" : "System is balancing the load. Please reconnect"
+}
+```
 
 <a id="error-WsConnectionMaxLifetimeExceeded"></a>
 #### WsConnectionMaxLifetimeExceeded
