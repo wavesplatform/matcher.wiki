@@ -335,12 +335,12 @@ Code: 1076224
 
 ```json
 {
-  "template" : "Provided depth in not correct, reason: {{reason}}",
+  "template" : "Provided depth is not correct, reason: {{reason}}",
   "params" : {
     "reason" : "some string"
   },
   "error" : 1076224,
-  "message" : "Provided depth in not correct, reason: some string"
+  "message" : "Provided depth is not correct, reason: some string"
 }
 ```
 
@@ -1430,12 +1430,12 @@ Code: 4194304
 
 ```json
 {
-  "template" : "Provided address in not correct, reason: {{reason}}",
+  "template" : "Provided address is not correct, reason: {{reason}}",
   "params" : {
     "reason" : "some string"
   },
   "error" : 4194304,
-  "message" : "Provided address in not correct, reason: some string"
+  "message" : "Provided address is not correct, reason: some string"
 }
 ```
 
